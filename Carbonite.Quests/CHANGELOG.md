@@ -1,5 +1,11 @@
 # Carbonite Quests Project Changelog
 
+## 2026-11-28 — Grouped Quest Watch flyouts
+
+- Open six grouped flyouts from the original Quest Watch icon. Choose a quest-giver mode directly and adjust its level range in the same flyout.
+- Group distance display and filtering under Watch Filters. Watch Appearance includes font size, spacing, and access to the full Quest Watch options.
+- Reuse Carbonite’s watch actions, saved settings, and client-specific World Quest List availability. Retain the quest-title color fallback.
+
 ## 2026-11-26 — Quest Watch menu revision 3
 
 - Fixed a blank Quest Watch on installations missing the per-quest title-color helper. Use the installed level-based color helper when available, with white as the final fallback.

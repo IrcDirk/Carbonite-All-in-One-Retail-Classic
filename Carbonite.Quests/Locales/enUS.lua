@@ -429,3 +429,17 @@ L["Thick Outline"] = true
 
 L["Wowhead Link"] = true
 L["Set as Active Quest"] = true
+
+L["Quest List"] = true
+
+L["Tracking"] = true
+
+L["Watch Filters"] = true
+
+L["Show Quest Distance"] = true
+
+L["Sort Order"] = true
+
+L["Map and Quest Givers"] = true
+
+L["Watch Appearance"] = true
