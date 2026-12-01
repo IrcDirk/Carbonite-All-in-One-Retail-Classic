@@ -404,196 +404,111 @@ end
 -- Init and open
 -------------------------------------------------------------------------------
 
--- Use the original watch menus as the source of option bindings and callbacks.
+-- Group the existing commands and saved settings in Carbonite text menus.
 function Nx.Quest.Watch:CreateControlMenu()
-    local watch = self
-    local anchor = self.ButMenu.Frm
-    local function popup(parent, width)
-        local frame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
-        frame:SetFrameStrata("DIALOG")
-        frame:SetFrameLevel(parent:GetFrameLevel() + 5)
-        frame:SetClampedToScreen(true)
-        frame:SetWidth(width)
-        frame:SetBackdrop({bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 14})
-        frame:SetBackdropColor(.045, .065, .085, 1)
-        frame:EnableMouse(true)
-        frame:Hide()
-        return frame
-    end
-    local root = popup(anchor, 296)
-    root:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
-    local child = popup(root, 286)
-    local pages, refresh = {}, {}
-    local syncing = false
-    local function sync()
-        syncing = true
-        for _, read in ipairs(refresh) do read() end
-        syncing = false
-    end
-    local function button(parent, y, width, label, click)
-        local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
-        b:SetPoint("TOPLEFT", 8, -y)
-        b:SetSize(width, 26)
-        b:SetText(label)
-        b:SetScript("OnClick", click)
-        return b
-    end
-    local function group(label, height)
-        local page = CreateFrame("Frame", nil, child)
-        page:SetAllPoints()
-        local row = button(root, 7 + #pages * 30, 280, label .. "  >", nil)
-        pages[#pages + 1] = page
-        local function open()
-            sync()
-            for _, p in ipairs(pages) do p:SetShown(p == page) end
-            child:SetHeight(height)
-            child:ClearAllPoints()
-            local right = root:GetRight()
-            local fits = not right or (right + child:GetWidth()) * root:GetEffectiveScale()
-                <= UIParent:GetWidth() * UIParent:GetEffectiveScale()
-            child:SetPoint(fits and "TOPLEFT" or "TOPRIGHT", row, fits and "TOPRIGHT" or "TOPLEFT", fits and 3 or -3, 2)
-            child:Show()
-        end
-        row:SetScript("OnEnter", open)
-        row:SetScript("OnClick", open)
-        return page, row
-    end
-    local bindings, commands = {}, {}
+    local parent = self.List.Frm
+    local root = Nx.Menu:Create(parent, 300)
+    local bindings, commands, refresh = {}, {}, {}
     for _, menu in ipairs({self.Menu, self.MenuPri}) do
         for _, item in ipairs(menu.Items) do
-            if item.VarName then bindings[item.VarName] = item
-            elseif item.Func then commands[item.Text] = item end
+            if item.VarName then
+                bindings[item.VarName] = item
+            elseif item.Func then
+                commands[item.Text] = item
+            end
         end
     end
-    local function dispatch(item)
-        item.Func(item.User, item, item.User)
+    local function group(label)
+        local menu = Nx.Menu:Create(parent, 300)
+        local entry = root:AddSubMenu(menu, label)
+        return menu, entry
     end
-    local function command(page, y, label)
-        local item = commands[label]
-        if item then
-            button(page, y, 270, label, function()
-                root:Hide()
-                dispatch(item)
-            end)
+    local function command(menu, label)
+        local source = commands[label]
+        if source then
+            menu:AddItem(0, label, source.Func, source.User)
         end
     end
-    local function check(page, y, label, read, change)
-        local b = CreateFrame("CheckButton", nil, page, "UICheckButtonTemplate")
-        b:SetPoint("TOPLEFT", 8, -y)
-        b:SetSize(26, 26)
-        b:SetHitRectInsets(0, -238, 0, 0)
-        local caption = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        caption:SetPoint("LEFT", b, "RIGHT", 4, 0)
-        caption:SetText(label)
-        b:SetScript("OnClick", function()
-            change()
-            sync()
-        end)
-        refresh[#refresh + 1] = function() b:SetChecked(read()) end
-    end
-    local function nativeToggle(page, y, control)
-        check(page, y, control.Type.Tip, function() return control:GetPressed() end,
-            function() Nx.Button.OnMouseDown(control.Frm, "LeftButton") end)
-    end
-    local function slider(page, y, key)
-        local item = bindings[key]
-        local caption = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        caption:SetPoint("TOPLEFT", 11, -y)
-        local bar = CreateFrame("Slider", nil, page)
-        bar:SetPoint("TOPLEFT", 12, -y-15)
-        bar:SetSize(260, 18)
-        bar:SetOrientation("HORIZONTAL")
-        local track = bar:CreateTexture(nil, "BACKGROUND")
-        track:SetPoint("LEFT")
-        track:SetPoint("RIGHT")
-        track:SetHeight(4)
-        track:SetColorTexture(.43, .47, .52, 1)
-        bar:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
-        bar:GetThumbTexture():SetSize(14, 18)
-        bar:SetMinMaxValues(item.SliderMin, item.SliderMax)
-        if item.Step then
-            bar:SetValueStep(item.Step)
-            bar:SetObeyStepOnDrag(true)
+    local function option(menu, key)
+        local source = bindings[key]
+        local item = menu:AddItem(0, source.Text, source.Func, source.User)
+        if source.Slider then
+            item:SetSlider(source.Table, source.SliderMin, source.SliderMax, source.Step, key)
+        else
+            item:SetChecked(source.Table, key)
         end
-        local function describe(value)
-            caption:SetText(format("%s  %s", item.Text, format(item.Step and "%.0f" or "%.2f", value)))
-        end
-        bar:SetScript("OnValueChanged", function(_, value)
-            if syncing then return end
-            item:SetSlider(value)
-            describe(item.SliderPos)
-            dispatch(item)
+    end
+    local function toggle(menu, control)
+        local item = menu:AddItem(0, control.Type.Tip, function()
+            Nx.Button.OnMouseDown(control.Frm, "LeftButton")
         end)
         refresh[#refresh + 1] = function()
-            local value = item.Table[key]
-            bar:SetValue(value)
-            describe(value)
+            item:SetChecked(control:GetPressed() and true or false)
         end
     end
-    local hasWorld = commands[L["Open World Quest List"]]
-    local list = group(L["Quest List"], hasWorld and 148 or 111)
-    command(list, 7, L["Watch All Quests"])
-    command(list, 37, L["Remove All Watches"])
-    slider(list, 69, "NXWVisMax")
-    command(list, 109, L["Open World Quest List"])
 
-    local tracking = group(L["Tracking"], 71)
-    nativeToggle(tracking, 5, self.ButATarget)
-    command(tracking, 36, L["Track None"])
+    local list = group(L["Quest List"])
+    command(list, L["Watch All Quests"])
+    command(list, L["Remove All Watches"])
+    option(list, "NXWVisMax")
+    command(list, L["Open World Quest List"])
 
-    local filters = group(L["Watch Filters"], 189)
-    nativeToggle(filters, 4, self.ButShowParty)
-    for i, key in ipairs({"NXWHideUnfinished", "NXWHideGroup", "NXWHideNotInZone"}) do
-        local item = bindings[key]
-        local function read() return item.Table[item.VarName] end
-        check(filters, 4 + i * 27, item.Text, read, function()
-            item:SetChecked(not read())
-            dispatch(item)
-        end)
+    local tracking = group(L["Tracking"])
+    toggle(tracking, self.ButATarget)
+    command(tracking, L["Track None"])
+
+    local filters = group(L["Watch Filters"])
+    toggle(filters, self.ButShowParty)
+    option(filters, "NXWHideUnfinished")
+    option(filters, "NXWHideGroup")
+    option(filters, "NXWHideNotInZone")
+    local distance = filters:AddItem(0, L["Show Quest Distance"], self.Update, self)
+    distance:SetChecked(Nx.qdb.profile.QuestWatch, "ShowDist")
+    option(filters, "NXWHideDist")
+
+    local sorting = group(L["Sort Order"])
+    option(sorting, "NXWPriDist")
+    option(sorting, "NXWPriComplete")
+    option(sorting, "NXWPriLevel")
+
+    local maps, mapEntry = group(L["Map and Quest Givers"])
+    toggle(maps, self.ButShowOnMap)
+    local modes = { OFF or "Off", ALL or "All", L["Dailies and Weeklies"] }
+    local choices = {}
+    local function refreshModes()
+        local current = Nx.db.char.Map.ShowQuestGivers or 1
+        mapEntry:SetText(format("%s (%s)", L["Map and Quest Givers"], modes[current] or modes[1]))
+        for i, item in ipairs(choices) do
+            item:SetText((i == current and "* " or "") .. modes[i])
+        end
     end
-    check(filters, 112, L["Show Quest Distance"], function() return Nx.qdb.profile.QuestWatch.ShowDist end, function()
-        Nx.qdb.profile.QuestWatch.ShowDist = not Nx.qdb.profile.QuestWatch.ShowDist
-        watch:Update()
-    end)
-    slider(filters, 145, "NXWHideDist")
-    local sorting = group(L["Sort Order"], 124)
-    slider(sorting, 7, "NXWPriDist")
-    slider(sorting, 46, "NXWPriComplete")
-    slider(sorting, 85, "NXWPriLevel")
-
-    local maps, mapRow = group(L["Map and Quest Givers"], 218)
-    nativeToggle(maps, 4, self.ButShowOnMap)
-    local modes = {OFF or "Off", ALL or "All", L["Dailies and Weeklies"]}
     for i, label in ipairs(modes) do
         local mode = i
-        check(maps, 9 + 29*i, label, function() return Nx.db.char.Map.ShowQuestGivers == mode end, function()
+        choices[i] = maps:AddItem(0, label, function()
             if Nx.db.char.Map.ShowQuestGivers ~= mode then
-                local control = watch.ButQGivers
+                local control = self.ButQGivers
                 control:SetState(mode)
                 control.UserFunc(control.User, control)
             end
+            refreshModes()
         end)
     end
-    refresh[#refresh + 1] = function()
-        mapRow:SetText(format("%s: %s  >", L["Map and Quest Givers"], modes[Nx.db.char.Map.ShowQuestGivers] or modes[1]))
-    end
-    slider(maps, 130, "MapQuestGiversLowLevel")
-    slider(maps, 172, "MapQuestGiversHighLevel")
-    local appearance = group(L["Watch Appearance"], 119)
-    slider(appearance, 7, "WatchFontSize")
-    slider(appearance, 48, "WatchFontSpacing")
-    command(appearance, 85, L["Options..."])
-    button(root, 187, 280, DONE or "Done", function() root:Hide() end)
-    root:SetHeight(220)
-    root:SetScript("OnHide", function() child:Hide() end)
-    root:SetScript("OnShow", sync)
-    anchor:HookScript("OnHide", function() root:Hide() end)
+    refresh[#refresh + 1] = refreshModes
+    option(maps, "MapQuestGiversLowLevel")
+    option(maps, "MapQuestGiversHighLevel")
+
+    local appearance = group(L["Watch Appearance"])
+    option(appearance, "WatchFontSize")
+    option(appearance, "WatchFontSpacing")
+    command(appearance, L["Options..."])
     self.ControlMenu = root
+    self.ControlMenuRefresh = refresh
 end
 
 function Nx.Quest.Watch:OpenControlMenu()
     if not self.ControlMenu then self:CreateControlMenu() end
-    self.ControlMenu:SetShown(not self.ControlMenu:IsShown())
+    for _, read in ipairs(self.ControlMenuRefresh) do read() end
+    self.ControlMenu:Open()
 end
 
 function Nx.Quest.Watch:Open()

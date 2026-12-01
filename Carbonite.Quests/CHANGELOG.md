@@ -1,5 +1,10 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-01 — Native Quest Watch text menus
+
+- Restored the native click-to-open text menu on the existing Quest Watch icon. Retained the six groups and their option order from the grouped flyout release.
+- Kept Show Quest Distance beside the distance filter and marked the active quest-giver mode in the text menu.
+
 ## 2026-11-28 — Grouped Quest Watch flyouts
 
 - Open six grouped flyouts from the original Quest Watch icon. Choose a quest-giver mode directly and adjust its level range in the same flyout.
