@@ -2683,6 +2683,15 @@ function Nx.Quest.Watch:UpdateList()
                             if showItem then
                                 list:ItemSetFrame ("WatchItem~" .. cur.QI .. "~" .. itemImg .. "~" .. itemCharges
                                     .. (self.Modern and "~R" or ""))
+                            elseif Nx.isClassicEra and not Nx.isCamelot and qId == 5321
+                                    and not isComplete and itemScale >= 1
+                                    and C_Item.GetItemCount(13536) > 0 then
+                                -- The escort horn can be carried without a quest-log special-item link.
+                                local icon = C_Item.GetItemIconByID(13536)
+                                if icon then
+                                    list:ItemSetFrame("WatchItem~" .. qi .. "~" .. icon .. "~1~13536"
+                                        .. (self.Modern and "~R" or ""))
+                                end
                             end
                             list:ItemSetButtonTip ((cur.ObjText or "?") .. (cur.PartyDesc or ""))
                             -- Older quest modules expose only the level-based color helper.

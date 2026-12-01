@@ -1,5 +1,9 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-01 — Classic Era escort quest item
+
+- Show a usable Horn of Awakening button beside The Sleeper Has Awakened while the escort is active and the horn is in your bags, even when the quest log omits its special-item link.
+
 ## 2026-12-01 — Native Quest Watch text menus
 
 - Restored the native click-to-open text menu on the existing Quest Watch icon. Retained the six groups and their option order from the grouped flyout release.
