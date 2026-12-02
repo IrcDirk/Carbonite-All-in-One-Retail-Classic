@@ -127,7 +127,11 @@
 			<OnUpdate function="NxWatchListItem_OnUpdate" />
 			<OnEnter>
 				GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-				GameTooltip:SetQuestLogSpecialItem(self.questLogIndex);
+				if self.bagItemID then
+                    GameTooltip:SetItemByID(self.bagItemID)
+                else
+                    GameTooltip:SetQuestLogSpecialItem(self.questLogIndex)
+                end
 			</OnEnter>
 			<OnLeave>
 				GameTooltip:Hide();

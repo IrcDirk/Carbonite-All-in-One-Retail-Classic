@@ -1,5 +1,20 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-01 — Classic Era escort quest item
+
+- Show a usable Horn of Awakening button beside The Sleeper Has Awakened while the escort is active and the horn is in your bags, even when the quest log omits its special-item link.
+
+## 2026-12-01 — Native Quest Watch text menus
+
+- Restored the native click-to-open text menu on the existing Quest Watch icon. Retained the six groups and their option order from the grouped flyout release.
+- Kept Show Quest Distance beside the distance filter and marked the active quest-giver mode in the text menu.
+
+## 2026-11-28 — Grouped Quest Watch flyouts
+
+- Open six grouped flyouts from the original Quest Watch icon. Choose a quest-giver mode directly and adjust its level range in the same flyout.
+- Group distance display and filtering under Watch Filters. Watch Appearance includes font size, spacing, and access to the full Quest Watch options.
+- Reuse Carbonite’s watch actions, saved settings, and client-specific World Quest List availability. Retain the quest-title color fallback.
+
 ## 2026-11-26 — Quest Watch menu revision 3
 
 - Fixed a blank Quest Watch on installations missing the per-quest title-color helper. Use the installed level-based color helper when available, with white as the final fallback.

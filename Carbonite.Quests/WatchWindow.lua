@@ -404,41 +404,110 @@ end
 -- Init and open
 -------------------------------------------------------------------------------
 
--- The map, party log and super-tracking code also read these native controls.
--- Keep one state and callback path for toolbar menu actions and tracking updates.
-local function ActivateWatchControl (button)
-    Nx.Button.OnMouseDown (button.Frm, "LeftButton")
-end
-
-function Nx.Quest.Watch:CreateControlMenu (parent)
-    local menu = Nx.Menu:Create (parent, 300)
-    self.ControlMenu = menu
-    self.ControlItems = {}
-    menu:AddSubMenu (self.MenuPri, L["Priorities"])
-    local buttons = { self.ButShowOnMap, self.ButATarget, self.ButQGivers, self.ButShowParty }
-    for i, button in ipairs (buttons) do
-        self.ControlItems[i] = menu:AddItem (0, button.Type.Tip, ActivateWatchControl, button)
+-- Group the existing commands and saved settings in Carbonite text menus.
+function Nx.Quest.Watch:CreateControlMenu()
+    local parent = self.List.Frm
+    local root = Nx.Menu:Create(parent, 300)
+    local bindings, commands, refresh = {}, {}, {}
+    for _, menu in ipairs({self.Menu, self.MenuPri}) do
+        for _, item in ipairs(menu.Items) do
+            if item.VarName then
+                bindings[item.VarName] = item
+            elseif item.Func then
+                commands[item.Text] = item
+            end
+        end
     end
-    menu:AddSubMenu (self.Menu, L["Watch Actions and Options"])
+    local function group(label)
+        local menu = Nx.Menu:Create(parent, 300)
+        local entry = root:AddSubMenu(menu, label)
+        return menu, entry
+    end
+    local function command(menu, label)
+        local source = commands[label]
+        if source then
+            menu:AddItem(0, label, source.Func, source.User)
+        end
+    end
+    local function option(menu, key)
+        local source = bindings[key]
+        local item = menu:AddItem(0, source.Text, source.Func, source.User)
+        if source.Slider then
+            item:SetSlider(source.Table, source.SliderMin, source.SliderMax, source.Step, key)
+        else
+            item:SetChecked(source.Table, key)
+        end
+    end
+    local function toggle(menu, control)
+        local item = menu:AddItem(0, control.Type.Tip, function()
+            Nx.Button.OnMouseDown(control.Frm, "LeftButton")
+        end)
+        refresh[#refresh + 1] = function()
+            item:SetChecked(control:GetPressed() and true or false)
+        end
+    end
+
+    local list = group(L["Quest List"])
+    command(list, L["Watch All Quests"])
+    command(list, L["Remove All Watches"])
+    option(list, "NXWVisMax")
+    command(list, L["Open World Quest List"])
+
+    local tracking = group(L["Tracking"])
+    toggle(tracking, self.ButATarget)
+    command(tracking, L["Track None"])
+
+    local filters = group(L["Watch Filters"])
+    toggle(filters, self.ButShowParty)
+    option(filters, "NXWHideUnfinished")
+    option(filters, "NXWHideGroup")
+    option(filters, "NXWHideNotInZone")
+    local distance = filters:AddItem(0, L["Show Quest Distance"], self.Update, self)
+    distance:SetChecked(Nx.qdb.profile.QuestWatch, "ShowDist")
+    option(filters, "NXWHideDist")
+
+    local sorting = group(L["Sort Order"])
+    option(sorting, "NXWPriDist")
+    option(sorting, "NXWPriComplete")
+    option(sorting, "NXWPriLevel")
+
+    local maps, mapEntry = group(L["Map and Quest Givers"])
+    toggle(maps, self.ButShowOnMap)
+    local modes = { OFF or "Off", ALL or "All", L["Dailies and Weeklies"] }
+    local choices = {}
+    local function refreshModes()
+        local current = Nx.db.char.Map.ShowQuestGivers or 1
+        mapEntry:SetText(format("%s (%s)", L["Map and Quest Givers"], modes[current] or modes[1]))
+        for i, item in ipairs(choices) do
+            item:SetText((i == current and "* " or "") .. modes[i])
+        end
+    end
+    for i, label in ipairs(modes) do
+        local mode = i
+        choices[i] = maps:AddItem(0, label, function()
+            if Nx.db.char.Map.ShowQuestGivers ~= mode then
+                local control = self.ButQGivers
+                control:SetState(mode)
+                control.UserFunc(control.User, control)
+            end
+            refreshModes()
+        end)
+    end
+    refresh[#refresh + 1] = refreshModes
+    option(maps, "MapQuestGiversLowLevel")
+    option(maps, "MapQuestGiversHighLevel")
+
+    local appearance = group(L["Watch Appearance"])
+    option(appearance, "WatchFontSize")
+    option(appearance, "WatchFontSpacing")
+    command(appearance, L["Options..."])
+    self.ControlMenu = root
+    self.ControlMenuRefresh = refresh
 end
 
 function Nx.Quest.Watch:OpenControlMenu()
-    if not self.ControlMenu then
-        self:CreateControlMenu (self.List.Frm)
-    end
-    -- The map guide can also change the saved giver mode.
-    self.ButQGivers:SetState (Nx.db.char.Map.ShowQuestGivers or 1)
-    for _, item in ipairs (self.ControlItems) do
-        local button = item.User
-        local state
-        if button == self.ButQGivers then
-            local modes = { OFF or "Off", ALL or "All", L["Dailies and Weeklies"] }
-            state = modes[button:GetState()] or (UNKNOWN or "Unknown")
-        else
-            state = button:GetPressed() and (ON or "On") or (OFF or "Off")
-        end
-        item:SetText (format ("%s (%s)", button.Type.Tip, state))
-    end
+    if not self.ControlMenu then self:CreateControlMenu() end
+    for _, read in ipairs(self.ControlMenuRefresh) do read() end
     self.ControlMenu:Open()
 end
 
@@ -2614,6 +2683,15 @@ function Nx.Quest.Watch:UpdateList()
                             if showItem then
                                 list:ItemSetFrame ("WatchItem~" .. cur.QI .. "~" .. itemImg .. "~" .. itemCharges
                                     .. (self.Modern and "~R" or ""))
+                            elseif Nx.isClassicEra and not Nx.isCamelot and qId == 5321
+                                    and not isComplete and itemScale >= 1
+                                    and C_Item.GetItemCount(13536) > 0 then
+                                -- The escort horn can be carried without a quest-log special-item link.
+                                local icon = C_Item.GetItemIconByID(13536)
+                                if icon then
+                                    list:ItemSetFrame("WatchItem~" .. qi .. "~" .. icon .. "~1~13536"
+                                        .. (self.Modern and "~R" or ""))
+                                end
                             end
                             list:ItemSetButtonTip ((cur.ObjText or "?") .. (cur.PartyDesc or ""))
                             -- Older quest modules expose only the level-based color helper.

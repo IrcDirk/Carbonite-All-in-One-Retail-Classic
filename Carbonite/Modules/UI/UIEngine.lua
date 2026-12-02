@@ -7071,7 +7071,7 @@ function Nx.List:Update (showLast)
 
             if data then
 
-                local typ, v1, v2, v3, v4 = Nx.Split ("~", data)
+                local typ, v1, v2, v3, v4, v5 = Nx.Split ("~", data)
 
 --                Nx.prt ("%s", -(n - 1) * lineH - adjY - offY)
 
@@ -7090,7 +7090,7 @@ function Nx.List:Update (showLast)
 
                     local scale = self.ItemFrameScale * .07 * lineH / 13
 
-                    if v4 == "R" then
+                    if v4 == "R" or v5 == "R" then
                         local sliderW = self.Slider and self.Slider.Frm:GetWidth() or 0
                         f:SetPoint ("TOPRIGHT", lfrm, "TOPRIGHT", -(2 + sliderW) / scale, -((n - 1) * lineH + hdrH) / scale)
                     else
@@ -7107,24 +7107,26 @@ function Nx.List:Update (showLast)
                     local id = tonumber (v1)
                     f:SetID (id)
 
-                    SetItemButtonTexture (f, v2);
+                    SetItemButtonTexture (f, tonumber(v2) or v2);
                     SetItemButtonCount (f, tonumber (v3));
                     f["charges"] = tonumber (v3);
 
                     f["questLogIndex"] = id
 
-                    local start, duration, enable = GetQuestLogSpecialItemCooldown (id)
-                    if start then
-                        CooldownFrame_Set (f.Cooldown, start, duration, enable)
-                        if ( duration > 0 and enable == 0 ) then
-                            SetItemButtonTextureVertexColor (itemButton, 0.4, 0.4, 0.4)
-                        else
-                            SetItemButtonTextureVertexColor (itemButton, 1, 1, 1)
-                        end
-                     end
-
-                    local link, item, charges, showItemWhenComplete = GetQuestLogSpecialItemInfo (tonumber(id))
-                    f:SetAttribute ("item", link)
+                    f.bagItemID = tonumber(v4)
+                    local link, start, duration, enable
+                    if f.bagItemID then
+                        link = "item:" .. f.bagItemID
+                        start, duration, enable = C_Container.GetItemCooldown(f.bagItemID)
+                        f.HotKey:Hide()
+                    else
+                        link = GetQuestLogSpecialItemInfo(id)
+                        start, duration, enable = GetQuestLogSpecialItemCooldown(id)
+                    end
+                    CooldownFrame_Set(f.Cooldown, start or 0, duration or 0, enable or 0)
+                    local tint = duration and duration > 0 and enable == 0 and 0.4 or 1
+                    SetItemButtonTextureVertexColor(f, tint, tint, tint)
+                    f:SetAttribute("item", link)
 
                     if doBind then
                         doBind = false
@@ -9230,6 +9232,7 @@ function Nx.Graph:OnLeave (motion)
 end
 
 function NxWatchListItem_OnUpdate(self, elapsed)
+    if self.bagItemID then return end
     -- Handle range indicator
     local rangeTimer = self.rangeTimer;
     if ( rangeTimer ) then
