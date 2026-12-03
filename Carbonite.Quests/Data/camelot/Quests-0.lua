@@ -8,15 +8,6 @@ end
 
 function Nx.ModQuests:Data0()
     local ModQuests = {
-        [7790] = {
-            Quest = [=[quest:7790|3|0|0|8152|0|0]=],
-            Start = "270191|1422|32|70.08|44.16",
-            End = "668183|1423|32|4.04|32.99",
-        },
-        [8152] = {
-            Quest = [=[quest:8152|3|0|0|97986|0|0]=],
-            Start = "668183|1423|32|4.04|32.99",
-        },
         [60860] = {
             Quest = [=[Your Reward has Arrived!|3|0|0|0|0|0]=],
             Start = "5111|1455|32|18.15|51.45",
@@ -44,11 +35,6 @@ function Nx.ModQuests:Data0()
         },
         [96246] = {
             Quest = [=[Blackmaw Pouches|3|0|0|0|0|0]=],
-        },
-        [96379] = {
-            Quest = [=[State Secrets|3|0|0|0|0|0]=],
-            Start = "214954|1434|32|28.51|75.77",
-            End = "214954|1434|32|28.51|75.77",
         },
         [96602] = {
             Quest = [=[More Unstable Magic|1|0|0|0|0|0]=],
