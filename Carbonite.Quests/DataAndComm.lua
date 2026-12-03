@@ -42,6 +42,67 @@ function Nx.Quest:Unpack (info)
     return name, tonumber(side), tonumber(lvl), tonumber(minlvl), tonumber(nextId), tonumber(category), tonumber(xp)
 end
 
+-- Read character state once for each list refresh. Quest headers always retain base XP.
+function Nx.Quest:GetQuestXPPlayer()
+    if not Nx.isCamelot then return end
+    local level = UnitLevel("player")
+    if not level or level <= 0 then return end
+
+    local maxLevel = GameRulesUtil and GameRulesUtil.GetEffectiveMaxLevelForPlayer
+        and GameRulesUtil.GetEffectiveMaxLevelForPlayer() or Nx.MaxPlayerLevel
+    local capped = maxLevel and maxLevel > 0 and level >= maxLevel
+    return { level = level, earnsXP = not capped and not (IsXPUserDisabled and IsXPUserDisabled()) }
+end
+
+function Nx.Quest:GetQuestXPText(questID, player, inLog, inspected, questLevel, minLevel, baseXP)
+    if not player or (issecretvalue and issecretvalue(questID))
+        or type(questID) ~= "number" or questID <= 0 then return end
+
+    local amount, estimated
+    if not player.earnsXP then
+        amount = 0
+    elseif (inLog or inspected) and GetQuestLogRewardXP then
+        -- The first return is this character's total. Query by ID without changing selection.
+        local total = GetQuestLogRewardXP(questID)
+        if not (issecretvalue and issecretvalue(total)) and type(total) == "number" then
+            if total > 0 then
+                amount = total
+            elseif total == 0 and HaveQuestRewardData then
+                local ready = HaveQuestRewardData(questID)
+                if not (issecretvalue and issecretvalue(ready)) and ready == true then amount = 0 end
+            end
+        end
+    end
+
+    if not questLevel and (not inLog or amount == nil) then
+        local row = Nx.Quests and Nx.Quests[questID]
+        if row and row.Quest then
+            local _, _, level, minimum, _, _, reward = self:Unpack(row.Quest)
+            questLevel, minLevel, baseXP = level, minimum, reward
+        end
+    end
+    if not inLog and minLevel and player.level < minLevel then
+        return format(ITEM_MIN_LEVEL or "Requires Level %d", minLevel)
+    end
+    if amount == nil then
+        -- A zero in the offline files can also mean an unrecorded reward.
+        if not questLevel or questLevel <= 0 or not baseXP or baseXP <= 0 then return end
+        amount = baseXP
+        local over = player.level - questLevel - 5
+        if over > 0 then
+            -- Forever turn-ins on build 70959 retain about half XP at eight or more levels over.
+            local tenths = max(5, 10 - 2 * over)
+            local scaled = floor(baseXP * tenths / 10)
+            local step = scaled <= 100 and 5 or scaled <= 500 and 10 or scaled <= 1000 and 25 or 50
+            amount = floor(scaled / step + 0.5) * step
+        end
+        estimated = true
+    end
+
+    local number = BreakUpLargeNumbers and BreakUpLargeNumbers(amount) or tostring(amount)
+    return (estimated and "~" or "") .. number .. " " .. (XP or "XP")
+end
+
 -------------------------------------------------------------------------------
 -- Resolve a localized quest title with progressive fallback.
 -- Order:

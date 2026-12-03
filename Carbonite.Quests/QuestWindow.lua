@@ -83,6 +83,37 @@ local GetCachedDifficultyColorStr = Nx.Quest.GetCachedDifficultyColorStr
 -- Arithmetic decoding retains modern quest IDs above the 32-bit bit-op range.
 local GetPackedQuestID = Nx.Quest.GetPackedQuestID
 
+local function WithQuestXP(tag, xp)
+    if not xp then return tag end
+    return tag and tag ~= "" and (tag .. "|r  " .. xp) or xp
+end
+
+local xpRefreshPending = false
+local function RefreshQuestXP()
+    if xpRefreshPending then return end
+    xpRefreshPending = true
+    -- Coalesce character changes and multiple reward notifications arriving in one frame.
+    C_Timer.After(0, function()
+        xpRefreshPending = false
+        local list, watch = Nx.Quest.List, Nx.Quest.Watch
+        if watch.Win then watch.ForceListRefresh = true end
+        if list.Win and list.Win:IsShown() then
+            list:Update() -- also refreshes the watch window
+        elseif watch.Win then
+            watch:Update()
+        end
+    end)
+end
+
+local function OnQuestXPDataLoaded(_, questID, success)
+    if not success or (issecretvalue and issecretvalue(questID)) then return end
+    local list = Nx.Quest.List
+    if (Nx.Quest.QIds and Nx.Quest.QIds[questID])
+        or (list.TabSelected == 3 and list.XPSelectedQuestID == questID and list.Win:IsShown()) then
+        RefreshQuestXP()
+    end
+end
+
 -- Quest list
 -------------------------------------------------------------------------------
 
@@ -115,6 +146,12 @@ function Nx.Quest.List:Open()
 
     win:SetUser (self, self.OnWin)
     CarboniteQuest:RegisterEvent ("PLAYER_LOGIN", "OnQuestUpdate")
+    if Nx.isCamelot then
+        CarboniteQuest:RegisterEvent("PLAYER_LEVEL_CHANGED", RefreshQuestXP)
+        CarboniteQuest:RegisterEvent("ENABLE_XP_GAIN", RefreshQuestXP)
+        CarboniteQuest:RegisterEvent("DISABLE_XP_GAIN", RefreshQuestXP)
+        CarboniteQuest:RegisterEvent("QUEST_DATA_LOAD_RESULT", OnQuestXPDataLoaded)
+    end
     --CarboniteQuest:RegisterEvent ("UPDATE_FACTION", "OnQuestUpdate")
     --CarboniteQuest:RegisterEvent ("GARRISON_MISSION_COMPLETE_RESPONSE", "OnQuestUpdate")
     --CarboniteQuest:RegisterEvent ("WORLD_QUEST_COMPLETED_BY_SPELL", "OnQuestUpdate")
@@ -972,6 +1009,7 @@ function Nx.Quest.List:OnTabBar (index, click)
     self.FilterFrm:ClearFocus()
 
     self.TabSelected = index
+    self.XPSelectedQuestID = nil
 
     if index == 1 then
         self.DetailsFrm:Show()
@@ -1355,6 +1393,13 @@ function Nx.Quest.List:OnListEvent (eventName, sel, val2, click)
 --    Nx.prt (format ("Data #%d, Id%d", qIndex, qId))
 
     if eventName == "select" or eventName == "mid" or eventName == "back" then
+
+        if Nx.isCamelot and self.TabSelected == 3 and self.XPSelectedQuestID ~= qId then
+            self.XPSelectedQuestID = qId
+            if qId > 0 and C_QuestLog and C_QuestLog.RequestLoadQuestByID then
+                C_QuestLog.RequestLoadQuestByID(qId)
+            end
+        end
 
         local columnId = val2
 
@@ -2403,6 +2448,7 @@ function Nx.Quest.List:Update()
     local Map = Nx.Map
     local qLocColors = Quest.QLocColors
     local showQId = Nx.qdb.profile.Quest.ShowId
+    local xpPlayer = Quest:GetQuestXPPlayer()
     Quest:PrepareCatalogDisplay("quest-list-display")
 
     -- Title
@@ -2570,7 +2616,7 @@ function Nx.Quest.List:Update()
                     end
 
                     list:ItemSet (2, nameStr)
-                    list:ItemSet (4, tag)
+                    list:ItemSet (4, WithQuestXP(tag, Quest:GetQuestXPText(qId, xpPlayer, qn > 0)))
 
                     if self.QOpts.NXShowObj then
 
@@ -2799,7 +2845,7 @@ function Nx.Quest.List:Update()
             if not quest then
                 Nx.prt (L["nil quest %s"], qId)
             end
-            local qname, side, lvl, minlvl, next = Quest:Unpack (quest["Quest"])
+            local qname, side, lvl, minlvl, next, _, baseXP = Quest:Unpack (quest["Quest"])
 
             local status, qTime = Nx.Quest:GetQuest (qId)
             local qCompleted = status == "C"
@@ -2955,7 +3001,12 @@ function Nx.Quest.List:Update()
                     local questTip = "@" .. qId
 
                     list:ItemSet (2, str)
-                    list:ItemSet (4, tag)
+                    local xp
+                    if not qCompleted or qIds[qId] then
+                        xp = Quest:GetQuestXPText(qId, xpPlayer, qIds[qId],
+                            self.XPSelectedQuestID == qId, lvl, minlvl, baseXP)
+                    end
+                    list:ItemSet (4, WithQuestXP(tag, xp))
 
                     if sName then
                         list:ItemAdd (qId * 0x10000)

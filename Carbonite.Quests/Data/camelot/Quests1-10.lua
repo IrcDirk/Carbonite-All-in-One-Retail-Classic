@@ -9,7 +9,7 @@ end
 function Nx.ModQuests:Data1()
     local ModQuests = {
         [6] = {
-            Quest = [=[Bounty on Garrick Padfoot|1|5|2|0|0|0]=],
+            Quest = [=[Bounty on Garrick Padfoot|1|5|2|0|0|335]=],
             Start = "823|1429|32|48.17|42.94",
             End = "823|1429|32|48.17|42.94",
             Objectives = {
@@ -19,7 +19,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [7] = {
-            Quest = [=[Kobold Camp Cleanup|1|2|1|15|0|0]=],
+            Quest = [=[Kobold Camp Cleanup|1|2|1|15|0|170]=],
             Start = "197|1429|32|48.92|41.61",
             End = "197|1429|32|48.92|41.61",
             Objectives = {
@@ -38,12 +38,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [8] = {
-            Quest = [=[A Rogue's Deal|2|5|1|0|0|0]=],
+            Quest = [=[A Rogue's Deal|2|5|1|0|0|110]=],
             Start = "6784|1420|32|38.23|56.79",
             End = "5688|1420|32|61.71|52.05",
         },
         [11] = {
-            Quest = [=[Riverpaw Gnoll Bounty|1|10|6|0|0|0]=],
+            Quest = [=[Riverpaw Gnoll Bounty|1|10|6|0|0|840]=],
             Start = "963|1429|32|24.23|74.45",
             End = "963|1429|32|24.23|74.45",
             Objectives = {
@@ -110,7 +110,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [15] = {
-            Quest = [=[Investigate Echo Ridge|1|3|1|21|0|0]=],
+            Quest = [=[Investigate Echo Ridge|1|3|1|21|0|250]=],
             Start = "197|1429|32|48.92|41.61",
             End = "197|1429|32|48.92|41.61",
             Objectives = {
@@ -154,7 +154,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [18] = {
-            Quest = [=[Brotherhood of Thieves|1|4|2|0|0|0]=],
+            Quest = [=[Brotherhood of Thieves|1|4|2|0|0|355]=],
             Start = "823|1429|32|48.17|42.94",
             End = "823|1429|32|48.17|42.94",
             Objectives = {
@@ -186,7 +186,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [21] = {
-            Quest = [=[Skirmish at Echo Ridge|1|5|1|54|0|0]=],
+            Quest = [=[Skirmish at Echo Ridge|1|5|1|54|0|450]=],
             Start = "197|1429|32|48.92|41.61",
             End = "197|1429|32|48.92|41.61",
             Objectives = {
@@ -208,7 +208,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [33] = {
-            Quest = [=[Wolves Across the Border|1|2|1|0|0|0]=],
+            Quest = [=[Wolves Across the Border|1|2|1|0|0|170]=],
             Start = "196|1429|32|48.94|40.16",
             End = "196|1429|32|48.94|40.16",
             Objectives = {
@@ -240,37 +240,37 @@ function Nx.ModQuests:Data1()
             },
         },
         [35] = {
-            Quest = [=[Further Concerns|1|10|7|37|0|0]=],
+            Quest = [=[Further Concerns|1|10|7|37|0|420]=],
             Start = "240|1429|32|42.11|65.93",
             End = "261|1429|32|73.97|72.18",
         },
         [36] = {
-            Quest = [=[Westfall Stew|1|10|9|38|0|0]=],
+            Quest = [=[Westfall Stew|1|10|9|38|0|420]=],
             Start = "238|1436|32|59.92|19.42",
             End = "235|1436|32|56.42|30.52",
         },
         [37] = {
-            Quest = [=[Find the Lost Guards|1|10|7|45|0|0]=],
+            Quest = [=[Find the Lost Guards|1|10|7|45|0|210]=],
             Start = "261|1429|32|73.97|72.18",
             End = "55|1429|32|72.66|60.34",
         },
         [39] = {
-            Quest = [=[Deliver Thomas' Report|1|10|7|59|0|0]=],
+            Quest = [=[Deliver Thomas' Report|1|10|7|59|0|1050]=],
             Start = "261|1429|32|73.97|72.18",
             End = "240|1429|32|42.11|65.93",
         },
         [40] = {
-            Quest = [=[A Fishy Peril|1|10|7|35|0|0]=],
+            Quest = [=[A Fishy Peril|1|10|7|35|0|85]=],
             Start = "241|1429|32|42.14|67.26",
             End = "240|1429|32|42.11|65.93",
         },
         [45] = {
-            Quest = [=[Discover Rolf's Fate|1|10|7|71|0|0]=],
+            Quest = [=[Discover Rolf's Fate|1|10|7|71|0|420]=],
             Start = "55|1429|32|72.66|60.34",
             End = "56|1429|32|79.80|55.50",
         },
         [46] = {
-            Quest = [=[Bounty on Murlocs|1|10|7|0|0|0]=],
+            Quest = [=[Bounty on Murlocs|1|10|7|0|0|840]=],
             Start = "261|1429|32|73.97|72.18",
             End = "261|1429|32|73.97|72.18",
             Objectives = {
@@ -366,7 +366,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [47] = {
-            Quest = [=[Gold Dust Exchange|1|7|4|0|0|0]=],
+            Quest = [=[Gold Dust Exchange|1|7|4|0|0|630]=],
             Start = "241|1429|32|42.14|67.26",
             End = "241|1429|32|42.14|67.26",
             Objectives = {
@@ -416,7 +416,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [52] = {
-            Quest = [=[Protect the Frontier|1|10|7|0|0|0]=],
+            Quest = [=[Protect the Frontier|1|10|7|0|0|630]=],
             Start = "261|1429|32|73.97|72.18",
             End = "261|1429|32|73.97|72.18",
             Objectives = {
@@ -716,17 +716,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [54] = {
-            Quest = [=[Report to Goldshire|1|5|1|0|0|0]=],
+            Quest = [=[Report to Goldshire|1|5|1|0|0|225]=],
             Start = "197|1429|32|48.92|41.61",
             End = "240|1429|32|42.11|65.93",
         },
         [59] = {
-            Quest = [=[Cloth and Leather Armor|1|10|7|0|0|0]=],
+            Quest = [=[Cloth and Leather Armor|1|10|7|0|0|210]=],
             Start = "240|1429|32|42.11|65.93",
             End = "278|1429|32|79.46|68.79",
         },
         [60] = {
-            Quest = [=[Kobold Candles|1|7|3|61|0|0]=],
+            Quest = [=[Kobold Candles|1|7|3|61|0|475]=],
             Start = "253|1429|32|43.32|65.70",
             End = "253|1429|32|43.32|65.70",
             Objectives = {
@@ -776,12 +776,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [61] = {
-            Quest = [=[Shipment to Stormwind|1|7|3|0|0|0]=],
+            Quest = [=[Shipment to Stormwind|1|7|3|0|0|790]=],
             Start = "253|1429|32|43.32|65.70",
             End = "279|1453|32|63.16|74.40",
         },
         [62] = {
-            Quest = [=[The Fargodeep Mine|1|7|4|76|0|0]=],
+            Quest = [=[The Fargodeep Mine|1|7|4|76|0|475]=],
             Start = "240|1429|32|42.11|65.93",
             End = "240|1429|32|42.11|65.93",
             Objectives = {
@@ -791,12 +791,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [71] = {
-            Quest = [=[Report to Thomas|1|10|7|39|0|0]=],
+            Quest = [=[Report to Thomas|1|10|7|39|0|210]=],
             Start = "56|1429|32|79.80|55.50",
             End = "261|1429|32|73.97|72.18",
         },
         [76] = {
-            Quest = [=[The Jasperlode Mine|1|10|4|239|0|0]=],
+            Quest = [=[The Jasperlode Mine|1|10|4|239|0|840]=],
             Start = "240|1429|32|42.11|65.93",
             End = "240|1429|32|42.11|65.93",
             Objectives = {
@@ -806,7 +806,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [83] = {
-            Quest = [=[Red Linen Goods|1|9|4|0|0|0]=],
+            Quest = [=[Red Linen Goods|1|9|4|0|0|780]=],
             Start = "278|1429|32|79.46|68.79",
             End = "278|1429|32|79.46|68.79",
             Objectives = {
@@ -860,17 +860,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [84] = {
-            Quest = [=[Back to Billy|1|6|5|87|0|0]=],
+            Quest = [=[Back to Billy|1|6|5|87|0|135]=],
             Start = "246|1429|32|34.49|84.25",
             End = "247|1429|32|43.13|85.72",
         },
         [85] = {
-            Quest = [=[Lost Necklace|1|6|5|86|0|0]=],
+            Quest = [=[Lost Necklace|1|6|5|86|0|135]=],
             Start = "246|1429|32|34.49|84.25",
             End = "247|1429|32|43.13|85.72",
         },
         [86] = {
-            Quest = [=[Pie for Billy|1|6|5|84|0|0]=],
+            Quest = [=[Pie for Billy|1|6|5|84|0|405]=],
             Start = "247|1429|32|43.13|85.72",
             End = "246|1429|32|34.49|84.25",
             Objectives = {
@@ -960,7 +960,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [87] = {
-            Quest = [=[Goldtooth|1|8|5|0|0|0]=],
+            Quest = [=[Goldtooth|1|8|5|0|0|880]=],
             Start = "247|1429|32|43.13|85.72",
             End = "246|1429|32|34.49|84.25",
             Objectives = {
@@ -974,7 +974,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [88] = {
-            Quest = [=[Princess Must Die!|1|9|6|0|0|0]=],
+            Quest = [=[Princess Must Die!|1|9|6|0|0|780]=],
             Start = "244|1429|32|34.66|84.48",
             End = "244|1429|32|34.66|84.48",
             Objectives = {
@@ -988,27 +988,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [106] = {
-            Quest = [=[Young Lovers|1|6|5|111|0|0]=],
+            Quest = [=[Young Lovers|1|6|5|111|0|135]=],
             Start = "251|1429|32|43.15|89.62",
             End = "252|1429|32|29.84|86.00",
         },
         [107] = {
-            Quest = [=[Note to William|1|6|5|112|0|0]=],
+            Quest = [=[Note to William|1|6|5|112|0|135]=],
             Start = "248|1429|32|34.94|83.86",
             End = "253|1429|32|43.32|65.70",
         },
         [109] = {
-            Quest = [=[Report to Gryan Stoutmantle|1|10|9|0|0|0]=],
+            Quest = [=[Report to Gryan Stoutmantle|1|10|9|0|0|630]=],
             Start = "963|1429|32|24.23|74.45",
             End = "234|1436|32|56.33|47.52",
         },
         [111] = {
-            Quest = [=[Speak with Gramma|1|6|5|107|0|0]=],
+            Quest = [=[Speak with Gramma|1|6|5|107|0|135]=],
             Start = "252|1429|32|29.84|86.00",
             End = "248|1429|32|34.94|83.86",
         },
         [112] = {
-            Quest = [=[Collecting Kelp|1|7|5|114|0|0]=],
+            Quest = [=[Collecting Kelp|1|7|5|114|0|315]=],
             Start = "253|1429|32|43.32|65.70",
             End = "253|1429|32|43.32|65.70",
             Objectives = {
@@ -1034,17 +1034,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [114] = {
-            Quest = [=[The Escape|1|7|5|0|0|0]=],
+            Quest = [=[The Escape|1|7|5|0|0|790]=],
             Start = "253|1429|32|43.32|65.70",
             End = "251|1429|32|43.15|89.62",
         },
         [123] = {
-            Quest = [=[The Collector|1|10|7|147|0|0]=],
+            Quest = [=[The Collector|1|10|7|147|0|210]=],
             Start = "97|1429|32|26.46|86.65",
             End = "240|1429|32|42.11|65.93",
         },
         [147] = {
-            Quest = [=[Manhunt|1|10|7|0|0|0]=],
+            Quest = [=[Manhunt|1|10|7|0|0|840]=],
             Start = "240|1429|32|42.11|65.93",
             End = "240|1429|32|42.11|65.93",
             Objectives = {
@@ -1054,7 +1054,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [170] = {
-            Quest = [=[A New Threat|1|2|1|0|0|0]=],
+            Quest = [=[A New Threat|1|2|1|0|0|170]=],
             Start = "713|1426|32|29.71|71.25",
             End = "713|1426|32|29.71|71.25",
             Objectives = {
@@ -1121,7 +1121,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [179] = {
-            Quest = [=[Dwarven Outfitters|1|1|1|0|0|0]=],
+            Quest = [=[Dwarven Outfitters|1|1|1|0|0|80]=],
             Start = "658|1426|32|29.93|71.20",
             End = "658|1426|32|29.93|71.20",
             Objectives = {
@@ -1153,7 +1153,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [182] = {
-            Quest = [=[The Troll Cave|1|4|1|218|0|0]=],
+            Quest = [=[The Troll Cave|1|4|1|218|0|355]=],
             Start = "786|1426|32|25.08|75.71",
             End = "786|1426|32|25.08|75.71",
             Objectives = {
@@ -1185,7 +1185,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [183] = {
-            Quest = [=[The Boar Hunter|1|3|1|0|0|0]=],
+            Quest = [=[The Boar Hunter|1|3|1|0|0|250]=],
             Start = "714|1426|32|22.60|71.43",
             End = "714|1426|32|22.60|71.43",
             Objectives = {
@@ -1222,12 +1222,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [184] = {
-            Quest = [=[Furlbrow's Deed|1|9|8|0|0|0]=],
+            Quest = [=[Furlbrow's Deed|1|9|8|0|0|590]=],
             Start = "116|1429|32|24.65|58.71",
             End = "237|1436|32|59.95|19.36",
         },
         [218] = {
-            Quest = [=[The Stolen Journal|1|5|1|282|0|0]=],
+            Quest = [=[The Stolen Journal|1|5|1|282|0|560]=],
             Start = "786|1426|32|25.08|75.71",
             End = "786|1426|32|25.08|75.71",
             Objectives = {
@@ -1237,27 +1237,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [233] = {
-            Quest = [=[Coldridge Valley Mail Delivery|1|3|1|234|0|0]=],
+            Quest = [=[Coldridge Valley Mail Delivery|1|3|1|234|0|190]=],
             Start = "658|1426|32|29.93|71.20",
             End = "714|1426|32|22.60|71.43",
         },
         [234] = {
-            Quest = [=[Coldridge Valley Mail Delivery|1|4|1|0|0|0]=],
+            Quest = [=[Coldridge Valley Mail Delivery|1|4|1|0|0|270]=],
             Start = "714|1426|32|22.60|71.43",
             End = "786|1426|32|25.08|75.71",
         },
         [239] = {
-            Quest = [=[Westbrook Garrison Needs Help!|1|10|6|11|0|0]=],
+            Quest = [=[Westbrook Garrison Needs Help!|1|10|6|11|0|210]=],
             Start = "240|1429|32|42.11|65.93",
             End = "963|1429|32|24.23|74.45",
         },
         [282] = {
-            Quest = [=[Senir's Observations|1|5|1|420|0|0]=],
+            Quest = [=[Senir's Observations|1|5|1|420|0|335]=],
             Start = "786|1426|32|25.08|75.71",
             End = "1965|1426|32|33.48|71.84",
         },
         [287] = {
-            Quest = [=[Frostmane Hold|1|9|7|291|0|0]=],
+            Quest = [=[Frostmane Hold|1|9|7|291|0|590]=],
             Start = "1252|1426|32|46.73|53.83",
             End = "1252|1426|32|46.73|53.83",
             Objectives = {
@@ -1295,7 +1295,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [291] = {
-            Quest = [=[The Reports|1|10|1|0|0|0]=],
+            Quest = [=[The Reports|1|10|1|0|0|420]=],
             Start = "1252|1426|32|46.73|53.83",
             End = "1274|1455|32|39.55|57.49",
         },
@@ -1310,17 +1310,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [310] = {
-            Quest = [=[Bitter Rivals|1|6|2|311|0|0]=],
+            Quest = [=[Bitter Rivals|1|6|2|311|0|135]=],
             Start = "1375|1426|32|30.19|45.53",
             End = "270|1426|32|47.72|52.70",
         },
         [311] = {
-            Quest = [=[Return to Marleth|1|7|2|0|0|0]=],
+            Quest = [=[Return to Marleth|1|7|2|0|0|630]=],
             Start = "270|1426|32|47.72|52.70",
             End = "1375|1426|32|30.19|45.53",
         },
         [313] = {
-            Quest = [=[The Grizzled Den|1|7|4|0|0|0]=],
+            Quest = [=[The Grizzled Den|1|7|4|0|0|630]=],
             Start = "1377|1426|32|49.62|48.61",
             End = "1377|1426|32|49.62|48.61",
             Objectives = {
@@ -1352,7 +1352,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [315] = {
-            Quest = [=[The Perfect Stout|1|9|5|413|0|0]=],
+            Quest = [=[The Perfect Stout|1|9|5|413|0|780]=],
             Start = "1374|1426|32|30.19|45.73",
             End = "1374|1426|32|30.19|45.73",
             Objectives = {
@@ -1382,7 +1382,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [317] = {
-            Quest = [=[Stocking Jetsteam|1|6|2|318|0|0]=],
+            Quest = [=[Stocking Jetsteam|1|6|2|318|0|680]=],
             Start = "1378|1426|32|49.43|48.41",
             End = "1378|1426|32|49.43|48.41",
             Objectives = {
@@ -1677,12 +1677,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [318] = {
-            Quest = [=[Evershine|1|7|2|319|0|0]=],
+            Quest = [=[Evershine|1|7|2|319|0|160]=],
             Start = "1378|1426|32|49.43|48.41",
             End = "1374|1426|32|30.19|45.73",
         },
         [319] = {
-            Quest = [=[A Favor for Evershine|1|8|2|320|0|0]=],
+            Quest = [=[A Favor for Evershine|1|8|2|320|0|530]=],
             Start = "1374|1426|32|30.19|45.73",
             End = "1374|1426|32|30.19|45.73",
             Objectives = {
@@ -2072,32 +2072,32 @@ function Nx.ModQuests:Data1()
             },
         },
         [320] = {
-            Quest = [=[Return to Bellowfiz|1|8|2|0|0|0]=],
+            Quest = [=[Return to Bellowfiz|1|8|2|0|0|880]=],
             Start = "1374|1426|32|30.19|45.73",
             End = "1378|1426|32|49.43|48.41",
         },
         [332] = {
-            Quest = [=[Wine Shop Advert|1|2|1|0|0|0]=],
+            Quest = [=[Wine Shop Advert|1|2|1|0|0|130]=],
             Start = "1432|1453|32|63.77|73.59",
             End = "1431|1453|32|60.28|76.75",
         },
         [333] = {
-            Quest = [=[Harlan Needs a Resupply|1|2|1|0|0|0]=],
+            Quest = [=[Harlan Needs a Resupply|1|2|1|0|0|85]=],
             Start = "1427|1453|32|62.32|67.95",
             End = "1428|1453|32|58.10|67.49",
         },
         [334] = {
-            Quest = [=[Package for Thurman|1|2|1|0|0|0]=],
+            Quest = [=[Package for Thurman|1|2|1|0|0|130]=],
             Start = "1428|1453|32|58.10|67.49",
             End = "1429|1453|32|52.59|83.40",
         },
         [355] = {
-            Quest = [=[Speak with Sevren|2|10|7|408|0|0]=],
+            Quest = [=[Speak with Sevren|2|10|7|408|0|85]=],
             Start = "1500|1420|32|61.72|52.29",
             End = "1499|1420|32|61.26|50.84",
         },
         [357] = {
-            Quest = [=[The Lich's Identity|2|8|5|366|0|0]=],
+            Quest = [=[The Lich's Identity|2|8|5|366|0|530]=],
             Start = "1498|1458|32|84.07|17.45",
             End = "1498|1458|32|84.07|17.45",
             Objectives = {
@@ -2111,7 +2111,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [358] = {
-            Quest = [=[Graverobbers|2|8|4|0|0|0]=],
+            Quest = [=[Graverobbers|2|8|4|0|0|700]=],
             Start = "1499|1420|32|61.26|50.84",
             End = "1499|1420|32|61.26|50.84",
             Objectives = {
@@ -2180,22 +2180,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [359] = {
-            Quest = [=[Forsaken Duties|2|9|6|360|0|0]=],
+            Quest = [=[Forsaken Duties|2|9|6|360|0|195]=],
             Start = "1499|1420|32|61.26|50.84",
             End = "1495|1420|32|65.49|60.25",
         },
         [360] = {
-            Quest = [=[Return to the Magistrate|2|9|6|0|0|0]=],
+            Quest = [=[Return to the Magistrate|2|9|6|0|0|390]=],
             Start = "1495|1420|32|65.49|60.25",
             End = "1499|1420|32|61.26|50.84",
         },
         [361] = {
-            Quest = [=[A Letter Undelivered|2|7|4|0|0|0]=],
+            Quest = [=[A Letter Undelivered|2|7|4|0|0|475]=],
             Start = "1520|1420|32|48.74|44.24",
             End = "1560|1420|32|61.58|52.60",
         },
         [362] = {
-            Quest = [=[The Haunted Mills|2|10|7|0|0|0]=],
+            Quest = [=[The Haunted Mills|2|10|7|0|0|420]=],
             Start = "1500|1420|32|61.72|52.29",
             End = "1500|1420|32|61.72|52.29",
             Objectives = {
@@ -2208,12 +2208,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [363] = {
-            Quest = [=[Rude Awakening|2|1|1|364|0|0]=],
+            Quest = [=[Rude Awakening|2|1|1|364|0|40]=],
             Start = "1568|1420|32|30.22|71.65",
             End = "1569|1420|32|30.84|66.20",
         },
         [364] = {
-            Quest = [=[The Mindless Ones|2|2|1|0|0|0]=],
+            Quest = [=[The Mindless Ones|2|2|1|0|0|170]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "1569|1420|32|30.84|66.20",
             Objectives = {
@@ -2245,7 +2245,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [365] = {
-            Quest = [=[Fields of Grief|2|7|4|407|0|0]=],
+            Quest = [=[Fields of Grief|2|7|4|407|0|630]=],
             Start = "1519|1420|32|40.91|54.17",
             End = "1518|1420|32|59.45|52.40",
             Objectives = {
@@ -2271,12 +2271,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [366] = {
-            Quest = [=[Return the Book|2|8|5|409|0|0]=],
+            Quest = [=[Return the Book|2|8|5|409|0|350]=],
             Start = "1498|1458|32|84.07|17.45",
             End = "1497|1420|32|68.20|41.92",
         },
         [367] = {
-            Quest = [=[A New Plague|2|6|6|368|0|0]=],
+            Quest = [=[A New Plague|2|6|6|368|0|540]=],
             Start = "1518|1420|32|59.45|52.40",
             End = "1518|1420|32|59.45|52.40",
             Objectives = {
@@ -2483,7 +2483,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [368] = {
-            Quest = [=[A New Plague|2|9|6|369|0|0]=],
+            Quest = [=[A New Plague|2|9|6|369|0|780]=],
             Start = "1518|1420|32|59.45|52.40",
             End = "1518|1420|32|59.45|52.40",
             Objectives = {
@@ -2595,7 +2595,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [370] = {
-            Quest = [=[At War With The Scarlet Crusade|2|9|5|371|0|0]=],
+            Quest = [=[At War With The Scarlet Crusade|2|9|5|371|0|780]=],
             Start = "1515|1420|32|60.59|51.76",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -2660,7 +2660,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [371] = {
-            Quest = [=[At War With The Scarlet Crusade|2|10|5|372|0|0]=],
+            Quest = [=[At War With The Scarlet Crusade|2|10|5|372|0|840]=],
             Start = "1515|1420|32|60.59|51.76",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -2712,7 +2712,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [374] = {
-            Quest = [=[Proof of Demise|2|7|5|0|0|0]=],
+            Quest = [=[Proof of Demise|2|7|5|0|0|630]=],
             Start = "1652|1420|32|60.93|52.01",
             End = "1652|1420|32|60.93|52.01",
             Objectives = {
@@ -2750,7 +2750,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [375] = {
-            Quest = [=[The Chill of Death|2|8|7|0|0|0]=],
+            Quest = [=[The Chill of Death|2|8|7|0|0|700]=],
             Start = "1521|1420|32|61.89|52.73",
             End = "1521|1420|32|61.89|52.73",
             Objectives = {
@@ -2924,7 +2924,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [376] = {
-            Quest = [=[The Damned|2|2|2|0|0|0]=],
+            Quest = [=[The Damned|2|2|2|0|0|170]=],
             Start = "1661|1420|32|30.86|66.05",
             End = "1661|1420|32|30.86|66.05",
             Objectives = {
@@ -2996,7 +2996,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [380] = {
-            Quest = [=[Night Web's Hollow|2|4|2|381|0|0]=],
+            Quest = [=[Night Web's Hollow|2|4|2|381|0|355]=],
             Start = "1570|1420|32|32.15|66.01",
             End = "1570|1420|32|32.15|66.01",
             Objectives = {
@@ -3028,7 +3028,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [381] = {
-            Quest = [=[The Scarlet Crusade|2|4|2|382|0|0]=],
+            Quest = [=[The Scarlet Crusade|2|4|2|382|0|355]=],
             Start = "1570|1420|32|32.15|66.01",
             End = "1570|1420|32|32.15|66.01",
             Objectives = {
@@ -3056,7 +3056,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [382] = {
-            Quest = [=[The Red Messenger|2|5|2|383|0|0]=],
+            Quest = [=[The Red Messenger|2|5|2|383|0|670]=],
             Start = "1570|1420|32|32.15|66.01",
             End = "1570|1420|32|32.15|66.01",
             Objectives = {
@@ -3066,12 +3066,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [383] = {
-            Quest = [=[Vital Intelligence|2|5|2|0|0|0]=],
+            Quest = [=[Vital Intelligence|2|5|2|0|0|335]=],
             Start = "1570|1420|32|32.15|66.01",
             End = "1515|1420|32|60.59|51.76",
         },
         [384] = {
-            Quest = [=[Beer Basted Boar Ribs|1|7|5|0|0|0]=],
+            Quest = [=[Beer Basted Boar Ribs|1|7|5|0|5|630]=],
             Start = "1267|1426|32|46.83|52.36",
             End = "1267|1426|32|46.83|52.36",
             Objectives = {
@@ -3227,7 +3227,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [398] = {
-            Quest = [=[Wanted: Maggot Eye|2|10|4|0|0|0]=],
+            Quest = [=[WANTED: Maggot Eye|2|10|6|0|0|840]=],
             Start = "711|1420|32|60.74|51.50",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -3237,7 +3237,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [400] = {
-            Quest = [=[Tools for Steelgrill|1|5|2|0|0|0]=],
+            Quest = [=[Tools for Steelgrill|1|5|2|0|0|110]=],
             Start = "1872|1426|32|46.02|51.68",
             End = "1376|1426|32|50.44|49.09",
         },
@@ -3247,7 +3247,7 @@ function Nx.ModQuests:Data1()
             End = "269|1426|32|47.72|52.70",
         },
         [404] = {
-            Quest = [=[A Putrid Task|2|6|4|0|0|0]=],
+            Quest = [=[A Putrid Task|2|6|4|0|0|405]=],
             Start = "1496|1420|32|58.20|51.45",
             End = "1496|1420|32|58.20|51.45",
             Objectives = {
@@ -3284,12 +3284,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [405] = {
-            Quest = [=[The Prodigal Lich|2|8|5|357|0|0]=],
+            Quest = [=[The Prodigal Lich|2|8|5|357|0|175]=],
             Start = "1499|1420|32|61.26|50.84",
             End = "1498|1458|32|84.07|17.45",
         },
         [407] = {
-            Quest = [=[Fields of Grief|2|7|4|0|0|0]=],
+            Quest = [=[Fields of Grief|2|7|4|0|0|160]=],
             Start = "1518|1420|32|59.45|52.40",
             End = "1931|1420|32|61.97|51.29",
         },
@@ -3304,7 +3304,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [412] = {
-            Quest = [=[Operation Recombobulation|1|10|7|0|0|0]=],
+            Quest = [=[Operation Recombobulation|1|10|7|0|0|840]=],
             Start = "1269|1426|32|45.85|49.37",
             End = "1269|1426|32|45.85|49.37",
             Objectives = {
@@ -3355,94 +3355,32 @@ function Nx.ModQuests:Data1()
             },
         },
         [413] = {
-            Quest = [=[Shimmer Stout|1|10|8|414|0|0]=],
+            Quest = [=[Shimmer Stout|1|10|8|414|0|420]=],
             Start = "1374|1426|32|30.19|45.73",
             End = "1959|1426|32|86.28|48.81",
         },
         [414] = {
-            Quest = [=[Stout to Kadrell|1|10|8|0|0|0]=],
+            Quest = [=[Stout to Kadrell|1|10|8|0|0|630]=],
             Start = "1959|1426|32|86.28|48.81",
             End = "1340|1432|32|32.63|49.74",
         },
         [415] = {
-            Quest = [=[Rejold's New Brew|1|10|8|413|0|0]=],
+            Quest = [=[Rejold's New Brew|1|10|8|413|0|85]=],
             Start = "1872|1426|32|46.02|51.68",
             End = "1374|1426|32|30.19|45.73",
         },
         [419] = {
-            Quest = [=[The Lost Pilot|1|10|8|417|0|0]=],
+            Quest = [=[The Lost Pilot|1|10|8|417|0|420]=],
             Start = "1960|1426|32|83.89|39.19",
             End = "2059|1426|32|79.67|36.17",
         },
         [420] = {
-            Quest = [=[Senir's Observations|1|5|1|287|0|0]=],
+            Quest = [=[Senir's Observations|1|5|1|287|0|335]=],
             Start = "1965|1426|32|33.48|71.84",
             End = "1252|1426|32|46.73|53.83",
         },
-        [421] = {
-            Quest = [=[Prove Your Worth|2|10|9|422|0|0]=],
-            Start = "1938|1421|32|44.19|39.78",
-            End = "1938|1421|32|44.19|39.78",
-            Objectives = {
-                [1] = {
-                    "Moonrage Whitescalp|1421|35|56|17.5|5.01|3.34",
-                    "Moonrage Whitescalp|1421|35|55.5|18|15.03|3.34",
-                    "Moonrage Whitescalp|1421|35|55|18.5|25.05|3.34",
-                    "Moonrage Whitescalp|1421|35|54.5|19|35.07|3.34",
-                    "Moonrage Whitescalp|1421|35|54|19.5|35.07|6.68",
-                    "Moonrage Whitescalp|1421|35|53.5|20.5|40.08|3.34",
-                    "Moonrage Whitescalp|1421|35|53|21|40.08|6.68",
-                    "Moonrage Whitescalp|1421|35|52.5|22|45.09|3.34",
-                    "Moonrage Whitescalp|1421|35|52.5|22.5|40.08|3.34",
-                    "Moonrage Whitescalp|1421|35|52|23|45.09|3.34",
-                    "Moonrage Whitescalp|1421|35|51.5|23.5|50.1|6.68",
-                    "Moonrage Whitescalp|1421|35|51|24.5|60.12|6.68",
-                    "Moonrage Whitescalp|1421|35|50.5|25.5|65.13|3.34",
-                    "Moonrage Whitescalp|1421|35|50|26|65.13|3.34",
-                    "Moonrage Whitescalp|1421|35|50.5|26.5|55.11|3.34",
-                    "Moonrage Whitescalp|1421|35|50.5|27|50.1|3.34",
-                    "Moonrage Whitescalp|1421|35|50.5|27.5|45.09|3.34",
-                    "Moonrage Whitescalp|1421|35|50.5|28|40.08|3.34",
-                    "Moonrage Whitescalp|1421|35|51|28.5|30.06|3.34",
-                    "Moonrage Whitescalp|1421|35|51.5|29|20.04|3.34",
-                    "Moonrage Whitescalp|1421|35|52.5|29.5|5.01|3.34",
-                    "Moonrage Whitescalp|1421|35|48.5|30.5|5.01|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|31|20.04|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|31.5|25.05|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|32|20.04|3.34",
-                    "Moonrage Whitescalp|1421|35|47|32.5|30.06|10.02",
-                    "Moonrage Whitescalp|1421|35|46.5|34|40.08|3.34",
-                    "Moonrage Whitescalp|1421|35|47|34.5|35.07|6.68",
-                    "Moonrage Whitescalp|1421|35|47.5|35.5|25.05|6.68",
-                    "Moonrage Whitescalp|1421|35|47.5|36.5|30.06|3.34",
-                    "Moonrage Whitescalp|1421|35|52.5|36.5|5.01|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|37|35.07|3.34",
-                    "Moonrage Whitescalp|1421|35|52|37|15.03|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|37.5|65.13|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|38|70.14|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|38.5|75.15|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|39|80.16|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|39.5|85.17|3.34",
-                    "Moonrage Whitescalp|1421|35|47|40|95.19|3.34",
-                    "Moonrage Whitescalp|1421|35|47|40.5|90.18|3.34",
-                    "Moonrage Whitescalp|1421|35|47.5|41|85.17|3.34",
-                    "Moonrage Whitescalp|1421|35|48|41.5|5.01|3.34",
-                    "Moonrage Whitescalp|1421|35|49|41.5|65.13|3.34",
-                    "Moonrage Whitescalp|1421|35|49.5|42|60.12|3.34",
-                    "Moonrage Whitescalp|1421|35|50|42.5|55.11|6.68",
-                    "Moonrage Whitescalp|1421|35|50.5|43.5|50.1|13.36",
-                    "Moonrage Whitescalp|1421|35|50.5|45.5|35.07|3.34",
-                    "Moonrage Whitescalp|1421|35|50|46|35.07|3.34",
-                    "Moonrage Whitescalp|1421|35|50|46.5|30.06|3.34",
-                    "Moonrage Whitescalp|1421|35|50|47|25.05|3.34",
-                    "Moonrage Whitescalp|1421|35|49.5|47.5|25.05|3.34",
-                    "Moonrage Whitescalp|1421|35|50|48|15.03|3.34",
-                    "Moonrage Whitescalp|1421|35|50.5|48.5|5.01|3.34",
-                },
-            },
-        },
         [426] = {
-            Quest = [=[The Mills Overrun|2|8|6|0|0|0]=],
+            Quest = [=[The Mills Overrun|2|8|6|0|0|880]=],
             Start = "1496|1420|32|58.20|51.45",
             End = "1496|1420|32|58.20|51.45",
             Objectives = {
@@ -3525,7 +3463,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [427] = {
-            Quest = [=[At War With The Scarlet Crusade|2|8|5|370|0|0]=],
+            Quest = [=[At War With The Scarlet Crusade|2|8|5|370|0|700]=],
             Start = "1515|1420|32|60.59|51.76",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -3554,7 +3492,7 @@ function Nx.ModQuests:Data1()
             End = "1586|1420|32|68.16|42.02",
         },
         [432] = {
-            Quest = [=[Those Blasted Troggs!|1|9|5|0|0|0]=],
+            Quest = [=[Those Blasted Troggs!|1|9|5|0|0|590]=],
             Start = "1254|1426|32|69.08|56.33",
             End = "1254|1426|32|69.08|56.33",
             Objectives = {
@@ -3586,12 +3524,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [445] = {
-            Quest = [=[Delivery to Silverpine Forest|2|10|9|0|0|0]=],
+            Quest = [=[Delivery to Silverpine Forest|2|10|9|0|0|630]=],
             Start = "1518|1420|32|59.45|52.40",
             End = "1937|1421|32|42.80|40.86",
         },
         [456] = {
-            Quest = [=[The Balance of Nature|1|2|1|457|0|0]=],
+            Quest = [=[The Balance of Nature|1|2|1|457|0|170]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "2079|1438|32|58.69|44.27",
             Objectives = {
@@ -3642,7 +3580,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [457] = {
-            Quest = [=[The Balance of Nature|1|3|1|0|0|0]=],
+            Quest = [=[The Balance of Nature|1|3|1|0|0|250]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "2079|1438|32|58.69|44.27",
             Objectives = {
@@ -3692,12 +3630,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [458] = {
-            Quest = [=[The Woodland Protector|1|1|1|459|0|0]=],
+            Quest = [=[The Woodland Protector|1|1|1|459|0|40]=],
             Start = "2077|1438|32|59.92|42.47",
             End = "1992|1438|32|57.83|45.21",
         },
         [459] = {
-            Quest = [=[The Woodland Protector|1|3|1|0|0|0]=],
+            Quest = [=[The Woodland Protector|1|3|1|0|0|250]=],
             Start = "1992|1438|32|57.83|45.21",
             End = "1992|1438|32|57.83|45.21",
             Objectives = {
@@ -3741,17 +3679,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [475] = {
-            Quest = [=[A Troubling Breeze|1|6|4|476|0|0]=],
+            Quest = [=[A Troubling Breeze|1|6|4|476|0|270]=],
             Start = "2078|1438|32|55.96|57.27",
             End = "2107|1438|32|66.26|58.52",
         },
         [476] = {
-            Quest = [=[Gnarlpine Corruption|1|6|4|483|0|0]=],
+            Quest = [=[Gnarlpine Corruption|1|6|4|483|0|540]=],
             Start = "2107|1438|32|66.26|58.52",
             End = "2078|1438|32|55.96|57.27",
         },
         [483] = {
-            Quest = [=[The Relics of Wakening|1|9|4|486|0|0]=],
+            Quest = [=[The Relics of Wakening|1|9|4|486|0|780]=],
             Start = "2078|1438|32|55.96|57.27",
             End = "2078|1438|32|55.96|57.27",
             Objectives = {
@@ -3770,7 +3708,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [487] = {
-            Quest = [=[The Road to Darnassus|1|8|5|0|0|0]=],
+            Quest = [=[The Road to Darnassus|1|8|5|0|0|700]=],
             Start = "2151|1438|32|52.91|57.20",
             End = "2151|1438|32|52.91|57.20",
             Objectives = {
@@ -3789,7 +3727,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [488] = {
-            Quest = [=[Zenn's Bidding|1|5|4|0|0|0]=],
+            Quest = [=[Zenn's Bidding|1|5|4|0|0|450]=],
             Start = "2150|1438|32|60.46|56.30",
             End = "2150|1438|32|60.46|56.30",
             Objectives = {
@@ -4324,7 +4262,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [489] = {
-            Quest = [=[Seek Redemption!|1|7|4|0|0|0]=],
+            Quest = [=[Seek Redemption!|1|7|4|0|0|630]=],
             Start = "2155|1438|32|42.22|51.27",
             End = "2150|1438|32|60.46|56.30",
             Objectives = {
@@ -4339,7 +4277,7 @@ function Nx.ModQuests:Data1()
             End = "2504|1453|32|75.05|30.12",
         },
         [590] = {
-            Quest = [=[A Rogue's Deal|2|5|1|0|0|0]=],
+            Quest = [=[A Rogue's Deal|2|5|1|0|0|110]=],
             Start = "6784|1420|32|38.23|56.79",
             End = "6784|1420|32|38.23|56.79",
             Objectives = {
@@ -4352,7 +4290,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [743] = {
-            Quest = [=[Dangers of the Windfury|2|8|5|0|0|0]=],
+            Quest = [=[Dangers of the Windfury|2|8|5|0|0|700]=],
             Start = "2985|1412|32|46.54|64.93",
             End = "2985|1412|32|46.54|64.93",
             Objectives = {
@@ -4384,7 +4322,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [745] = {
-            Quest = [=[Sharing the Land|2|6|1|0|0|0]=],
+            Quest = [=[Sharing the Land|2|8|1|0|0|700]=],
             Start = "2993|1412|32|46.67|63.37",
             End = "2993|1412|32|46.67|63.37",
             Objectives = {
@@ -4458,7 +4396,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [746] = {
-            Quest = [=[Dwarven Digging|2|8|6|0|0|0]=],
+            Quest = [=[Dwarven Digging|2|8|6|0|0|700]=],
             Start = "2993|1412|32|46.67|63.37",
             End = "2993|1412|32|46.67|63.37",
             Objectives = {
@@ -4472,7 +4410,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [747] = {
-            Quest = [=[The Hunt Begins|2|2|1|0|0|0]=],
+            Quest = [=[The Hunt Begins|2|2|1|0|0|170]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "2980|1412|32|44.47|77.49",
             Objectives = {
@@ -4529,7 +4467,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [748] = {
-            Quest = [=[Poison Water|2|5|4|754|0|0]=],
+            Quest = [=[Poison Water|2|5|4|754|0|450]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -4828,12 +4766,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [749] = {
-            Quest = [=[The Ravaged Caravan|2|8|5|751|0|0]=],
+            Quest = [=[The Ravaged Caravan|2|8|5|751|0|530]=],
             Start = "2988|1412|32|54.76|64.26",
             End = "2908|1412|32|51.87|53.36",
         },
         [750] = {
-            Quest = [=[The Hunt Continues|2|3|1|780|0|0]=],
+            Quest = [=[The Hunt Continues|2|3|1|780|0|250]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "2980|1412|32|44.47|77.49",
             Objectives = {
@@ -4871,17 +4809,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [751] = {
-            Quest = [=[The Ravaged Caravan|2|8|5|0|0|0]=],
+            Quest = [=[The Ravaged Caravan|2|8|5|0|0|530]=],
             Start = "2908|1412|32|51.87|53.36",
             End = "2988|1412|32|54.76|64.26",
         },
         [752] = {
-            Quest = [=[A Humble Task|2|2|1|753|0|0]=],
+            Quest = [=[A Humble Task|2|2|1|753|0|85]=],
             Start = "2981|1412|32|43.89|76.65",
             End = "2991|1412|32|48.77|80.90",
         },
         [753] = {
-            Quest = [=[A Humble Task|2|3|1|755|0|0]=],
+            Quest = [=[A Humble Task|2|3|1|755|0|250]=],
             Start = "2991|1412|32|48.77|80.90",
             End = "2981|1412|32|43.89|76.65",
             Objectives = {
@@ -4891,7 +4829,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [754] = {
-            Quest = [=[Winterhoof Cleansing|2|6|4|756|0|0]=],
+            Quest = [=[Winterhoof Cleansing|2|6|4|756|0|540]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -4901,12 +4839,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [755] = {
-            Quest = [=[Rites of the Earthmother|2|3|1|757|0|0]=],
+            Quest = [=[Rites of the Earthmother|2|3|1|757|0|250]=],
             Start = "2981|1412|32|43.89|76.65",
             End = "2982|1412|32|42.54|90.11",
         },
         [756] = {
-            Quest = [=[Thunderhorn Totem|2|7|4|758|0|0]=],
+            Quest = [=[Thunderhorn Totem|2|7|4|758|0|630]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -5108,7 +5046,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [757] = {
-            Quest = [=[Rite of Strength|2|4|1|763|0|0]=],
+            Quest = [=[Rite of Strength|2|4|1|763|0|445]=],
             Start = "2982|1412|32|42.54|90.11",
             End = "2981|1412|32|43.89|76.65",
             Objectives = {
@@ -5134,7 +5072,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [758] = {
-            Quest = [=[Thunderhorn Cleansing|2|8|4|759|0|0]=],
+            Quest = [=[Thunderhorn Cleansing|2|8|4|759|0|700]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -5144,7 +5082,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [759] = {
-            Quest = [=[Wildmane Totem|2|10|4|760|0|0]=],
+            Quest = [=[Wildmane Totem|2|10|4|760|0|840]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -5219,7 +5157,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [760] = {
-            Quest = [=[Wildmane Cleansing|2|10|4|0|0|0]=],
+            Quest = [=[Wildmane Cleansing|2|10|4|98435|0|1050]=],
             Start = "2948|1412|32|47.52|63.57",
             End = "2948|1412|32|47.52|63.57",
             Objectives = {
@@ -5229,7 +5167,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [761] = {
-            Quest = [=[Swoop Hunting|2|6|4|0|0|0]=],
+            Quest = [=[Swoop Hunting|2|6|4|0|0|680]=],
             Start = "2947|1412|32|47.67|62.67",
             End = "2947|1412|32|47.67|62.67",
             Objectives = {
@@ -5411,12 +5349,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [763] = {
-            Quest = [=[Rites of the Earthmother|2|5|1|767|0|0]=],
+            Quest = [=[Rites of the Earthmother|2|5|1|767|0|335]=],
             Start = "2981|1412|32|43.89|76.65",
             End = "2993|1412|32|46.67|63.37",
         },
         [764] = {
-            Quest = [=[The Venture Co.|2|10|5|0|0|0]=],
+            Quest = [=[The Venture Co.|2|10|5|0|0|630]=],
             Start = "2988|1412|32|54.76|64.26",
             End = "2988|1412|32|54.76|64.26",
             Objectives = {
@@ -5489,7 +5427,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [766] = {
-            Quest = [=[Mazzranache|2|8|5|0|0|0]=],
+            Quest = [=[Mazzranache|2|8|5|0|0|700]=],
             Start = "3055|1412|32|46.23|60.79",
             End = "3055|1412|32|46.23|60.79",
             Objectives = {
@@ -6053,12 +5991,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [767] = {
-            Quest = [=[Rite of Vision|2|6|3|771|0|0]=],
+            Quest = [=[Rite of Vision|2|6|3|771|0|55]=],
             Start = "2993|1412|32|46.67|63.37",
             End = "3054|1412|32|46.88|61.18",
         },
         [768] = {
-            Quest = [=[Gathering Leather|2|8|4|0|0|0]=],
+            Quest = [=[Gathering Leather|2|8|4|0|0|880]=],
             Start = "3050|1456|32|44.39|44.70",
             End = "3050|1456|32|44.39|44.70",
             Objectives = {
@@ -6101,7 +6039,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [769] = {
-            Quest = [=[Kodo Hide Bag|2|10|4|0|0|0]=],
+            Quest = [=[Kodo Hide Bag|2|10|4|0|0|420]=],
             Start = "3050|1456|32|44.39|44.70",
             End = "3050|1456|32|44.39|44.70",
             Objectives = {
@@ -6122,7 +6060,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [771] = {
-            Quest = [=[Rite of Vision|2|7|3|772|0|0]=],
+            Quest = [=[Rite of Vision|2|7|3|772|0|630]=],
             Start = "3054|1412|32|46.88|61.18",
             End = "3054|1412|32|46.88|61.18",
             Objectives = {
@@ -6156,22 +6094,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [772] = {
-            Quest = [=[Rite of Vision|2|7|3|773|0|0]=],
+            Quest = [=[Rite of Vision|2|7|3|773|0|475]=],
             Start = "3054|1412|32|46.88|61.18",
             End = "2984|1412|32|34.31|43.28",
         },
         [773] = {
-            Quest = [=[Rite of Wisdom|2|10|3|775|0|0]=],
+            Quest = [=[Rite of Wisdom|2|10|3|775|0|840]=],
             Start = "2984|1412|32|34.31|43.28",
             End = "2994|1412|32|58.31|30.70",
         },
         [775] = {
-            Quest = [=[Journey into Thunder Bluff|2|10|3|776|0|0]=],
+            Quest = [=[Journey into Thunder Bluff|2|10|3|776|0|420]=],
             Start = "2994|1412|32|58.31|30.70",
             End = "3057|1456|32|60.30|51.68",
         },
         [780] = {
-            Quest = [=[The Battleboars|2|4|1|0|0|0]=],
+            Quest = [=[The Battleboars|2|4|1|0|0|445]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "2980|1412|32|44.47|77.49",
             Objectives = {
@@ -6242,17 +6180,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [781] = {
-            Quest = [=[Attack on Camp Narache|2|4|1|0|0|0]=],
+            Quest = [=[Attack on Camp Narache|2|4|1|0|0|355]=],
             Start = "3076|1412|32|59.80|82.19",
             End = "2981|1412|32|43.89|76.65",
         },
         [783] = {
-            Quest = [=[A Threat Within|1|1|1|7|0|0]=],
+            Quest = [=[A Threat Within|1|1|1|7|0|40]=],
             Start = "823|1429|32|48.17|42.94",
             End = "197|1429|32|48.92|41.61",
         },
         [784] = {
-            Quest = [=[Vanquish the Betrayers|2|7|3|825|0|0]=],
+            Quest = [=[Vanquish the Betrayers|2|7|3|825|0|630]=],
             Start = "3139|1411|32|51.95|43.50",
             End = "3139|1411|32|51.95|43.50",
             Objectives = {
@@ -6300,7 +6238,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [786] = {
-            Quest = [=[Thwarting Kolkar Aggression|2|8|5|0|0|0]=],
+            Quest = [=[Thwarting Kolkar Aggression|2|8|5|0|0|700]=],
             Start = "3140|1411|32|54.40|75.00",
             End = "3140|1411|32|54.40|75.00",
             Objectives = {
@@ -6318,12 +6256,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [787] = {
-            Quest = [=[The New Horde|2|1|1|788|0|0]=],
+            Quest = [=[The New Horde|2|1|1|788|0|40]=],
             Start = "3144|1454|32|34.28|39.35",
             End = "3143|1411|32|42.06|68.33",
         },
         [788] = {
-            Quest = [=[Cutting Teeth|2|2|1|0|0|0]=],
+            Quest = [=[Cutting Teeth|2|2|1|0|0|170]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3143|1411|32|42.06|68.33",
             Objectives = {
@@ -6361,7 +6299,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [789] = {
-            Quest = [=[Sting of the Scorpid|2|3|1|0|0|0]=],
+            Quest = [=[Sting of the Scorpid|2|3|1|0|0|250]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3143|1411|32|42.06|68.33",
             Objectives = {
@@ -6408,7 +6346,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [790] = {
-            Quest = [=[Sarkoth|2|5|1|804|0|0]=],
+            Quest = [=[Sarkoth|2|5|1|804|0|450]=],
             Start = "3287|1411|32|40.60|62.58",
             End = "3287|1411|32|40.60|62.58",
             Objectives = {
@@ -6422,7 +6360,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [791] = {
-            Quest = [=[Carry Your Weight|2|7|4|0|0|0]=],
+            Quest = [=[Carry Your Weight|2|7|4|0|0|630]=],
             Start = "3147|1411|32|49.88|40.39",
             End = "3147|1411|32|49.88|40.39",
             Objectives = {
@@ -6467,7 +6405,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [792] = {
-            Quest = [=[Vile Familiars|2|4|2|794|0|0]=],
+            Quest = [=[Vile Familiars|2|4|2|794|0|445]=],
             Start = "3145|1411|32|42.85|69.15",
             End = "3145|1411|32|42.85|69.15",
             Objectives = {
@@ -6489,7 +6427,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [794] = {
-            Quest = [=[Burning Blade Medallion|2|5|1|805|0|0]=],
+            Quest = [=[Burning Blade Medallion|2|5|1|805|0|670]=],
             Start = "3145|1411|32|42.85|69.15",
             End = "3145|1411|32|42.85|69.15",
             Objectives = {
@@ -6499,17 +6437,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [804] = {
-            Quest = [=[Sarkoth|2|5|1|0|0|0]=],
+            Quest = [=[Sarkoth|2|5|1|0|0|110]=],
             Start = "3287|1411|32|40.60|62.58",
             End = "3143|1411|32|42.06|68.33",
         },
         [805] = {
-            Quest = [=[Report to Sen'jin Village|2|5|1|0|0|0]=],
+            Quest = [=[Report to Sen'jin Village|2|5|1|0|0|225]=],
             Start = "3145|1411|32|42.85|69.15",
             End = "3188|1411|32|55.95|74.72",
         },
         [808] = {
-            Quest = [=[Minshina's Skull|2|9|4|0|0|0]=],
+            Quest = [=[Minshina's Skull|2|9|4|0|0|780]=],
             Start = "3188|1411|32|55.95|74.72",
             End = "3188|1411|32|55.95|74.72",
             Objectives = {
@@ -6519,7 +6457,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [812] = {
-            Quest = [=[Need for a Cure|2|9|7|0|0|0]=],
+            Quest = [=[Need for a Cure|2|9|7|0|0|980]=],
             Start = "3190|1411|32|40.86|16.33",
             End = "3190|1411|32|40.86|16.33",
             Objectives = {
@@ -6603,7 +6541,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [815] = {
-            Quest = [=[Break a Few Eggs|2|8|6|0|0|0]=],
+            Quest = [=[Break a Few Eggs|2|8|6|0|0|700]=],
             Start = "3191|1411|32|51.11|42.45",
             End = "3191|1411|32|51.11|42.45",
             Objectives = {
@@ -6673,7 +6611,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [817] = {
-            Quest = [=[Practical Prey|2|8|5|0|0|0]=],
+            Quest = [=[Practical Prey|2|8|5|0|0|700]=],
             Start = "3194|1411|32|55.96|73.93",
             End = "3194|1411|32|55.96|73.93",
             Objectives = {
@@ -6728,7 +6666,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [818] = {
-            Quest = [=[A Solvent Spirit|2|7|5|0|0|0]=],
+            Quest = [=[A Solvent Spirit|2|7|5|0|0|630]=],
             Start = "3304|1411|32|55.94|74.39",
             End = "3304|1411|32|55.94|74.39",
             Objectives = {
@@ -7028,12 +6966,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [823] = {
-            Quest = [=[Report to Orgnil|2|7|4|0|0|0]=],
+            Quest = [=[Report to Orgnil|2|7|4|0|0|315]=],
             Start = "3188|1411|32|55.95|74.72",
             End = "3142|1411|32|52.24|43.15",
         },
         [825] = {
-            Quest = [=[From The Wreckage....|2|8|3|0|0|0]=],
+            Quest = [=[From The Wreckage....|2|8|3|0|0|700]=],
             Start = "3139|1411|32|51.95|43.50",
             End = "3139|1411|32|51.95|43.50",
             Objectives = {
@@ -7043,7 +6981,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [826] = {
-            Quest = [=[Zalazane|2|10|4|0|0|0]=],
+            Quest = [=[Zalazane|2|10|4|0|0|840]=],
             Start = "3188|1411|32|55.95|74.72",
             End = "3188|1411|32|55.95|74.72",
             Objectives = {
@@ -7079,17 +7017,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [830] = {
-            Quest = [=[The Admiral's Orders|2|7|1|831|0|0]=],
+            Quest = [=[The Admiral's Orders|2|7|1|831|0|630]=],
             Start = "3239|1411|32|59.26|57.65",
             End = "3139|1411|32|51.95|43.50",
         },
         [831] = {
-            Quest = [=[The Admiral's Orders|2|7|1|0|0|0]=],
+            Quest = [=[The Admiral's Orders|2|7|1|0|0|630]=],
             Start = "3139|1411|32|51.95|43.50",
             End = "10540|1454|32|34.34|36.33",
         },
         [833] = {
-            Quest = [=[A Sacred Burial|2|10|7|0|0|0]=],
+            Quest = [=[A Sacred Burial|2|10|7|0|0|630]=],
             Start = "3233|1412|32|56.98|34.54",
             End = "3233|1412|32|56.98|34.54",
             Objectives = {
@@ -7108,7 +7046,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [834] = {
-            Quest = [=[Winds in the Desert||9|7|835|0|0]=],
+            Quest = [=[Winds in the Desert||9|7|835|0|780]=],
             Start = "3293|1411|32|46.37|22.94",
             End = "3293|1411|32|46.37|22.94",
             Objectives = {
@@ -7145,7 +7083,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [837] = {
-            Quest = [=[Encroachment|2|10|6|0|0|0]=],
+            Quest = [=[Encroachment|2|10|6|0|0|630]=],
             Start = "3139|1411|32|51.95|43.50",
             End = "3139|1411|32|51.95|43.50",
             Objectives = {
@@ -7239,12 +7177,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [860] = {
-            Quest = [=[Sergra Darkthorn|2|10|10|844|0|0]=],
+            Quest = [=[Sergra Darkthorn|2|10|10|844|0|85]=],
             Start = "3441|1456|32|61.54|80.92",
             End = "3338|1413|32|52.23|31.01",
         },
         [861] = {
-            Quest = [=[The Hunter's Way|2|10|10|860|0|0]=],
+            Quest = [=[The Hunter's Way|2|10|10|860|0|840]=],
             Start = "3052|1412|32|46.03|63.43",
             End = "3441|1456|32|61.54|80.92",
             Objectives = {
@@ -7324,12 +7262,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [886] = {
-            Quest = [=[The Barrens Oases|2|10|10|870|0|0]=],
+            Quest = [=[The Barrens Oases|2|10|10|870|0|85]=],
             Start = "5769|1456|32|78.62|28.56",
             End = "3448|1413|32|52.26|31.93",
         },
         [916] = {
-            Quest = [=[Webwood Venom|1|4|3|917|0|0]=],
+            Quest = [=[Webwood Venom|1|4|3|917|0|355]=],
             Start = "2082|1438|32|57.81|41.65",
             End = "2082|1438|32|57.81|41.65",
             Objectives = {
@@ -7353,7 +7291,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [917] = {
-            Quest = [=[Webwood Egg|1|5|1|0|0|0]=],
+            Quest = [=[Webwood Egg|1|5|1|0|0|560]=],
             Start = "2082|1438|32|57.81|41.65",
             End = "2082|1438|32|57.81|41.65",
             Objectives = {
@@ -7363,7 +7301,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [918] = {
-            Quest = [=[Timberling Seeds|1|7|4|922|0|0]=],
+            Quest = [=[Timberling Seeds|1|7|4|922|0|630]=],
             Start = "2080|1438|32|60.90|68.49",
             End = "2080|1438|32|60.90|68.49",
             Objectives = {
@@ -7424,7 +7362,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [919] = {
-            Quest = [=[Timberling Sprouts|1|7|4|0|0|0]=],
+            Quest = [=[Timberling Sprouts|1|7|4|0|0|790]=],
             Start = "2080|1438|32|60.90|68.49",
             End = "2080|1438|32|60.90|68.49",
             Objectives = {
@@ -7434,12 +7372,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [920] = {
-            Quest = [=[Tenaron's Summons|1|5|1|921|0|0]=],
+            Quest = [=[Tenaron's Summons|1|5|1|921|0|45]=],
             Start = "2082|1438|32|57.81|41.65",
             End = "3514|1438|32|59.06|39.45",
         },
         [921] = {
-            Quest = [=[Crown of the Earth|1|5|1|928|0|0]=],
+            Quest = [=[Crown of the Earth|1|5|1|928|0|335]=],
             Start = "3514|1438|32|59.06|39.45",
             End = "3514|1438|32|59.06|39.45",
             Objectives = {
@@ -7449,12 +7387,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [922] = {
-            Quest = [=[Rellian Greenspyre|1|7|4|923|0|0]=],
+            Quest = [=[Rellian Greenspyre|1|7|4|923|0|315]=],
             Start = "2080|1438|32|60.90|68.49",
             End = "3517|1457|32|38.18|21.64",
         },
         [923] = {
-            Quest = [=[Tumors|1|9|4|2498|0|0]=],
+            Quest = [=[Tumors|1|9|4|2498|0|980]=],
             Start = "3517|1457|32|38.18|21.64",
             End = "3517|1457|32|38.18|21.64",
             Objectives = {
@@ -7494,12 +7432,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [928] = {
-            Quest = [=[Crown of the Earth|1|5|1|929|0|0]=],
+            Quest = [=[Crown of the Earth|1|5|1|929|0|225]=],
             Start = "3514|1438|32|59.06|39.45",
             End = "3515|1438|32|56.14|61.71",
         },
         [929] = {
-            Quest = [=[Crown of the Earth|1|5|1|933|0|0]=],
+            Quest = [=[Crown of the Earth|1|5|1|933|0|335]=],
             Start = "3515|1438|32|56.14|61.71",
             End = "3515|1438|32|56.14|61.71",
             Objectives = {
@@ -7509,17 +7447,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [930] = {
-            Quest = [=[The Glowing Fruit|1|10|4|0|0|0]=],
+            Quest = [=[The Glowing Fruit|1|10|4|0|0|840]=],
             Start = "6751|1438|32|42.61|76.19",
             End = "2080|1438|32|60.90|68.49",
         },
         [931] = {
-            Quest = [=[The Shimmering Frond|1|10|4|2399|0|0]=],
+            Quest = [=[The Shimmering Frond|1|10|4|2399|0|840]=],
             Start = "6752|1438|32|34.61|28.76",
             End = "2080|1438|32|60.90|68.49",
         },
         [932] = {
-            Quest = [=[Twisted Hatred|1|7|4|0|0|0]=],
+            Quest = [=[Twisted Hatred|1|8|4|98403|0|700]=],
             Start = "3567|1438|32|55.57|56.95",
             End = "3567|1438|32|55.57|56.95",
             Objectives = {
@@ -7529,7 +7467,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [933] = {
-            Quest = [=[Crown of the Earth|1|9|1|7383|0|0]=],
+            Quest = [=[Crown of the Earth|1|9|1|7383|0|780]=],
             Start = "3515|1438|32|56.14|61.71",
             End = "3515|1438|32|56.14|61.71",
             Objectives = {
@@ -7547,7 +7485,7 @@ function Nx.ModQuests:Data1()
             End = "3616|1439|32|43.55|76.29",
         },
         [983] = {
-            Quest = [=[Buzzbox 827|1|10|7|1001|0|0]=],
+            Quest = [=[Buzzbox 827|1|10|7|1001|0|840]=],
             Start = "3666|1439|32|36.97|44.13",
             End = "17182|1439|32|36.64|46.26",
             Objectives = {
@@ -7670,7 +7608,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [997] = {
-            Quest = [=[Denalan's Earth|1|5|4|0|0|0]=],
+            Quest = [=[Denalan's Earth|1|5|4|0|0|225]=],
             Start = "2083|1438|32|56.08|57.72",
             End = "2080|1438|32|60.90|68.49",
         },
@@ -7685,7 +7623,7 @@ function Nx.ModQuests:Data1()
             End = "5887|1411|32|42.40|69.17",
         },
         [1470] = {
-            Quest = [=[Piercing the Veil|2|3|1|0|0|0]=],
+            Quest = [=[Piercing the Veil|2|3|1|0|0|190]=],
             Start = "5667|1420|32|30.98|66.41",
             End = "5667|1420|32|30.98|66.41",
             Objectives = {
@@ -7710,7 +7648,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1471] = {
-            Quest = [=[The Binding|2|10|10|0|0|0]=],
+            Quest = [=[The Binding|2|10|10|0|8|630]=],
             Start = "5675|1458|32|85.06|25.99",
             End = "5675|1458|32|85.06|25.99",
             Objectives = {
@@ -7720,7 +7658,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1473] = {
-            Quest = [=[Creature of the Void|2|10|10|1471|0|0]=],
+            Quest = [=[Creature of the Void|2|10|10|1471|8|630]=],
             Start = "5675|1458|32|85.06|25.99",
             End = "5675|1458|32|85.06|25.99",
             Objectives = {
@@ -7730,12 +7668,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [1478] = {
-            Quest = [=[Halgar's Summons|2|10|10|1473|0|0]=],
+            Quest = [=[Halgar's Summons|2|10|10|1473|8|210]=],
             Start = "5724|1420|32|61.62|52.68",
             End = "5675|1458|32|85.06|25.99",
         },
         [1485] = {
-            Quest = [=[Vile Familiars|2|4|1|1499|0|0]=],
+            Quest = [=[Vile Familiars|2|4|1|1499|8|355]=],
             Start = "5765|1411|32|42.59|69.00",
             End = "5765|1411|32|42.59|69.00",
             Objectives = {
@@ -7757,7 +7695,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1498] = {
-            Quest = [=[Path of Defense|2|10|10|1502|0|0]=],
+            Quest = [=[Path of Defense|2|10|10|1502|9|630]=],
             Start = "5810|1413|32|61.38|21.12",
             End = "5810|1413|32|61.38|21.12",
             Objectives = {
@@ -7782,17 +7720,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1499] = {
-            Quest = [=[Vile Familiars|2|4|1|794|0|0]=],
+            Quest = [=[Vile Familiars|2|4|1|794|8|35]=],
             Start = "5765|1411|32|42.59|69.00",
             End = "3145|1411|32|42.85|69.15",
         },
         [1502] = {
-            Quest = [=[Thun'grim Firegaze|2|10|10|1503|0|0]=],
+            Quest = [=[Thun'grim Firegaze|2|10|10|1503|9|210]=],
             Start = "5810|1413|32|61.38|21.12",
             End = "5878|1413|32|57.23|30.34",
         },
         [1503] = {
-            Quest = [=[Forged Steel|2|10|10|0|0|0]=],
+            Quest = [=[Forged Steel|2|10|10|0|9|840]=],
             Start = "5878|1413|32|57.23|30.34",
             End = "5878|1413|32|57.23|30.34",
             Objectives = {
@@ -7802,17 +7740,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1505] = {
-            Quest = [=[Veteran Uzzek|2|10|10|1498|0|0]=],
+            Quest = [=[Veteran Uzzek|2|10|10|1498|9|85]=],
             Start = "3354|1454|32|80.39|32.38",
             End = "5810|1413|32|61.38|21.12",
         },
         [1506] = {
-            Quest = [=[Gan'rul's Summons|2|10|10|1501|0|0]=],
+            Quest = [=[Gan'rul's Summons|2|10|10|1501|8|210]=],
             Start = "3294|1411|32|54.37|41.29",
             End = "5875|1454|32|48.25|45.28",
         },
         [1516] = {
-            Quest = [=[Call of Earth|2|4|4|1517|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|1517|2|270]=],
             Start = "5887|1411|32|42.40|69.17",
             End = "5887|1411|32|42.40|69.17",
             Objectives = {
@@ -7831,17 +7769,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1517] = {
-            Quest = [=[Call of Earth|2|4|4|1518|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|1518|2|270]=],
             Start = "5887|1411|32|42.40|69.17",
             End = "5891|1412|32|51.99|80.39",
         },
         [1518] = {
-            Quest = [=[Call of Earth|2|4|4|0|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|0|2|445]=],
             Start = "5891|1412|32|51.99|80.39",
             End = "5887|1411|32|42.40|69.17",
         },
         [1519] = {
-            Quest = [=[Call of Earth|2|4|4|1520|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|1520|2|270]=],
             Start = "5888|1412|32|44.35|76.76",
             End = "5888|1412|32|44.35|76.76",
             Objectives = {
@@ -7867,27 +7805,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [1520] = {
-            Quest = [=[Call of Earth|2|4|4|1521|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|1521|2|180]=],
             Start = "5888|1412|32|44.35|76.76",
             End = "5891|1412|32|51.99|80.39",
         },
         [1521] = {
-            Quest = [=[Call of Earth|2|4|4|0|0|0]=],
+            Quest = [=[Call of Earth|2|4|4|0|2|445]=],
             Start = "5891|1412|32|51.99|80.39",
             End = "5888|1412|32|44.35|76.76",
         },
         [1522] = {
-            Quest = [=[Call of Fire|2|10|10|1524|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|1524|2|420]=],
             Start = "5892|1454|32|37.96|37.73",
             End = "5907|1413|32|56.03|19.89",
         },
         [1523] = {
-            Quest = [=[Call of Fire|2|10|10|1524|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|1524|2|420]=],
             Start = "3032|1456|32|21.99|18.80",
             End = "5907|1413|32|56.03|19.89",
         },
         [1581] = {
-            Quest = [=[Elixirs for the Bladeleafs|1|8|4|0|13|0]=],
+            Quest = [=[Elixirs for the Bladeleafs|1|8|4|0|13|700]=],
             Start = "2083|1438|32|56.08|57.72",
             End = "2083|1438|32|56.08|57.72",
             Objectives = {
@@ -7901,7 +7839,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1598] = {
-            Quest = [=[The Stolen Tome|1|4|1|0|0|0]=],
+            Quest = [=[The Stolen Tome|1|4|1|0|8|355]=],
             Start = "459|1429|32|49.87|42.65",
             End = "459|1429|32|49.87|42.65",
             Objectives = {
@@ -7911,7 +7849,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1599] = {
-            Quest = [=[Beginnings|1|4|1|0|0|0]=],
+            Quest = [=[Beginnings|1|4|1|0|8|355]=],
             Start = "460|1426|32|28.65|66.14",
             End = "460|1426|32|28.65|66.14",
             Objectives = {
@@ -7929,17 +7867,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1638] = {
-            Quest = [=[A Warrior's Training|1|10|10|1639|0|0]=],
+            Quest = [=[A Warrior's Training|1|10|10|1639|9|85]=],
             Start = "5480|1453|32|80.41|59.80",
             End = "6089|1453|32|77.13|53.26",
         },
         [1639] = {
-            Quest = [=[Bartleby the Drunk|1|10|10|1640|0|0]=],
+            Quest = [=[Bartleby the Drunk|1|10|10|1640|9|85]=],
             Start = "6089|1453|32|77.13|53.26",
             End = "6090|1453|32|76.77|52.54",
         },
         [1640] = {
-            Quest = [=[Beat Bartleby|1|10|10|1665|0|0]=],
+            Quest = [=[Beat Bartleby|1|10|10|1665|9|210]=],
             Start = "6090|1453|32|76.77|52.54",
             End = "6090|1453|32|76.77|52.54",
             Objectives = {
@@ -7954,22 +7892,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [1656] = {
-            Quest = [=[A Task Unfinished|2|5|1|0|0|0]=],
+            Quest = [=[A Task Unfinished|2|5|1|0|0|110]=],
             Start = "6775|1412|32|39.16|81.23",
             End = "6747|1412|32|45.93|64.15",
         },
         [1665] = {
-            Quest = [=[Bartleby's Mug|1|10|10|1666|0|0]=],
+            Quest = [=[Bartleby's Mug|1|10|10|1666|9|420]=],
             Start = "6090|1453|32|76.77|52.54",
             End = "6089|1453|32|77.13|53.26",
         },
         [1666] = {
-            Quest = [=[Marshal Haggard|1|10|10|1667|0|0]=],
+            Quest = [=[Marshal Haggard|1|10|10|1667|0|420]=],
             Start = "6089|1453|32|77.13|53.26",
             End = "294|1429|32|84.61|69.38",
         },
         [1667] = {
-            Quest = [=[Dead-tooth Jack|1|10|10|0|0|0]=],
+            Quest = [=[Dead-tooth Jack|1|10|10|0|0|840]=],
             Start = "294|1429|32|84.61|69.38",
             End = "294|1429|32|84.61|69.38",
             Objectives = {
@@ -7979,17 +7917,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1679] = {
-            Quest = [=[Muren Stormpike|1|10|10|1678|0|0]=],
+            Quest = [=[Muren Stormpike|1|10|10|1678|9|85]=],
             Start = "1229|1426|32|47.36|52.65",
             End = "6114|1455|32|70.77|90.27",
         },
         [1682] = {
-            Quest = [=[Grey Iron Weapons|1|10|10|0|0|0]=],
+            Quest = [=[Grey Iron Weapons|1|10|10|0|9|630]=],
             Start = "6031|1455|32|48.64|42.48",
             End = "6031|1455|32|48.64|42.48",
         },
         [1683] = {
-            Quest = [=[Vorlus Vilehoof|1|10|10|1686|0|0]=],
+            Quest = [=[Vorlus Vilehoof|1|10|10|1686|9|840]=],
             Start = "4088|1457|32|57.30|34.61",
             End = "4088|1457|32|57.30|34.61",
             Objectives = {
@@ -7999,17 +7937,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [1684] = {
-            Quest = [=[Elanaria|1|10|10|1683|0|0]=],
+            Quest = [=[Elanaria|1|10|10|1683|9|85]=],
             Start = "3657|1439|32|39.05|43.55",
             End = "4088|1457|32|57.30|34.61",
         },
         [1685] = {
-            Quest = [=[Gakin's Summons|1|10|10|1688|0|0]=],
+            Quest = [=[Gakin's Summons|1|10|10|1688|8|420]=],
             Start = "6121|1429|32|44.49|66.27",
             End = "6122|1453|32|39.22|85.22",
         },
         [1686] = {
-            Quest = [=[The Shade of Elura|1|10|10|1692|0|0]=],
+            Quest = [=[The Shade of Elura|1|10|10|1692|9|840]=],
             Start = "4088|1457|32|57.30|34.61",
             End = "4088|1457|32|57.30|34.61",
             Objectives = {
@@ -8022,7 +7960,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1688] = {
-            Quest = [=[Surena Caledon|1|10|10|1689|0|0]=],
+            Quest = [=[Surena Caledon|1|10|10|1689|8|630]=],
             Start = "6122|1453|32|39.22|85.22",
             End = "6122|1453|32|39.22|85.22",
             Objectives = {
@@ -8032,7 +7970,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [1689] = {
-            Quest = [=[The Binding|1|10|10|0|0|0]=],
+            Quest = [=[The Binding|1|10|10|0|8|630]=],
             Start = "6122|1453|32|39.22|85.22",
             End = "6122|1453|32|39.22|85.22",
             Objectives = {
@@ -8042,27 +7980,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [1692] = {
-            Quest = [=[Smith Mathiel|1|10|10|1693|0|0]=],
+            Quest = [=[Smith Mathiel|1|10|10|1693|9|420]=],
             Start = "4088|1457|32|57.30|34.61",
             End = "6142|1457|32|59.51|45.38",
         },
         [1693] = {
-            Quest = [=[Weapons of Elunite|1|10|10|0|0|0]=],
+            Quest = [=[Weapons of Elunite|1|10|10|0|9|630]=],
             Start = "6142|1457|32|59.51|45.38",
             End = "6142|1457|32|59.51|45.38",
         },
         [1715] = {
-            Quest = [=[The Slaughtered Lamb|1|10|10|0|0|0]=],
+            Quest = [=[The Slaughtered Lamb|1|10|10|0|8|420]=],
             Start = "6120|1455|32|47.63|9.26",
             End = "6122|1453|32|39.22|85.22",
         },
         [1818] = {
-            Quest = [=[Speak with Dillinger|2|10|10|1819|0|0]=],
+            Quest = [=[Speak with Dillinger|2|10|10|1819|9|85]=],
             Start = "4595|1458|32|47.40|17.29",
             End = "1496|1420|32|58.20|51.45",
         },
         [1819] = {
-            Quest = [=[Ulag the Cleaver|2|10|10|1820|0|0]=],
+            Quest = [=[Ulag the Cleaver|2|10|10|1820|9|840]=],
             Start = "1496|1420|32|58.20|51.45",
             End = "1496|1420|32|58.20|51.45",
             Objectives = {
@@ -8072,22 +8010,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [1820] = {
-            Quest = [=[Speak with Coleman|2|10|10|1821|0|0]=],
+            Quest = [=[Speak with Coleman|2|10|10|1821|9|210]=],
             Start = "1496|1420|32|58.20|51.45",
             End = "1500|1420|32|61.72|52.29",
         },
         [1859] = {
-            Quest = [=[Therzok|2|10|10|1963|0|0]=],
+            Quest = [=[Therzok|2|10|10|1963|16|210]=],
             Start = "3170|1411|32|51.98|43.69",
             End = "6446|1454|32|42.73|53.55",
         },
         [1860] = {
-            Quest = [=[Speak with Jennea|1|10|10|1861|0|0]=],
+            Quest = [=[Speak with Jennea|1|10|10|1861|17|420]=],
             Start = "328|1429|32|43.25|66.19",
             End = "5497|1453|32|49.56|85.80",
         },
         [1861] = {
-            Quest = [=[Mirror Lake|1|10|10|0|0|0]=],
+            Quest = [=[Mirror Lake|1|10|10|0|17|840]=],
             Start = "5497|1453|32|49.56|85.80",
             End = "5497|1453|32|49.56|85.80",
             Objectives = {
@@ -8097,12 +8035,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [1879] = {
-            Quest = [=[Speak with Bink|1|10|10|1880|0|0]=],
+            Quest = [=[Speak with Bink|1|10|10|1880|17|85]=],
             Start = "1228|1426|32|47.50|52.08",
             End = "5144|1455|32|27.25|8.30",
         },
         [1880] = {
-            Quest = [=[Mage-tastic Gizmonitor|1|10|10|0|0|0]=],
+            Quest = [=[Mage-tastic Gizmonitor|1|10|10|0|17|840]=],
             Start = "5144|1455|32|27.25|8.30",
             End = "5144|1455|32|27.25|8.30",
             Objectives = {
@@ -8112,12 +8050,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [1881] = {
-            Quest = [=[Speak with Anastasia|2|10|10|1882|0|0]=],
+            Quest = [=[Speak with Anastasia|2|10|10|1882|17|85]=],
             Start = "2128|1420|32|61.97|52.47",
             End = "4568|1458|32|85.14|10.03",
         },
         [1882] = {
-            Quest = [=[The Balnir Farmstead|2|10|10|0|0|0]=],
+            Quest = [=[The Balnir Farmstead|2|10|10|0|17|840]=],
             Start = "4568|1458|32|85.14|10.03",
             End = "4568|1458|32|85.14|10.03",
             Objectives = {
@@ -8127,12 +8065,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [1883] = {
-            Quest = [=[Speak with Un'thuwa|2|10|10|1884|0|0]=],
+            Quest = [=[Speak with Un'thuwa|2|10|10|1884|17|85]=],
             Start = "7311|1454|32|39.16|86.27",
             End = "5880|1411|32|56.31|75.11",
         },
         [1884] = {
-            Quest = [=[Ju-Ju Heaps|2|10|10|0|0|0]=],
+            Quest = [=[Ju-Ju Heaps|2|10|10|0|17|840]=],
             Start = "5880|1411|32|56.31|75.11",
             End = "5880|1411|32|56.31|75.11",
             Objectives = {
@@ -8151,37 +8089,37 @@ function Nx.ModQuests:Data1()
             },
         },
         [1885] = {
-            Quest = [=[Mennet Carkad|2|10|10|1886|0|0]=],
+            Quest = [=[Mennet Carkad|2|10|10|1886|16|210]=],
             Start = "2130|1420|32|61.75|52.00",
             End = "6467|1458|32|83.51|69.11",
         },
         [2158] = {
-            Quest = [=[Rest and Relaxation|1|5|1|0|0|0]=],
+            Quest = [=[Rest and Relaxation|1|5|1|0|0|110]=],
             Start = "6774|1429|32|45.56|47.74",
             End = "295|1429|32|43.77|65.80",
         },
         [2159] = {
-            Quest = [=[Dolanaar Delivery|1|5|1|0|0|0]=],
+            Quest = [=[Dolanaar Delivery|1|5|1|0|0|110]=],
             Start = "6780|1438|32|61.16|47.64",
             End = "6736|1438|32|55.62|59.79",
         },
         [2160] = {
-            Quest = [=[Supplies to Tannok|1|5|1|0|0|0]=],
+            Quest = [=[Supplies to Tannok|1|5|1|0|0|110]=],
             Start = "6782|1426|32|33.85|72.24",
             End = "6806|1426|32|47.22|52.19",
         },
         [2161] = {
-            Quest = [=[A Peon's Burden|2|5|1|0|0|0]=],
+            Quest = [=[A Peon's Burden|2|5|1|0|0|110]=],
             Start = "6786|1411|32|52.06|68.31",
             End = "6928|1411|32|51.51|41.64",
         },
         [2205] = {
-            Quest = [=[Seek out SI: 7|1|10|10|2206|0|0]=],
+            Quest = [=[Seek out SI: 7|1|10|10|2206|16|210]=],
             Start = "917|1429|32|43.87|65.94",
             End = "332|1453|32|78.31|70.74",
         },
         [2206] = {
-            Quest = [=[Snatch and Grab|1|10|10|0|16|0]=],
+            Quest = [=[Snatch and Grab|1|10|10|0|16|840]=],
             Start = "332|1453|32|78.31|70.74",
             End = "332|1453|32|78.31|70.74",
             Objectives = {
@@ -8195,27 +8133,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [2218] = {
-            Quest = [=[Road to Salvation|1|10|10|2238|0|0]=],
+            Quest = [=[Road to Salvation|1|10|10|2238|16|420]=],
             Start = "1234|1426|32|47.56|52.61",
             End = "5165|1455|32|51.96|14.84",
         },
         [2238] = {
-            Quest = [=[Simple Subterfugin'|1|10|10|2239|0|0]=],
+            Quest = [=[Simple Subterfugin'|1|10|10|2239|16|840]=],
             Start = "5165|1455|32|51.96|14.84",
             End = "6886|1426|32|25.16|44.45",
         },
         [2239] = {
-            Quest = [=[Onin's Report|1|10|10|0|0|0]=],
+            Quest = [=[Onin's Report|1|10|10|0|16|840]=],
             Start = "6886|1426|32|25.16|44.45",
             End = "5165|1455|32|51.96|14.84",
         },
         [2241] = {
-            Quest = [=[The Apple Falls|1|10|10|2242|0|0]=],
+            Quest = [=[The Apple Falls|1|10|10|2242|16|420]=],
             Start = "3599|1438|32|56.38|60.14",
             End = "4163|1457|32|36.99|21.91",
         },
         [2242] = {
-            Quest = [=[Destiny Calls|1|10|10|0|0|0]=],
+            Quest = [=[Destiny Calls|1|10|10|0|0|840]=],
             Start = "4163|1457|32|36.99|21.91",
             End = "4163|1457|32|36.99|21.91",
             Objectives = {
@@ -8229,17 +8167,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [2383] = {
-            Quest = [=[Simple Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Simple Parchment|2|1|1|0|9|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3153|1411|32|42.89|69.44",
         },
         [2399] = {
-            Quest = [=[The Sprouted Fronds|1|10|4|0|0|0]=],
+            Quest = [=[The Sprouted Fronds|1|10|4|0|0|85]=],
             Start = "7510|1438|32|60.75|68.56",
             End = "7510|1438|32|60.75|68.56",
         },
         [2438] = {
-            Quest = [=[The Emerald Dreamcatcher|1|6|1|2459|0|0]=],
+            Quest = [=[The Emerald Dreamcatcher|1|6|1|2459|0|405]=],
             Start = "3567|1438|32|55.57|56.95",
             End = "3567|1438|32|55.57|56.95",
             Objectives = {
@@ -8253,7 +8191,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [2459] = {
-            Quest = [=[Ferocitas the Dream Eater|1|8|1|0|0|0]=],
+            Quest = [=[Ferocitas the Dream Eater|1|8|1|0|0|880]=],
             Start = "3567|1438|32|55.57|56.95",
             End = "3567|1438|32|55.57|56.95",
             Objectives = {
@@ -8284,12 +8222,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [2498] = {
-            Quest = [=[Return to Denalan|1|9|4|2499|0|0]=],
+            Quest = [=[Return to Denalan|1|9|4|2499|0|80]=],
             Start = "3517|1457|32|38.18|21.64",
             End = "2080|1438|32|60.90|68.49",
         },
         [2499] = {
-            Quest = [=[Oakenscowl|1|9|4|0|0|0]=],
+            Quest = [=[Oakenscowl|1|9|4|0|0|980]=],
             Start = "2080|1438|32|60.90|68.49",
             End = "2080|1438|32|60.90|68.49",
             Objectives = {
@@ -8299,12 +8237,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [2519] = {
-            Quest = [=[The Temple of the Moon|1|10|5|2518|0|0]=],
+            Quest = [=[The Temple of the Moon|1|10|5|2518|0|85]=],
             Start = "7316|1457|32|28.94|45.80",
             End = "7313|1457|32|36.65|85.93",
         },
         [2541] = {
-            Quest = [=[The Sleeping Druid|1|8|3|2561|0|0]=],
+            Quest = [=[The Sleeping Druid|1|8|3|2561|0|700]=],
             Start = "7317|1438|32|44.94|61.59",
             End = "7317|1438|32|44.94|61.59",
             Objectives = {
@@ -8360,7 +8298,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [2561] = {
-            Quest = [=[Druid of the Claw|1|10|3|0|0|0]=],
+            Quest = [=[Druid of the Claw|1|10|3|0|0|1050]=],
             Start = "7317|1438|32|44.94|61.59",
             End = "7317|1438|32|44.94|61.59",
             Objectives = {
@@ -8374,212 +8312,212 @@ function Nx.ModQuests:Data1()
             },
         },
         [2983] = {
-            Quest = [=[Call of Fire|2|10|10|1524|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|1524|0|420]=],
             Start = "3173|1411|32|54.42|42.59",
             End = "5907|1413|32|56.03|19.89",
         },
         [2984] = {
-            Quest = [=[Call of Fire|2|10|10|1524|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|1524|2|420]=],
             Start = "3066|1412|32|47.40|62.53",
             End = "5907|1413|32|56.03|19.89",
         },
         [3065] = {
-            Quest = [=[Simple Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Simple Tablet|2|1|1|0|9|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3153|1411|32|42.89|69.44",
         },
         [3082] = {
-            Quest = [=[Etched Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Etched Tablet|2|1|1|0|19|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3154|1411|32|42.84|69.33",
         },
         [3083] = {
-            Quest = [=[Encrypted Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Encrypted Tablet|2|1|1|0|16|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3155|1411|32|41.28|68.00",
         },
         [3084] = {
-            Quest = [=[Rune-Inscribed Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Rune-Inscribed Tablet|2|1|1|0|2|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3157|1411|32|42.39|69.00",
         },
         [3085] = {
-            Quest = [=[Hallowed Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Hallowed Tablet|2|1|1|0|20|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3707|1411|32|42.36|68.81",
         },
         [3086] = {
-            Quest = [=[Glyphic Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Glyphic Tablet|2|1|1|0|17|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "5884|1411|32|42.51|69.04",
         },
         [3087] = {
-            Quest = [=[Etched Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Etched Parchment|2|1|1|0|19|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3154|1411|32|42.84|69.33",
         },
         [3088] = {
-            Quest = [=[Encrypted Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Encrypted Parchment|2|1|1|0|16|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3155|1411|32|41.28|68.00",
         },
         [3089] = {
-            Quest = [=[Rune-Inscribed Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Rune-Inscribed Parchment|2|1|1|0|2|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3157|1411|32|42.39|69.00",
         },
         [3090] = {
-            Quest = [=[Tainted Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Tainted Parchment|2|1|1|0|8|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3156|1411|32|40.65|68.52",
         },
         [3091] = {
-            Quest = [=[Simple Note|2|1|1|0|0|0]=],
+            Quest = [=[Simple Note|2|1|1|0|9|40]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "3059|1412|32|43.75|76.70",
         },
         [3092] = {
-            Quest = [=[Etched Note|2|1|1|0|0|0]=],
+            Quest = [=[Etched Note|2|1|1|0|19|40]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "3061|1412|32|43.96|76.34",
         },
         [3093] = {
-            Quest = [=[Rune-Inscribed Note|2|1|1|0|0|0]=],
+            Quest = [=[Rune-Inscribed Note|2|1|1|0|2|40]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "3062|1412|32|44.58|76.55",
         },
         [3094] = {
-            Quest = [=[Verdant Note|2|1|1|0|0|0]=],
+            Quest = [=[Verdant Note|2|1|1|0|1|40]=],
             Start = "2980|1412|32|44.47|77.49",
             End = "3060|1412|32|44.65|76.54",
         },
         [3095] = {
-            Quest = [=[Simple Scroll|2|1|1|0|0|0]=],
+            Quest = [=[Simple Scroll|2|1|1|0|9|40]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "2119|1420|32|32.69|65.56",
         },
         [3096] = {
-            Quest = [=[Encrypted Scroll|2|1|1|0|0|0]=],
+            Quest = [=[Encrypted Scroll|2|1|1|0|16|40]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "2122|1420|32|32.53|65.65",
         },
         [3097] = {
-            Quest = [=[Hallowed Scroll|2|1|1|0|0|0]=],
+            Quest = [=[Hallowed Scroll|2|1|1|0|20|40]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "2123|1420|32|31.11|66.03",
         },
         [3098] = {
-            Quest = [=[Glyphic Scroll|2|1|1|0|0|0]=],
+            Quest = [=[Glyphic Scroll|2|1|1|0|17|40]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "2124|1420|32|30.93|66.06",
         },
         [3099] = {
-            Quest = [=[Tainted Scroll|2|1|1|0|0|0]=],
+            Quest = [=[Tainted Scroll|2|1|1|0|8|40]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "2126|1420|32|30.91|66.34",
         },
         [3100] = {
-            Quest = [=[Simple Letter|1|1|1|0|0|0]=],
+            Quest = [=[Simple Letter|1|1|1|0|9|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "911|1429|32|50.24|42.29",
         },
         [3101] = {
-            Quest = [=[Consecrated Letter|1|1|1|0|0|0]=],
+            Quest = [=[Consecrated Letter|1|1|1|0|7|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "925|1429|32|50.43|42.12",
         },
         [3102] = {
-            Quest = [=[Encrypted Letter|1|1|1|0|0|0]=],
+            Quest = [=[Encrypted Letter|1|1|1|0|16|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "915|1429|32|50.31|39.92",
         },
         [3103] = {
-            Quest = [=[Hallowed Letter|1|1|1|0|0|0]=],
+            Quest = [=[Hallowed Letter|1|1|1|0|20|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "375|1429|32|49.81|39.49",
         },
         [3104] = {
-            Quest = [=[Glyphic Letter|1|1|1|0|0|0]=],
+            Quest = [=[Glyphic Letter|1|1|1|0|17|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "198|1429|32|49.66|39.40",
         },
         [3105] = {
-            Quest = [=[Tainted Letter|1|1|1|0|0|0]=],
+            Quest = [=[Tainted Letter|1|1|1|0|8|40]=],
             Start = "197|1429|32|48.92|41.61",
             End = "459|1429|32|49.87|42.65",
         },
         [3106] = {
-            Quest = [=[Simple Rune|1|1|1|0|0|0]=],
+            Quest = [=[Simple Rune|1|1|1|0|9|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "912|1426|32|28.83|67.24",
         },
         [3107] = {
-            Quest = [=[Consecrated Rune|1|1|1|0|0|0]=],
+            Quest = [=[Consecrated Rune|1|1|1|0|7|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "926|1426|32|28.83|68.33",
         },
         [3108] = {
-            Quest = [=[Etched Rune|1|1|1|0|0|0]=],
+            Quest = [=[Etched Rune|1|1|1|0|19|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "895|1426|32|29.18|67.45",
         },
         [3109] = {
-            Quest = [=[Encrypted Rune|1|1|1|0|0|0]=],
+            Quest = [=[Encrypted Rune|1|1|1|0|16|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "916|1426|32|28.37|67.51",
         },
         [3110] = {
-            Quest = [=[Hallowed Rune|1|1|1|0|0|0]=],
+            Quest = [=[Hallowed Rune|1|1|1|0|20|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "837|1426|32|28.60|66.39",
         },
         [3112] = {
-            Quest = [=[Simple Memorandum|1|1|1|0|0|0]=],
+            Quest = [=[Simple Memorandum|1|1|1|0|9|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "912|1426|32|28.83|67.24",
         },
         [3113] = {
-            Quest = [=[Encrypted Memorandum|1|1|1|0|0|0]=],
+            Quest = [=[Encrypted Memorandum|1|1|1|0|16|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "916|1426|32|28.37|67.51",
         },
         [3114] = {
-            Quest = [=[Glyphic Memorandum|1|1|1|0|0|0]=],
+            Quest = [=[Glyphic Memorandum|1|1|1|0|17|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "944|1426|32|28.71|66.37",
         },
         [3115] = {
-            Quest = [=[Tainted Memorandum|1|1|1|0|0|0]=],
+            Quest = [=[Tainted Memorandum|1|1|1|0|8|40]=],
             Start = "658|1426|32|29.93|71.20",
             End = "460|1426|32|28.65|66.14",
         },
         [3116] = {
-            Quest = [=[Simple Sigil|1|1|1|0|0|0]=],
+            Quest = [=[Simple Sigil|1|1|1|0|9|40]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "3593|1438|32|59.64|38.44",
         },
         [3117] = {
-            Quest = [=[Etched Sigil|1|1|1|0|0|0]=],
+            Quest = [=[Etched Sigil|1|1|1|0|19|40]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "3596|1438|32|58.66|40.45",
         },
         [3118] = {
-            Quest = [=[Encrypted Sigil|1|1|1|0|0|0]=],
+            Quest = [=[Encrypted Sigil|1|1|1|0|16|40]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "3594|1438|32|59.64|38.66",
         },
         [3119] = {
-            Quest = [=[Hallowed Sigil|1|1|1|0|0|0]=],
+            Quest = [=[Hallowed Sigil|1|1|1|0|20|40]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "3595|1438|32|59.17|40.44",
         },
         [3120] = {
-            Quest = [=[Verdant Sigil|1|1|1|0|0|0]=],
+            Quest = [=[Verdant Sigil|1|1|1|0|1|40]=],
             Start = "2079|1438|32|58.69|44.27",
             End = "3597|1438|32|58.63|40.29",
         },
         [3361] = {
-            Quest = [=[A Refugee's Quandary|1|3|3|0|0|0]=],
+            Quest = [=[A Refugee's Quandary|1|3|3|0|0|250]=],
             Start = "8416|1426|32|28.55|67.64",
             End = "8416|1426|32|28.55|67.64",
             Objectives = {
@@ -8595,17 +8533,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [3364] = {
-            Quest = [=[Scalding Mornbrew Delivery|1|5|4|3365|0|0]=],
+            Quest = [=[Scalding Mornbrew Delivery|1|5|4|3365|0|225]=],
             Start = "12738|1426|32|24.98|75.96",
             End = "836|1426|32|28.77|66.37",
         },
         [3365] = {
-            Quest = [=[Bring Back the Mug|1|5|4|0|0|0]=],
+            Quest = [=[Bring Back the Mug|1|5|4|0|0|450]=],
             Start = "836|1426|32|28.77|66.37",
             End = "12738|1426|32|24.98|75.96",
         },
         [3376] = {
-            Quest = [=[Break Sharptusk!|2|5|3|0|0|0]=],
+            Quest = [=[Break Sharptusk!|2|5|3|0|0|670]=],
             Start = "3209|1412|32|44.18|77.01",
             End = "3209|1412|32|44.18|77.01",
             Objectives = {
@@ -8615,12 +8553,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [3519] = {
-            Quest = [=[A Friend in Need|1|4|2|3521|0|0]=],
+            Quest = [=[A Friend in Need|1|4|2|3521|0|90]=],
             Start = "8584|1438|32|54.59|32.99",
             End = "8583|1438|32|60.90|41.96",
         },
         [3521] = {
-            Quest = [=[Iverron's Antidote|1|4|2|3522|0|0]=],
+            Quest = [=[Iverron's Antidote|1|4|2|3522|0|355]=],
             Start = "8583|1438|32|60.90|41.96",
             End = "8583|1438|32|60.90|41.96",
             Objectives = {
@@ -8693,7 +8631,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [3522] = {
-            Quest = [=[Iverron's Antidote|1|4|2|0|0|0]=],
+            Quest = [=[Iverron's Antidote|1|4|2|0|0|445]=],
             Start = "8583|1438|32|60.90|41.96",
             End = "8584|1438|32|54.59|32.99",
         },
@@ -8708,7 +8646,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [3901] = {
-            Quest = [=[Rattling the Rattlecages|2|3|1|0|0|0]=],
+            Quest = [=[Rattling the Rattlecages|2|3|1|0|0|250]=],
             Start = "1569|1420|32|30.84|66.20",
             End = "1569|1420|32|30.84|66.20",
             Objectives = {
@@ -8733,7 +8671,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [3902] = {
-            Quest = [=[Scavenging Deathknell|2|3|2|0|0|0]=],
+            Quest = [=[Scavenging Deathknell|2|3|2|0|0|315]=],
             Start = "1740|1420|32|31.61|65.60",
             End = "1740|1420|32|31.61|65.60",
             Objectives = {
@@ -8755,12 +8693,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [3903] = {
-            Quest = [=[Milly Osworth|1|4|2|3904|0|0]=],
+            Quest = [=[Milly Osworth|1|4|2|3904|0|35]=],
             Start = "823|1429|32|48.17|42.94",
             End = "9296|1429|32|50.69|39.35",
         },
         [3904] = {
-            Quest = [=[Milly's Harvest|1|4|2|3905|0|0]=],
+            Quest = [=[Milly's Harvest|1|4|2|3905|0|180]=],
             Start = "9296|1429|32|50.69|39.35",
             End = "9296|1429|32|50.69|39.35",
             Objectives = {
@@ -8770,12 +8708,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [3905] = {
-            Quest = [=[Grape Manifest|1|4|2|0|0|0]=],
+            Quest = [=[Grape Manifest|1|4|2|0|0|355]=],
             Start = "9296|1429|32|50.69|39.35",
             End = "952|1429|32|49.47|41.59",
         },
         [4161] = {
-            Quest = [=[Recipe of the Kaldorei|1|7|1|0|0|0]=],
+            Quest = [=[Recipe of the Kaldorei|1|7|1|0|5|630]=],
             Start = "6286|1438|32|57.12|61.30",
             End = "6286|1438|32|57.12|61.30",
             Objectives = {
@@ -8846,7 +8784,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [4402] = {
-            Quest = [=[Galgar's Cactus Apple Surprise|2|3|1|0|0|0]=],
+            Quest = [=[Galgar's Cactus Apple Surprise|2|3|1|0|0|380]=],
             Start = "9796|1411|32|42.73|67.23",
             End = "9796|1411|32|42.73|67.23",
             Objectives = {
@@ -8886,17 +8824,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [4495] = {
-            Quest = [=[A Good Friend|1|4|2|3519|0|0]=],
+            Quest = [=[A Good Friend|1|4|2|3519|0|270]=],
             Start = "8583|1438|32|60.90|41.96",
             End = "8584|1438|32|54.59|32.99",
         },
         [4641] = {
-            Quest = [=[Your Place In The World|2|1|1|788|0|0]=],
+            Quest = [=[Your Place in the World|2|1|1|788|0|40]=],
             Start = "10176|1411|32|43.29|68.53",
             End = "3143|1411|32|42.06|68.33",
         },
         [5101] = {
-            Quest = [=[Lee's Ultimate Test Quest... of Doom!||5|1|0|0|0]=],
+            Quest = [=[Lee's Ultimate Test Quest... of Doom!||5|1|0|4|450]=],
             Objectives = {
                 [1] = {
                     "nil|1429|35|37.44|61.92|57.72|9.62",
@@ -8947,12 +8885,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [5261] = {
-            Quest = [=[Eagan Peltskinner|1|2|1|33|0|0]=],
+            Quest = [=[Eagan Peltskinner|1|2|1|33|0|85]=],
             Start = "823|1429|32|48.17|42.94",
             End = "196|1429|32|48.94|40.16",
         },
         [5441] = {
-            Quest = [=[Lazy Peons|2|4|3|6394|0|0]=],
+            Quest = [=[Lazy Peons|2|4|3|6394|0|445]=],
             Start = "11378|1411|32|44.63|68.65",
             End = "11378|1411|32|44.63|68.65",
             Objectives = {
@@ -8999,7 +8937,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5481] = {
-            Quest = [=[Gordo's Task|2|5|5|5482|0|0]=],
+            Quest = [=[Gordo's Task|2|5|5|5482|0|225]=],
             Start = "10666|1420|32|43.06|54.69",
             End = "10665|1420|32|57.44|48.85",
             Objectives = {
@@ -9009,7 +8947,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5482] = {
-            Quest = [=[Doom Weed|2|6|5|0|0|0]=],
+            Quest = [=[Doom Weed|2|6|5|0|0|540]=],
             Start = "10665|1420|32|57.44|48.85",
             End = "10665|1420|32|57.44|48.85",
             Objectives = {
@@ -9019,7 +8957,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5541] = {
-            Quest = [=[Ammo for Rumbleshot|1|6|5|0|0|0]=],
+            Quest = [=[Ammo for Rumbleshot|1|6|5|0|0|540]=],
             Start = "1694|1426|32|50.08|49.42",
             End = "1243|1426|32|40.68|65.13",
             Objectives = {
@@ -9029,7 +8967,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5545] = {
-            Quest = [=[A Bundle of Trouble|1|9|5|0|0|0]=],
+            Quest = [=[A Bundle of Trouble|1|9|5|0|0|780]=],
             Start = "10616|1429|32|81.38|66.11",
             End = "10616|1429|32|81.38|66.11",
             Objectives = {
@@ -9065,7 +9003,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5621] = {
-            Quest = [=[Garments of the Moon|1|4|5|0|0|0]=],
+            Quest = [=[Garments of the Moon|1|4|5|0|20|270]=],
             Start = "3600|1438|32|55.56|56.75",
             End = "3600|1438|32|55.56|56.75",
             Objectives = {
@@ -9075,17 +9013,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [5622] = {
-            Quest = [=[In Favor of Elune|1|5|5|5621|0|0]=],
+            Quest = [=[In Favor of Elune|1|4|5|5621|20|90]=],
             Start = "3595|1438|32|59.17|40.44",
             End = "3600|1438|32|55.56|56.75",
         },
         [5623] = {
-            Quest = [=[In Favor of the Light|1|4|5|5624|0|0]=],
+            Quest = [=[In Favor of the Light|1|4|5|5624|20|90]=],
             Start = "375|1429|32|49.81|39.49",
             End = "377|1429|32|43.28|65.72",
         },
         [5624] = {
-            Quest = [=[Garments of the Light|1|4|5|0|0|0]=],
+            Quest = [=[Garments of the Light|1|4|5|0|20|270]=],
             Start = "377|1429|32|43.28|65.72",
             End = "377|1429|32|43.28|65.72",
             Objectives = {
@@ -9095,7 +9033,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5625] = {
-            Quest = [=[Garments of the Light|1|4|5|0|0|0]=],
+            Quest = [=[Garments of the Light|1|4|5|0|20|270]=],
             Start = "1226|1426|32|47.34|52.19",
             End = "1226|1426|32|47.34|52.19",
             Objectives = {
@@ -9105,80 +9043,80 @@ function Nx.ModQuests:Data1()
             },
         },
         [5626] = {
-            Quest = [=[In Favor of the Light|1|4|5|5625|0|0]=],
+            Quest = [=[In Favor of the Light|1|4|5|5625|20|90]=],
             Start = "837|1426|32|28.60|66.39",
             End = "1226|1426|32|47.34|52.19",
         },
         [5627] = {
-            Quest = [=[Stars of Elune|1|10|10|0|0|0]=],
+            Quest = [=[Stars of Elune|1|10|10|0|20|0]=],
             Start = "11401|1457|32|39.52|81.20",
             End = "11401|1457|32|39.52|81.20",
         },
         [5628] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             Start = "377|1429|32|43.28|65.72",
             End = "11401|1457|32|39.52|81.20",
         },
         [5629] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             Start = "3600|1438|32|55.56|56.75",
             End = "11401|1457|32|39.52|81.20",
         },
         [5630] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             Start = "1226|1426|32|47.34|52.19",
             End = "11401|1457|32|39.52|81.20",
         },
         [5631] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             End = "11401|1457|32|39.52|81.20",
         },
         [5632] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             Start = "11397|1453|32|35.68|63.17",
             End = "11401|1457|32|39.52|81.20",
         },
         [5633] = {
-            Quest = [=[Returning Home|1|10|10|0|0|0]=],
+            Quest = [=[Returning Home|1|10|10|0|20|210]=],
             End = "11401|1457|32|39.52|81.20",
         },
         [5634] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|0]=],
             Start = "376|1453|32|49.53|44.60",
             End = "376|1453|32|49.53|44.60",
         },
         [5635] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|210]=],
             Start = "377|1429|32|43.28|65.72",
             End = "376|1453|32|49.53|44.60",
         },
         [5636] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|210]=],
             Start = "3600|1438|32|55.56|56.75",
             End = "376|1453|32|49.53|44.60",
         },
         [5637] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|210]=],
             Start = "1226|1426|32|47.34|52.19",
             End = "376|1453|32|49.53|44.60",
         },
         [5638] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|0|210]=],
             Start = "11397|1453|32|35.68|63.17",
             End = "376|1453|32|49.53|44.60",
         },
         [5639] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|0]=],
             Start = "11406|1455|32|24.73|8.16",
             End = "376|1453|32|49.53|44.60",
         },
         [5640] = {
-            Quest = [=[Desperate Prayer|1|10|10|0|0|0]=],
+            Quest = [=[Desperate Prayer|1|10|10|0|20|210]=],
             Start = "11401|1457|32|39.52|81.20",
             End = "376|1453|32|49.53|44.60",
         },
         [5648] = {
-            Quest = [=[Garments of Spirituality|2|4|5|0|0|0]=],
+            Quest = [=[Garments of Spirituality|2|4|5|0|20|270]=],
             Start = "3706|1411|32|54.26|42.93",
             End = "3706|1411|32|54.26|42.93",
             Objectives = {
@@ -9188,12 +9126,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [5649] = {
-            Quest = [=[In Favor of Spirituality|2|4|5|5648|0|0]=],
+            Quest = [=[In Favor of Spirituality|2|4|5|5648|20|90]=],
             Start = "3707|1411|32|42.36|68.81",
             End = "3706|1411|32|54.26|42.93",
         },
         [5650] = {
-            Quest = [=[Garments of Darkness|2|4|5|0|0|0]=],
+            Quest = [=[Garments of Darkness|2|4|5|0|20|270]=],
             Start = "2129|1420|32|61.57|52.19",
             End = "2129|1420|32|61.57|52.19",
             Objectives = {
@@ -9203,51 +9141,51 @@ function Nx.ModQuests:Data1()
             },
         },
         [5651] = {
-            Quest = [=[In Favor of Darkness|2|4|5|5650|0|0]=],
+            Quest = [=[In Favor of Darkness|2|4|5|5650|20|90]=],
             Start = "2123|1420|32|31.11|66.03",
             End = "2129|1420|32|61.57|52.19",
         },
         [5652] = {
-            Quest = [=[Hex of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Hex of Weakness|2|10|10|0|20|0]=],
             Start = "6018|1454|32|35.59|87.82",
             End = "6018|1454|32|35.59|87.82",
         },
         [5654] = {
-            Quest = [=[Hex of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Hex of Weakness|2|10|10|0|20|210]=],
             End = "6018|1454|32|35.59|87.82",
         },
         [5655] = {
-            Quest = [=[Hex of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Hex of Weakness|2|10|10|0|20|210]=],
             End = "6018|1454|32|35.59|87.82",
         },
         [5656] = {
-            Quest = [=[Hex of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Hex of Weakness|2|10|10|0|20|210]=],
             End = "6018|1454|32|35.59|87.82",
         },
         [5657] = {
-            Quest = [=[Hex of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Hex of Weakness|2|10|10|0|20|210]=],
             End = "6018|1454|32|35.59|87.82",
         },
         [5658] = {
-            Quest = [=[Touch of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Touch of Weakness|2|10|10|0|20|0]=],
             End = "4606|1458|32|49.26|17.12",
         },
         [5660] = {
-            Quest = [=[Touch of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Touch of Weakness|2|10|10|0|20|210]=],
             Start = "3706|1411|32|54.26|42.93",
             End = "4606|1458|32|49.26|17.12",
         },
         [5661] = {
-            Quest = [=[Touch of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Touch of Weakness|2|10|10|0|20|210]=],
             End = "4606|1458|32|49.26|17.12",
         },
         [5662] = {
-            Quest = [=[Touch of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Touch of Weakness|2|10|10|0|20|210]=],
             Start = "6018|1454|32|35.59|87.82",
             End = "4606|1458|32|49.26|17.12",
         },
         [5663] = {
-            Quest = [=[Touch of Weakness|2|10|10|0|0|0]=],
+            Quest = [=[Touch of Weakness|2|10|10|0|0|210]=],
             End = "4606|1458|32|49.26|17.12",
         },
         [5805] = {
@@ -9275,47 +9213,47 @@ function Nx.ModQuests:Data1()
             End = "11945|1420|32|61.64|51.50",
         },
         [5921] = {
-            Quest = [=[Moonglade|1|10|10|5929|0|0]=],
+            Quest = [=[Moonglade|1|10|10|5929|1|210]=],
             Start = "4217|1457|32|35.37|8.40",
             End = "11802|1450|32|56.21|30.64",
         },
         [5922] = {
-            Quest = [=[Moonglade|2|10|10|5930|0|0]=],
+            Quest = [=[Moonglade|2|10|10|5930|1|210]=],
             Start = "3033|1456|32|76.48|27.22",
             End = "11802|1450|32|56.21|30.64",
         },
         [5923] = {
-            Quest = [=[Heeding the Call|1|10|10|5921|0|0]=],
+            Quest = [=[Heeding the Call|1|10|10|5921|1|85]=],
             Start = "4218|1457|32|34.77|7.37",
             End = "4217|1457|32|35.37|8.40",
         },
         [5924] = {
-            Quest = [=[Heeding the Call|1|10|10|5921|0|0]=],
+            Quest = [=[Heeding the Call|1|10|10|5921|1|85]=],
             Start = "5505|1453|32|36.12|64.42",
             End = "4217|1457|32|35.37|8.40",
         },
         [5925] = {
-            Quest = [=[Heeding the Call|1|10|10|5921|0|0]=],
+            Quest = [=[Heeding the Call|1|10|10|5921|1|85]=],
             Start = "3602|1438|32|55.95|61.56",
             End = "4217|1457|32|35.37|8.40",
         },
         [5926] = {
-            Quest = [=[Heeding the Call|2|10|10|5922|0|0]=],
+            Quest = [=[Heeding the Call|2|10|10|5922|1|85]=],
             Start = "6746|1456|32|45.81|64.71",
             End = "3033|1456|32|76.48|27.22",
         },
         [5927] = {
-            Quest = [=[Heeding the Call|2|10|10|5922|0|0]=],
+            Quest = [=[Heeding the Call|2|10|10|5922|1|85]=],
             Start = "6929|1454|32|54.10|68.41",
             End = "3033|1456|32|76.48|27.22",
         },
         [5928] = {
-            Quest = [=[Heeding the Call|2|10|10|5922|0|0]=],
+            Quest = [=[Heeding the Call|2|10|10|5922|0|85]=],
             Start = "3064|1412|32|47.48|62.94",
             End = "3033|1456|32|76.48|27.22",
         },
         [5929] = {
-            Quest = [=[Great Bear Spirit|1|10|10|5931|0|0]=],
+            Quest = [=[Great Bear Spirit|1|10|10|5931|1|420]=],
             Start = "11802|1450|32|56.21|30.64",
             End = "11802|1450|32|56.21|30.64",
             Objectives = {
@@ -9329,7 +9267,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [5930] = {
-            Quest = [=[Great Bear Spirit|2|10|10|5932|0|0]=],
+            Quest = [=[Great Bear Spirit|2|10|10|5932|1|420]=],
             Start = "11802|1450|32|56.21|30.64",
             End = "11802|1450|32|56.21|30.64",
             Objectives = {
@@ -9343,17 +9281,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [5931] = {
-            Quest = [=[Back to Darnassus|1|10|10|6001|0|0]=],
+            Quest = [=[Back to Darnassus|1|10|10|6001|1|85]=],
             Start = "11802|1450|32|56.21|30.64",
             End = "4217|1457|32|35.37|8.40",
         },
         [5932] = {
-            Quest = [=[Back to Thunder Bluff|2|10|10|6002|0|0]=],
+            Quest = [=[Back to Thunder Bluff|2|10|10|6002|1|85]=],
             Start = "11802|1450|32|56.21|30.64",
             End = "3033|1456|32|76.48|27.22",
         },
         [6001] = {
-            Quest = [=[Body and Heart|1|10|10|0|0|0]=],
+            Quest = [=[Body and Heart|1|10|10|0|1|840]=],
             Start = "4217|1457|32|35.37|8.40",
             End = "4217|1457|32|35.37|8.40",
             Objectives = {
@@ -9366,7 +9304,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6002] = {
-            Quest = [=[Body and Heart|2|10|10|0|0|0]=],
+            Quest = [=[Body and Heart|2|10|10|0|1|840]=],
             Start = "3033|1456|32|76.48|27.22",
             End = "3033|1456|32|76.48|27.22",
             Objectives = {
@@ -9376,7 +9314,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6061] = {
-            Quest = [=[Taming the Beast|2|10|10|6087|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6087|19|840]=],
             Start = "3065|1412|32|46.93|59.64",
             End = "3065|1412|32|46.93|59.64",
             Objectives = {
@@ -9523,7 +9461,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6062] = {
-            Quest = [=[Taming the Beast|2|10|10|6083|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6083|19|840]=],
             Start = "3171|1411|32|51.85|43.49",
             End = "3171|1411|32|51.85|43.49",
             Objectives = {
@@ -9628,7 +9566,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6063] = {
-            Quest = [=[Taming the Beast|1|10|10|6101|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6101|19|840]=],
             Start = "3601|1438|32|56.68|59.49",
             End = "3601|1438|32|56.68|59.49",
             Objectives = {
@@ -9697,7 +9635,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6064] = {
-            Quest = [=[Taming the Beast|1|10|10|6084|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6084|19|840]=],
             Start = "1231|1426|32|45.81|53.04",
             End = "1231|1426|32|45.81|53.04",
             Objectives = {
@@ -9809,72 +9747,72 @@ function Nx.ModQuests:Data1()
             },
         },
         [6065] = {
-            Quest = [=[The Hunter's Path|2|10|10|6061|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6061|19|85]=],
             Start = "3038|1456|32|58.49|88.33",
             End = "3065|1412|32|46.93|59.64",
         },
         [6066] = {
-            Quest = [=[The Hunter's Path|2|10|10|6061|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6061|19|85]=],
             Start = "3061|1412|32|43.96|76.34",
             End = "3065|1412|32|46.93|59.64",
         },
         [6067] = {
-            Quest = [=[The Hunter's Path|2|10|10|6061|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6061|19|85]=],
             Start = "3171|1411|32|51.85|43.49",
             End = "3065|1412|32|46.93|59.64",
         },
         [6068] = {
-            Quest = [=[The Hunter's Path|2|10|10|6062|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6062|19|85]=],
             Start = "3407|1454|32|67.96|17.80",
             End = "3171|1411|32|51.85|43.49",
         },
         [6069] = {
-            Quest = [=[The Hunter's Path|2|10|10|6062|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6062|19|85]=],
             Start = "11814|1411|32|56.13|74.24",
             End = "3171|1411|32|51.85|43.49",
         },
         [6070] = {
-            Quest = [=[The Hunter's Path|2|10|10|6062|0|0]=],
+            Quest = [=[The Hunter's Path|2|10|10|6062|19|85]=],
             Start = "3038|1456|32|58.49|88.33",
             End = "3171|1411|32|51.85|43.49",
         },
         [6071] = {
-            Quest = [=[The Hunter's Path|1|10|10|6063|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6063|19|85]=],
             Start = "4146|1457|32|40.38|8.55",
             End = "3601|1438|32|56.68|59.49",
         },
         [6072] = {
-            Quest = [=[The Hunter's Path|1|10|10|6063|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6063|19|85]=],
             Start = "3596|1438|32|58.66|40.45",
             End = "3601|1438|32|56.68|59.49",
         },
         [6073] = {
-            Quest = [=[The Hunter's Path|1|10|10|6063|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6063|19|85]=],
             Start = "5515|1453|32|67.35|36.25",
             End = "3601|1438|32|56.68|59.49",
         },
         [6074] = {
-            Quest = [=[The Hunter's Path|1|10|10|6064|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6064|19|85]=],
             Start = "5516|1453|32|67.59|35.78",
             End = "1231|1426|32|45.81|53.04",
         },
         [6075] = {
-            Quest = [=[The Hunter's Path|1|10|10|6064|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6064|19|85]=],
             Start = "11807|1426|32|31.42|44.40",
             End = "1231|1426|32|45.81|53.04",
         },
         [6076] = {
-            Quest = [=[The Hunter's Path|1|10|10|6064|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6064|19|85]=],
             Start = "5515|1453|32|67.35|36.25",
             End = "1231|1426|32|45.81|53.04",
         },
         [6081] = {
-            Quest = [=[Training the Beast|2|10|10|0|0|0]=],
+            Quest = [=[Training the Beast|2|10|10|0|19|420]=],
             Start = "3171|1411|32|51.85|43.49",
             End = "3352|1454|32|66.05|18.53",
         },
         [6082] = {
-            Quest = [=[Taming the Beast|2|10|10|6081|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6081|19|840]=],
             Start = "3171|1411|32|51.85|43.49",
             End = "3171|1411|32|51.85|43.49",
             Objectives = {
@@ -9980,7 +9918,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6083] = {
-            Quest = [=[Taming the Beast|2|10|10|6082|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6082|19|840]=],
             Start = "3171|1411|32|51.85|43.49",
             End = "3171|1411|32|51.85|43.49",
             Objectives = {
@@ -10069,7 +10007,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6084] = {
-            Quest = [=[Taming the Beast|1|10|10|6085|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6085|19|840]=],
             Start = "1231|1426|32|45.81|53.04",
             End = "1231|1426|32|45.81|53.04",
             Objectives = {
@@ -10172,7 +10110,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6085] = {
-            Quest = [=[Taming the Beast|1|10|10|6086|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6086|19|840]=],
             Start = "1231|1426|32|45.81|53.04",
             End = "1231|1426|32|45.81|53.04",
             Objectives = {
@@ -10317,12 +10255,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [6086] = {
-            Quest = [=[Training the Beast|1|10|10|0|0|0]=],
+            Quest = [=[Training the Beast|1|10|10|0|19|420]=],
             Start = "1231|1426|32|45.81|53.04",
             End = "10090|1455|32|70.86|85.83",
         },
         [6087] = {
-            Quest = [=[Taming the Beast|2|10|10|6088|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6088|19|840]=],
             Start = "3065|1412|32|46.93|59.64",
             End = "3065|1412|32|46.93|59.64",
             Objectives = {
@@ -10417,7 +10355,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6088] = {
-            Quest = [=[Taming the Beast|2|10|10|6089|0|0]=],
+            Quest = [=[Taming the Beast|2|10|10|6089|19|840]=],
             Start = "3065|1412|32|46.93|59.64",
             End = "3065|1412|32|46.93|59.64",
             Objectives = {
@@ -10502,12 +10440,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [6089] = {
-            Quest = [=[Training the Beast|2|10|10|0|0|0]=],
+            Quest = [=[Training the Beast|2|10|10|0|19|420]=],
             Start = "3065|1412|32|46.93|59.64",
             End = "3039|1456|32|57.30|89.79",
         },
         [6101] = {
-            Quest = [=[Taming the Beast|1|10|10|6102|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6102|19|840]=],
             Start = "3601|1438|32|56.68|59.49",
             End = "3601|1438|32|56.68|59.49",
             Objectives = {
@@ -10576,7 +10514,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6102] = {
-            Quest = [=[Taming the Beast|1|10|10|6103|0|0]=],
+            Quest = [=[Taming the Beast|1|10|10|6103|19|840]=],
             Start = "3601|1438|32|56.68|59.49",
             End = "3601|1438|32|56.68|59.49",
             Objectives = {
@@ -10656,132 +10594,132 @@ function Nx.ModQuests:Data1()
             },
         },
         [6103] = {
-            Quest = [=[Training the Beast|1|10|10|0|0|0]=],
+            Quest = [=[Training the Beast|1|10|10|0|19|420]=],
             Start = "3601|1438|32|56.68|59.49",
             End = "4146|1457|32|40.38|8.55",
         },
         [6181] = {
-            Quest = [=[A Swift Message|1|10|10|6281|0|0]=],
+            Quest = [=[A Swift Message|1|10|10|6281|0|210]=],
             Start = "491|1436|32|57.00|47.17",
             End = "523|1436|32|56.55|52.64",
         },
         [6261] = {
-            Quest = [=[Dungar Longdrink|1|10|10|6285|0|0]=],
+            Quest = [=[Dungar Longdrink|1|10|10|6285|0|210]=],
             Start = "1323|1453|32|77.17|60.99",
             End = "352|1453|32|70.95|72.51",
         },
         [6281] = {
-            Quest = [=[Continue to Stormwind|1|10|10|6261|0|0]=],
+            Quest = [=[Continue to Stormwind|1|10|10|6261|0|420]=],
             Start = "523|1436|32|56.55|52.64",
             End = "1323|1453|32|77.17|60.99",
         },
         [6285] = {
-            Quest = [=[Return to Lewis|1|10|10|0|0|0]=],
+            Quest = [=[Return to Lewis|1|10|10|0|0|1050]=],
             Start = "352|1453|32|70.95|72.51",
             End = "491|1436|32|57.00|47.17",
         },
         [6321] = {
-            Quest = [=[Supplying the Sepulcher|2|10|10|6323|0|0]=],
+            Quest = [=[Supplying the Sepulcher|2|10|10|6323|0|210]=],
             Start = "6389|1421|32|43.42|41.68",
             End = "2226|1421|32|45.62|42.60",
         },
         [6322] = {
-            Quest = [=[Michael Garrett|2|10|10|6324|0|0]=],
+            Quest = [=[Michael Garrett|2|10|10|6324|0|210]=],
             Start = "4556|1458|32|61.49|41.79",
             End = "4551|1458|32|63.25|48.56",
         },
         [6323] = {
-            Quest = [=[Ride to the Undercity|2|10|10|6322|0|0]=],
+            Quest = [=[Ride to the Undercity|2|10|10|6322|0|420]=],
             Start = "2226|1421|32|45.62|42.60",
             End = "4556|1458|32|61.49|41.79",
         },
         [6324] = {
-            Quest = [=[Return to Podrig|2|10|10|0|0|0]=],
+            Quest = [=[Return to Podrig|2|10|10|0|0|1050]=],
             Start = "4551|1458|32|63.25|48.56",
             End = "6389|1421|32|43.42|41.68",
         },
         [6341] = {
-            Quest = [=[The Bounty of Teldrassil|1|10|10|6342|0|0]=],
+            Quest = [=[The Bounty of Teldrassil|1|10|10|6342|0|210]=],
             Start = "10118|1438|32|56.26|92.44",
             End = "3838|1438|32|58.40|94.02",
         },
         [6342] = {
-            Quest = [=[Flight to Auberdine|1|10|10|6343|0|0]=],
+            Quest = [=[Flight to Auberdine|1|10|10|6343|0|420]=],
             Start = "3838|1438|32|58.40|94.02",
             End = "4200|1439|32|36.77|44.28",
         },
         [6343] = {
-            Quest = [=[Return to Nessa|1|10|10|0|0|0]=],
+            Quest = [=[Return to Nessa|1|10|10|0|0|1050]=],
             Start = "4200|1439|32|36.77|44.28",
             End = "10118|1438|32|56.26|92.44",
         },
         [6344] = {
-            Quest = [=[Nessa Shadowsong|1|10|10|6341|0|0]=],
+            Quest = [=[Nessa Shadowsong|1|10|10|6341|0|210]=],
             Start = "4241|1457|32|70.68|45.38",
             End = "10118|1438|32|56.26|92.44",
         },
         [6361] = {
-            Quest = [=[A Bundle of Hides|2|10|10|6362|0|0]=],
+            Quest = [=[A Bundle of Hides|2|10|10|6362|0|210]=],
             Start = "3483|1413|32|51.21|29.05",
             End = "3615|1413|32|51.50|30.34",
         },
         [6362] = {
-            Quest = [=[Ride to Thunder Bluff|2|10|10|6363|0|0]=],
+            Quest = [=[Ride to Thunder Bluff|2|10|10|6363|0|420]=],
             Start = "3615|1413|32|51.50|30.34",
             End = "8359|1456|32|45.77|55.84",
         },
         [6363] = {
-            Quest = [=[Tal the Wind Rider Master|2|10|10|6364|0|0]=],
+            Quest = [=[Tal the Wind Rider Master|2|10|10|6364|0|210]=],
             Start = "8359|1456|32|45.77|55.84",
             End = "2995|1456|32|47.00|49.83",
         },
         [6364] = {
-            Quest = [=[Return to Jahan|2|10|10|0|0|0]=],
+            Quest = [=[Return to Jahan|2|10|10|0|0|1050]=],
             Start = "2995|1456|32|47.00|49.83",
             End = "3483|1413|32|51.21|29.05",
         },
         [6365] = {
-            Quest = [=[Meats to Orgrimmar|2|10|10|6384|0|0]=],
+            Quest = [=[Meats to Orgrimmar|2|10|10|6384|0|210]=],
             Start = "3489|1413|32|52.62|29.84",
             End = "3615|1413|32|51.50|30.34",
         },
         [6384] = {
-            Quest = [=[Ride to Orgrimmar|2|10|10|6385|0|0]=],
+            Quest = [=[Ride to Orgrimmar|2|10|10|6385|0|420]=],
             Start = "3615|1413|32|51.50|30.34",
             End = "6929|1454|32|54.10|68.41",
         },
         [6385] = {
-            Quest = [=[Doras the Wind Rider Master|2|10|10|6386|0|0]=],
+            Quest = [=[Doras the Wind Rider Master|2|10|10|6386|0|210]=],
             Start = "6929|1454|32|54.10|68.41",
             End = "3310|1454|32|45.12|63.89",
         },
         [6386] = {
-            Quest = [=[Return to the Crossroads.|2|10|10|0|0|0]=],
+            Quest = [=[Return to the Crossroads|2|10|10|0|0|1050]=],
             Start = "3310|1454|32|45.12|63.89",
             End = "3489|1413|32|52.62|29.84",
         },
         [6387] = {
-            Quest = [=[Honor Students|1|10|10|6391|0|0]=],
+            Quest = [=[Honor Students|1|10|10|6391|0|210]=],
             Start = "1681|1432|32|37.02|47.81",
             End = "1572|1432|32|33.94|50.95",
         },
         [6388] = {
-            Quest = [=[Gryth Thurden|1|10|10|6392|0|0]=],
+            Quest = [=[Gryth Thurden|1|10|10|6392|0|210]=],
             Start = "4256|1455|32|51.52|26.31",
             End = "1573|1455|32|55.50|47.74",
         },
         [6391] = {
-            Quest = [=[Ride to Ironforge|1|10|10|6388|0|0]=],
+            Quest = [=[Ride to Ironforge|1|10|10|6388|0|420]=],
             Start = "1572|1432|32|33.94|50.95",
             End = "4256|1455|32|51.52|26.31",
         },
         [6392] = {
-            Quest = [=[Return to Brock|1|10|10|0|0|0]=],
+            Quest = [=[Return to Brock|1|10|10|0|0|1050]=],
             Start = "1573|1455|32|55.50|47.74",
             End = "1681|1432|32|37.02|47.81",
         },
         [6394] = {
-            Quest = [=[Thazz'ril's Pick|2|4|3|0|0|0]=],
+            Quest = [=[Thazz'ril's Pick|2|4|3|0|0|445]=],
             Start = "11378|1411|32|44.63|68.65",
             End = "11378|1411|32|44.63|68.65",
             Objectives = {
@@ -10791,7 +10729,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [6395] = {
-            Quest = [=[Marla's Last Wish|2|5|3|0|0|0]=],
+            Quest = [=[Marla's Last Wish|2|5|3|0|0|450]=],
             Start = "1661|1420|32|30.86|66.05",
             End = "1661|1420|32|30.86|66.05",
             Objectives = {
@@ -10804,12 +10742,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [6721] = {
-            Quest = [=[The Hunter's Path|1|10|10|6063|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6063|0|85]=],
             Start = "5116|1455|32|70.89|83.61",
             End = "3601|1438|32|56.68|59.49",
         },
         [6722] = {
-            Quest = [=[The Hunter's Path|1|10|10|6063|0|0]=],
+            Quest = [=[The Hunter's Path|1|10|10|6063|0|85]=],
             Start = "1231|1426|32|45.81|53.04",
             End = "3601|1438|32|56.68|59.49",
         },
@@ -10895,12 +10833,12 @@ function Nx.ModQuests:Data1()
             Quest = [=[Past Efforts in Warsong Gulch|2|1|1|0|0|0]=],
         },
         [8744] = {
-            Quest = [=[A Carefully Wrapped Present||1|1|0|186|0]=],
+            Quest = [=[A Carefully Wrapped Present||1|1|0|15|0]=],
             Start = "180743|1455|32|33.46|65.60",
             End = "180743|1455|32|33.46|65.60",
         },
         [8767] = {
-            Quest = [=[A Gently Shaken Gift||1|1|0|186|0]=],
+            Quest = [=[A Gently Shaken Gift||1|1|0|15|0]=],
             Start = "180746|1455|32|34.45|65.79",
             End = "180746|1455|32|34.45|65.79",
         },
@@ -10915,17 +10853,17 @@ function Nx.ModQuests:Data1()
             End = "180793|1455|32|34.37|66.10",
         },
         [8827] = {
-            Quest = [=[Winter's Presents|1|1|1|0|186|0]=],
+            Quest = [=[Winter's Presents|1|1|1|0|15|10]=],
             Start = "15732|1426|32|53.16|35.62",
             End = "13444|1455|32|33.20|65.41",
         },
         [8828] = {
-            Quest = [=[Winter's Presents|2|1|1|0|186|0]=],
+            Quest = [=[Winter's Presents|2|1|1|0|186|10]=],
             Start = "15732|1426|32|53.16|35.62",
             End = "13445|1454|32|52.49|69.18",
         },
         [9260] = {
-            Quest = [=[Investigate the Scourge of Stormwind|1|6|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of Stormwind|1|6|1|0|31|405]=],
             Start = "16478|1453|32|63.80|75.60",
             End = "16478|1453|32|63.80|75.60",
             Objectives = {
@@ -10968,7 +10906,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [9261] = {
-            Quest = [=[Investigate the Scourge of Ironforge|1|10|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of Ironforge|1|10|1|0|31|630]=],
             Start = "16484|1455|32|53.00|35.00",
             End = "16484|1455|32|53.00|35.00",
             Objectives = {
@@ -11000,7 +10938,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [9262] = {
-            Quest = [=[Investigate the Scourge of Darnassus|1|10|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of Darnassus|1|10|1|0|31|630]=],
             Start = "16495|1457|32|78.20|41.40",
             End = "16495|1457|32|78.20|41.40",
             Objectives = {
@@ -11033,7 +10971,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [9263] = {
-            Quest = [=[Investigate the Scourge of Orgrimmar|2|10|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of Orgrimmar|2|10|1|0|31|630]=],
             Start = "16493|1454|32|51.60|82.00",
             End = "16493|1454|32|51.60|82.00",
             Objectives = {
@@ -11061,7 +10999,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [9264] = {
-            Quest = [=[Investigate the Scourge of Thunder Bluff|2|10|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of Thunder Bluff|2|10|1|0|31|630]=],
             Start = "16490|1456|32|31.40|70.40",
             End = "16490|1456|32|31.40|70.40",
             Objectives = {
@@ -11088,7 +11026,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [9265] = {
-            Quest = [=[Investigate the Scourge of the Undercity|2|8|1|0|31|0]=],
+            Quest = [=[Investigate the Scourge of the Undercity|2|8|1|0|31|530]=],
             Start = "16494|1458|32|66.80|21.40",
             End = "16494|1458|32|66.80|21.40",
             Objectives = {
@@ -11114,12 +11052,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [92460] = {
-            Quest = [=[Coming of Age|1|1|0|92461|0|40]=],
+            Quest = [=[Coming of Age|1|1|1|92461|0|40]=],
             Start = "251362|2521|32|42.8|23.4",
             End = "251361|2521|32|42.1|23.5",
         },
         [92461] = {
-            Quest = [=[Harmony in Balance|1|1|0|92464|0|80]=],
+            Quest = [=[Harmony in Balance|1|1|1|92464|0|80]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251361|2521|32|42.1|23.5",
             Objectives = {
@@ -11147,7 +11085,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92462] = {
-            Quest = [=[Infestation Investigation|1|2|0|92463|0|170]=],
+            Quest = [=[Infestation Investigation|1|2|1|92463|0|170]=],
             Start = "251368|2521|32|43.4|24.8",
             End = "251368|2521|32|43.4|24.8",
             Objectives = {
@@ -11167,7 +11105,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92463] = {
-            Quest = [=[The Cirrusfly Queen|3|3|0|0|0|320]=],
+            Quest = [=[The Cirrusfly Queen|3|3|2|0|0|315]=],
             Start = "251368|2521|32|43.4|24.8",
             End = "251368|2521|32|43.4|24.8",
             Objectives = {
@@ -11177,12 +11115,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [92464] = {
-            Quest = [=[Elemental Unrest|3|3|0|92465|0|25]=],
+            Quest = [=[Elemental Unrest|3|3|2|92465|0|25]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "249363|2521|32|47.3|21.9",
         },
         [92465] = {
-            Quest = [=[Agitators|3|3|0|92469|0|250]=],
+            Quest = [=[Agitators|3|3|2|92469|0|250]=],
             Start = "249363|2521|32|47.3|21.9",
             End = "249363|2521|32|47.3|21.9",
             Objectives = {
@@ -11222,7 +11160,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92466] = {
-            Quest = [=[Call of Earth|2|4|0|92467|0|270]=],
+            Quest = [=[Call of Earth|2|4|3|92467|0|270]=],
             Start = "251374|2521|32|42.8|23.6",
             End = "251374|2521|32|42.8|23.6",
             Objectives = {
@@ -11269,22 +11207,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [92467] = {
-            Quest = [=[Call of Earth|2|4|0|92468|0|180]=],
+            Quest = [=[Call of Earth|2|4|3|92468|0|180]=],
             Start = "251374|2521|32|42.8|23.6",
             End = "251166|2521|32|49.7|23.9",
         },
         [92468] = {
-            Quest = [=[Call of Earth|2|4|0|0|0|360]=],
+            Quest = [=[Call of Earth|2|4|3|0|0|355]=],
             Start = "251166|2521|32|49.7|23.9",
             End = "251374|2521|32|42.8|23.6",
         },
         [92469] = {
-            Quest = [=[Return to Rorian|3|4|0|92471|0|35]=],
+            Quest = [=[Return to Rorian|3|4|3|92470|0|35]=],
             Start = "249363|2521|32|47.3|21.9",
             End = "251361|2521|32|42.1|23.5",
         },
         [92470] = {
-            Quest = [=[Foul Matriarch|3|5|0|92472|0|550]=],
+            Quest = [=[Foul Matriarch|3|5|2|92472|0|560]=],
             Start = "251366|2521|32|42.7|23.6",
             End = "251366|2521|32|42.8|23.7",
             Objectives = {
@@ -11318,17 +11256,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [92471] = {
-            Quest = [=[Aetheen of the Gales|3|4|0|92470|0|35]=],
+            Quest = [=[Aetheen of the Gales|3|4|4|92470|0|35]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251366|2521|32|42.7|23.6",
         },
         [92472] = {
-            Quest = [=[The Next Step|3|5|0|92514|0|230]=],
+            Quest = [=[The Next Step|3|5|3|92514|0|225]=],
             Start = "251366|2521|32|42.8|23.7",
             End = "251523|2521|32|45.7|45.5",
         },
         [92473] = {
-            Quest = [=[Aggressive Encroachment|3|4|0|0|0|360]=],
+            Quest = [=[Aggressive Encroachment|3|4|3|0|0|355]=],
             Start = "257551|2521|32|42.4|25.1",
             End = "257551|2521|32|42.4|25.2",
             Objectives = {
@@ -11363,7 +11301,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92474] = {
-            Quest = [=[Falling With Style|3|2|0|0|0|85]=],
+            Quest = [=[Falling With Style|3|2|2|0|0|85]=],
             Start = "263113|2521|32|43.7|24.1",
             End = "251361|2521|32|42.1|23.5",
             Objectives = {
@@ -11374,17 +11312,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [92481] = {
-            Quest = [=[A Student of the Arcane|1|2|0|0|0|85]=],
+            Quest = [=[A Student of the Arcane|1|2|2|0|0|85]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251379|2521|32|41.6|23.7",
         },
         [92484] = {
-            Quest = [=[Embracing the Elements|2|2|0|0|0|85]=],
+            Quest = [=[Embracing the Elements|2|2|2|0|2|85]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251374|2521|32|42.8|23.6",
         },
         [92514] = {
-            Quest = [=[Welcome to Shen'dar Village|2|6|0|92517|0|140]=],
+            Quest = [=[Welcome to Shen'dar Village|2|6|4|92517|0|135]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -11399,7 +11337,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92515] = {
-            Quest = [=[The Problem With Prideclaws|3|6|0|0|0|550]=],
+            Quest = [=[The Problem With Prideclaws|3|6|4|0|0|540]=],
             Start = "251993|2521|32|44.7|44.5",
             End = "251993|2521|32|44.7|44.5",
             Objectives = {
@@ -11475,7 +11413,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92516] = {
-            Quest = [=[Hippogryph Harassment|3|7|0|0|0|625]=],
+            Quest = [=[Hippogryph Harassment|3|7|4|0|0|630]=],
             Start = "251906|2521|32|44.5|45",
             End = "251906|2521|32|44.5|44.9",
             Objectives = {
@@ -11535,7 +11473,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92517] = {
-            Quest = [=[The Criminal Element|3|7|0|93036|0|480]=],
+            Quest = [=[The Criminal Element|3|7|4|93036|0|475]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -11561,7 +11499,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92544] = {
-            Quest = [=[Al'Aketh Thugs|3|5|0|0|0|550]=],
+            Quest = [=[Al'Aketh Thugs|3|5|2|0|0|560]=],
             Start = "252095|2521|32|38.3|30.2",
             End = "252095|2521|32|38.3|30.2",
             Objectives = {
@@ -11601,7 +11539,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92553] = {
-            Quest = [=[Restocking the Larders|3|6|0|0|0|410]=],
+            Quest = [=[Restocking the Larders|3|6|4|0|0|405]=],
             Start = "251905|2521|32|43.8|43.8",
             End = "251905|2521|32|43.8|43.9",
             Objectives = {
@@ -11697,7 +11635,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92595] = {
-            Quest = [=[The Windshapers|2|6|0|94411|0|140]=],
+            Quest = [=[The Windshapers|2|6|4|94411|0|135]=],
             Start = "251902|2521|32|43.5|44.8",
             End = "251902|2521|32|43.5|44.8",
             Objectives = {
@@ -11707,7 +11645,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92596] = {
-            Quest = [=[The High Order|1|6|0|94413|0|140]=],
+            Quest = [=[The High Order|1|6|4|94413|0|135]=],
             Start = "251903|2521|32|45|46.4",
             End = "251903|2521|32|45|46.4",
             Objectives = {
@@ -11717,7 +11655,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92597] = {
-            Quest = [=[Reading the Ley Lines|1|4|0|0|0|180]=],
+            Quest = [=[Reading the Leylines|1|4|2|0|0|180]=],
             Start = "251371|2521|32|43.3|24.9",
             End = "251371|2521|32|43.3|24.8",
             Objectives = {
@@ -11729,7 +11667,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92598] = {
-            Quest = [=[The Gift of Skysight|2|4|0|0|0|180]=],
+            Quest = [=[The Gift of Skysight|2|4|2|0|0|180]=],
             Start = "251487|2521|32|42.6|24.4",
             End = "251487|2521|32|42.6|24.4",
             Objectives = {
@@ -11739,7 +11677,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92679] = {
-            Quest = [=[Blood Tithe|1|9|0|92682|0|390]=],
+            Quest = [=[Blood Tithe|1|9|5|92682|0|390]=],
             Start = "252448|2521|32|62.1|73.3",
             End = "252800|2521|32|46.7|81.9",
             Objectives = {
@@ -11752,7 +11690,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92682] = {
-            Quest = [=[Make Yourself Useful|1|9|0|0|0|775]=],
+            Quest = [=[Make Yourself Useful|1|9|5|0|0|780]=],
             Start = "252800|2521|32|46.7|81.9",
             End = "252800|2521|32|46.7|81.9",
             Objectives = {
@@ -11792,7 +11730,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92683] = {
-            Quest = [=[Flutterfly Dust|1|9|0|0|0|600]=],
+            Quest = [=[Flutterfly Dust|1|9|5|0|0|590]=],
             Start = "252800|2521|32|46.7|81.9",
             End = "252800|2521|32|46.7|81.9",
             Objectives = {
@@ -11821,7 +11759,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92684] = {
-            Quest = [=[Ornery Ornery Galestriders|1|9|0|92685|0|600]=],
+            Quest = [=[Ornery Ornery Galestriders|1|9|5|92685|0|590]=],
             Start = "252800|2521|32|46.7|81.9",
             End = "252800|2521|32|46.7|81.9",
             Objectives = {
@@ -11881,7 +11819,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92685] = {
-            Quest = [=[The Hills Have Eyes|1|9|0|92693|0|775]=],
+            Quest = [=[The Hills Have Eyes|1|9|5|92693|0|780]=],
             Start = "252800|2521|32|46.7|81.9",
             End = "252800|2521|32|46.7|81.9",
             Objectives = {
@@ -11917,9 +11855,9 @@ function Nx.ModQuests:Data1()
             },
         },
         [92693] = {
-            Quest = [=[Standing Our Ground|1|9|0|92703|0|200]=],
+            Quest = [=[Standing Our Ground|1|9|5|92703|0|195]=],
             Start = "252800|2521|32|46.7|81.9",
-            End = "252800|2521|32|47.4|78.8",
+            End = "252800|2521|32|46.70|81.95",
             Objectives = {
                 [1] = {
                     "Speak with Aamelia Windfield|2521|32|46.7|81.9",
@@ -11930,32 +11868,32 @@ function Nx.ModQuests:Data1()
             },
         },
         [92698] = {
-            Quest = [=[What Is My Purpose?|1|9|0|92685|0|200]=],
+            Quest = [=[What Is My Purpose?|1|9|5|92685|0|195]=],
             Start = "250929|2521|32|48.7|78.3",
             End = "252800|2521|32|46.7|81.9",
         },
         [92699] = {
-            Quest = [=[The Supreme Magister|1|9|0|92709|0|80]=],
+            Quest = [=[The Supreme Magister|1|9|4|92709|0|80]=],
             Start = "252383|2521|32|66.2|76.6",
             End = "252475|2521|32|66.6|79.9",
         },
         [92701] = {
-            Quest = [=[To Valanaar|1|9|0|92699|0|80]=],
+            Quest = [=[To Valanaar|1|9|6|92699|0|80]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "252383|2521|32|66.2|76.6",
         },
         [92703] = {
-            Quest = [=[Deliver the News|1|9|0|0|0|600]=],
+            Quest = [=[Deliver the News|1|9|5|0|0|590]=],
             Start = "252800|2521|32|46.8|81.2",
             End = "252448|2521|32|62.1|73.3",
         },
         [92727] = {
-            Quest = [=[The Missing Scholar|1|10|0|92849|0|210]=],
+            Quest = [=[The Missing Scholar|1|10|4|92849|0|210]=],
             Start = "253204|2521|32|66.3|79.9",
             End = "581822|2521|32|53.3|72.1",
         },
         [92849] = {
-            Quest = [=[The Missing Scholar|1|10|0|92850|0|850]=],
+            Quest = [=[The Missing Scholar|1|10|4|92850|0|840]=],
             Start = "581822|2521|32|53.3|72.1",
             End = "253284|2521|32|52.1|69.4",
             Objectives = {
@@ -11970,7 +11908,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92850] = {
-            Quest = [=[The Missing Scholar|1|10|0|99260|0|850]=],
+            Quest = [=[The Missing Scholar|1|10|4|99260|0|840]=],
             Start = "253284|2521|32|52.1|69.4",
             End = "253285|2521|32|66.2|79.9",
             Objectives = {
@@ -11987,7 +11925,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93317] = {
-            Quest = [=[Crab Season|1|9|0|0|0|600]=],
+            Quest = [=[Crab Season|1|9|4|0|0|590]=],
             Start = "257006|2521|32|60.6|72.7",
             End = "257006|2521|32|60.6|72.7",
             Objectives = {
@@ -12090,7 +12028,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93318] = {
-            Quest = [=[WANTED: Vulgara the Insatiable|3|9|0|0|0|775]=],
+            Quest = [=[WANTED: Vulgara the Insatiable|3|9|4|0|0|780]=],
             Start = "610954|2521|32|43.4|45.9",
             End = "252172|2521|32|45.2|45.2",
             Objectives = {
@@ -12104,7 +12042,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93319] = {
-            Quest = [=[Pilfered Windstones|3|7|0|0|0|480]=],
+            Quest = [=[Pilfered Windstones|3|7|4|0|0|475]=],
             Start = "251906|2521|32|44.5|45",
             End = "251906|2521|32|44.5|44.9",
             Objectives = {
@@ -12127,7 +12065,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93461] = {
-            Quest = [=[Welcome to Shen'dar Village|1|6|0|92517|0|140]=],
+            Quest = [=[Welcome to Shen'dar Village|1|6|4|92517|0|135]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -12140,7 +12078,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93552] = {
-            Quest = [=[Harvesting Windstones|3|4|0|0|0|360]=],
+            Quest = [=[Harvesting Windstones|3|4|2|0|0|355]=],
             Start = "251363|2521|32|43.4|24",
             End = "251363|2521|32|43.3|24",
             Objectives = {
@@ -12181,12 +12119,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [93791] = {
-            Quest = [=[Speak with Belann|1|10|0|93797|0|420]=],
+            Quest = [=[Speak with Belann|1|10|10|93797|17|420]=],
             Start = "256507|2521|32|62.9|77.4",
             End = "256507|2521|32|62.9|77.4",
         },
         [93797] = {
-            Quest = [=[Boughs in the Wind|1|10|0|0|0|850]=],
+            Quest = [=[Boughs in the Wind|1|10|10|0|17|840]=],
             Start = "256507|2521|32|62.9|77.4",
             End = "256507|2521|32|62.9|77.4",
             Objectives = {
@@ -12197,7 +12135,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93926] = {
-            Quest = [=[The Western Watch|1|8|0|93927|0|350]=],
+            Quest = [=[The Western Watch|1|8|5|93927|0|350]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "252155|2521|32|42.3|62",
             Objectives = {
@@ -12207,7 +12145,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93927] = {
-            Quest = [=[A Last Request|1|8|0|92701|0|525]=],
+            Quest = [=[A Last Request|1|8|5|92701|0|530]=],
             Start = "252155|2521|32|42.3|62",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -12231,12 +12169,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [93948] = {
-            Quest = [=[Deliver the Signet|1|9|0|0|0|390]=],
+            Quest = [=[Deliver the Signet|1|9|6|0|0|390]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "252476|2521|32|66.2|76.5",
         },
         [93949] = {
-            Quest = [=[Bugged|1|8|0|0|0|700]=],
+            Quest = [=[Bugged|1|8|6|0|0|700]=],
             Start = "252383|2521|32|66.2|76.6",
             End = "252383|2521|32|66.2|76.6",
             Objectives = {
@@ -12266,7 +12204,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93951] = {
-            Quest = [=[A Little Beauty|3|7|0|0|0|480]=],
+            Quest = [=[A Little Beauty|3|7|4|0|0|475]=],
             Start = "251991|2521|32|44.9|44.2",
             End = "251991|2521|32|44.9|44.2",
             Objectives = {
@@ -12292,7 +12230,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94411] = {
-            Quest = [=[Meddlesome Mages|2|6|0|0|0|0]=],
+            Quest = [=[Meddlesome Mages|2|6|4|0|0|405]=],
             Start = "251902|2521|32|43.5|44.8",
             End = "251902|2521|32|43.51|44.77",
             Objectives = {
@@ -12316,7 +12254,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94413] = {
-            Quest = [=[A Magical Affront|1|6|0|0|0|550]=],
+            Quest = [=[A Magical Affront|1|6|4|0|0|540]=],
             Start = "251903|2521|32|45|46.4",
             End = "251903|2521|32|45|46.5",
             Objectives = {
@@ -12340,7 +12278,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94414] = {
-            Quest = [=[The Anchors of Zephras|3|2|0|0|0|85]=],
+            Quest = [=[The Anchors of Zephras|3|2|2|0|0|85]=],
             Start = "257554|2521|32|43.8|24.1",
             End = "257554|2521|32|43.8|24.1",
             Objectives = {
@@ -12351,7 +12289,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96101] = {
-            Quest = [=[The Great Outdoors|3|6|0|96646|0|410]=],
+            Quest = [=[The Great Outdoors|3|6|4|96646|0|405]=],
             Start = "263664|2521|32|41.7|44.7",
             End = "263664|2521|32|41.7|44.7",
             Objectives = {
@@ -12369,12 +12307,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96638] = {
-            Quest = [=[The Adventurer|3|6|0|96101|0|410]=],
+            Quest = [=[The Adventurer|3|6|4|96101|0|405]=],
             Start = "251366|2521|32|42.8|23.7",
             End = "263664|2521|32|41.7|44.7",
         },
         [96646] = {
-            Quest = [=[Camping 101: Cooking|3|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Cooking|3|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.7",
             End = "251905|2521|32|43.8|43.9",
             Objectives = {
@@ -12384,7 +12322,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97963] = {
-            Quest = [=[Camping 101: Alchemy|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.8",
             End = "257019|2521|32|43.7|43.5",
             Objectives = {
@@ -12400,7 +12338,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97967] = {
-            Quest = [=[Camping 101: Fishing|1|6|0|0|0|140]=],
+            Quest = [=[Camping 101: Fishing|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.8",
             End = "251992|2521|32|45|48.4",
             Objectives = {
@@ -12410,9 +12348,9 @@ function Nx.ModQuests:Data1()
             },
         },
         [97968] = {
-            Quest = [=[Camping 101: Herbalism|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.7",
-            End = "254345|2521|32|57.9|75.5",
+            End = "257021|2521|32|42.96|43.54",
             Objectives = {
                 [1] = {
                     "objective|2521|35|39.5|47.5|15.03|3.34",
@@ -12426,7 +12364,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97969] = {
-            Quest = [=[Camping 101: Leatherworking|3|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Leatherworking|3|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.8",
             End = "251993|2521|32|44.6|44.5",
             Objectives = {
@@ -12436,7 +12374,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97971] = {
-            Quest = [=[Camping 101: Skinning|3|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Skinning|3|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.8",
             End = "257024|2521|32|43.2|43.4",
             Objectives = {
@@ -12446,12 +12384,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [92483] = {
-            Quest = [=[At Home in the Shadows|1|2|0|0|0|85]=],
+            Quest = [=[At Home in the Shadows|1|2|2|0|16|85]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251389|2521|32|43.8|24.4",
         },
         [96608] = {
-            Quest = [=[The Great Outdoors|1|6|0|96629|0|410]=],
+            Quest = [=[The Great Outdoors|1|6|4|96629|0|405]=],
             Start = "265813|1426|32|46.7|53.9",
             End = "265813|1426|32|46.7|53.9",
             Objectives = {
@@ -12470,12 +12408,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96628] = {
-            Quest = [=[The Adventurer|1|6|0|96608|0|410]=],
+            Quest = [=[The Adventurer|1|6|4|96608|0|405]=],
             Start = "1965|1426|32|33.5|71.9",
             End = "265813|1426|32|46.7|53.9",
         },
         [96629] = {
-            Quest = [=[Camping 101: Cooking|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Cooking|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.7|53.9",
             End = "1699|1426|32|47.7|52.3",
             Objectives = {
@@ -12488,7 +12426,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97277] = {
-            Quest = [=[Grund and Gozwin|1|6|0|0|0|410]=],
+            Quest = [=[Grund and Gozwin|1|6|4|0|0|405]=],
             Start = "2756|1426|32|28.7|67.5",
             End = "2756|1426|32|28.7|67.5",
             Objectives = {
@@ -12504,7 +12442,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98319] = {
-            Quest = [=[Secure the Mountain|1|8|0|98323|0|180]=],
+            Quest = [=[Secure the Mountain|1|8|4|98323|0|350]=],
             Start = "271546|1426|32|44.1|57",
             End = "271546|1426|32|44.1|57",
             Objectives = {
@@ -12516,7 +12454,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98321] = {
-            Quest = [=[Flintfire's Shipment|1|7|0|0|0|625]=],
+            Quest = [=[Flintfire's Shipment|1|7|4|0|0|630]=],
             Start = "1241|1426|32|45.3|51.9",
             End = "1241|1426|32|45.3|52",
             Objectives = {
@@ -12541,17 +12479,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [98322] = {
-            Quest = [=[Secure the Mountain|1|8|0|98319|0|70]=],
+            Quest = [=[Secure the Mountain|1|8|4|98319|0|70]=],
             Start = "1252|1426|32|46.8|53.8",
             End = "271546|1426|32|44.1|57",
         },
         [99158] = {
-            Quest = [=[Dawn in the Mountains|1|8|0|99159|0|70]=],
+            Quest = [=[Dawn in the Mountains|1|8|5|99159|0|70]=],
             Start = "1226|1426|32|47.3|52.2",
             End = "1253|1426|32|57.7|44.9",
         },
         [99159] = {
-            Quest = [=[Finding Warmth|1|8|0|99160|0|700]=],
+            Quest = [=[Finding Warmth|1|8|5|99160|0|350]=],
             Start = "1253|1426|32|57.7|44.9",
             End = "1253|1426|32|57.7|44.9",
             Objectives = {
@@ -12586,7 +12524,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99160] = {
-            Quest = [=[Rime's Wrath|1|8|0|99161|0|700]=],
+            Quest = [=[Rime's Wrath|1|8|5|99161|0|530]=],
             Start = "1253|1426|32|57.7|44.9",
             End = "1253|1426|32|57.7|44.9",
             Objectives = {
@@ -12625,7 +12563,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99161] = {
-            Quest = [=[Rime's Wrath|1|8|0|0|0|700]=],
+            Quest = [=[Rime's Wrath|1|8|5|0|0|700]=],
             Start = "1253|1426|32|57.7|44.9",
             End = "1253|1426|32|57.7|44.8",
             Objectives = {
@@ -12638,7 +12576,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99162] = {
-            Quest = [=[Treacherous Cold|1|8|0|0|0|700]=],
+            Quest = [=[Treacherous Cold|1|8|5|0|0|700]=],
             Start = "1253|1426|32|57.7|44.9",
             End = "1253|1426|32|57.7|44.9",
             Objectives = {
@@ -12661,7 +12599,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [86667] = {
-            Quest = [=[Snowbound|1|10|0|0|0|420]=],
+            Quest = [=[Snowbound|1|10|10|0|0|420]=],
             Start = "49808|1432|32|36.5|48.3",
             End = "258043|1432|32|41.8|19",
             Objectives = {
@@ -12674,7 +12612,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91723] = {
-            Quest = [=[Delicate Instruments|1|10|0|91724|0|625]=],
+            Quest = [=[Delicate Instruments|1|8|6|91724|0|530]=],
             Start = "248242|1429|32|65|69.8",
             End = "248242|1429|32|65|69.9",
             Objectives = {
@@ -12699,7 +12637,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91724] = {
-            Quest = [=[Delicate Instruments|1|10|0|0|0|850]=],
+            Quest = [=[Delicate Instruments|1|10|6|0|0|840]=],
             Start = "248242|1429|32|65|69.9",
             End = "248242|1429|32|65|69.8",
             Objectives = {
@@ -12730,7 +12668,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91725] = {
-            Quest = [=[Stolen Enchanting Supplies|1|10|0|0|0|625]=],
+            Quest = [=[Stolen Enchanting Supplies|1|10|7|0|0|630]=],
             Start = "248248|1429|32|63.1|72.7",
             End = "248248|1429|32|63.2|72.7",
             Objectives = {
@@ -12758,7 +12696,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91732] = {
-            Quest = [=[Good Steel|1|10|0|0|0|625]=],
+            Quest = [=[Good Steel|1|7|6|0|0|315]=],
             Start = "248266|1429|32|82.4|63.9",
             End = "248266|1429|32|82.5|63.8",
             Objectives = {
@@ -12772,7 +12710,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91733] = {
-            Quest = [=[Downstream|1|10|0|0|0|625]=],
+            Quest = [=[Downstream|1|10|7|0|0|630]=],
             Start = "248265|1429|32|76.5|72",
             End = "248265|1429|32|76.5|72",
             Objectives = {
@@ -12795,16 +12733,12 @@ function Nx.ModQuests:Data1()
                 },
             },
         },
-        [91740] = {
-            Quest = [=[Croaky's Head|1|10|0|0|0|850]=],
-            End = "248277|1429|32|84.7|79.3",
-        },
         [91741] = {
-            Quest = [=[Nibbled-On Book|1|2|0|92124|0|85]=],
+            Quest = [=[Nibbled-On Book|1|2|1|91743|0|85]=],
             End = "951|1429|32|49.5|40.4",
         },
         [91743] = {
-            Quest = [=[Rascally Rodents|1|2|0|91745|0|170]=],
+            Quest = [=[Rascally Rodents|1|2|1|91745|0|170]=],
             Start = "951|1429|32|49.5|40.4",
             End = "951|1429|32|49.5|40.4",
             Objectives = {
@@ -12832,16 +12766,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [91745] = {
-            Quest = [=[Mining Consultant|1|3|0|91752|0|130]=],
+            Quest = [=[Mining Consultant|1|3|1|91752|0|25]=],
             Start = "951|1429|32|49.5|40.4",
             End = "247226|1429|32|47.2|32.3",
         },
-        [91746] = {
-            Quest = [=[Elmpaw's Head|1|10|0|0|0|850]=],
-            End = "6306|1429|32|46.4|62.2",
-        },
         [91751] = {
-            Quest = [=[Rough Wolf Pelts|1|7|0|0|0|480]=],
+            Quest = [=[Rough Wolf Pelts|1|8|5|0|0|700]=],
             Start = "6306|1429|32|46.4|62.2",
             End = "6306|1429|32|46.3|62.3",
             Objectives = {
@@ -12981,7 +12911,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91752] = {
-            Quest = [=[The Big Picture|1|3|0|91758|0|320]=],
+            Quest = [=[The Big Picture|1|3|1|91758|0|315]=],
             Start = "247226|1429|32|47.2|32.3",
             End = "197|1429|32|48.8|41.6",
             Objectives = {
@@ -12993,12 +12923,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [91758] = {
-            Quest = [=[Follow That Kobold!|1|4|0|91772|0|180]=],
+            Quest = [=[Follow That Kobold!|1|4|1|91772|0|35]=],
             Start = "197|1429|32|48.8|41.6",
             End = "248415|1429|32|51.2|40.9",
         },
         [91772] = {
-            Quest = [=[Shhh! We're Hunting Kobolds|1|4|0|91775|0|270]=],
+            Quest = [=[Shhh! We're Hunting Kobolds|1|4|1|91775|0|355]=],
             Start = "248415|1429|32|51.2|40.9",
             End = "240|1429|32|42.2|65.9",
             Objectives = {
@@ -13034,7 +12964,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91775] = {
-            Quest = [=[Book Return|1|6|0|91777|0|675]=],
+            Quest = [=[Book Return|1|6|1|91777|0|680]=],
             Start = "240|1429|32|42.2|65.9",
             End = "240|1429|32|42.2|65.9",
             Objectives = {
@@ -13083,7 +13013,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91777] = {
-            Quest = [=[Rare Books|1|7|0|0|0|800]=],
+            Quest = [=[Rare Books|1|7|1|0|0|790]=],
             Start = "240|1429|32|42.2|65.9",
             End = "951|1429|32|49.5|40.4",
             Objectives = {
@@ -13126,22 +13056,22 @@ function Nx.ModQuests:Data1()
             },
         },
         [92124] = {
-            Quest = [=[Book Inventory|1|2|0|0|0|15]=],
+            Quest = [=[Book Inventory|1|2|1|0|0|15]=],
             Start = "951|1429|32|49.5|40.4",
             End = "247229|1429|32|49.5|40.5",
         },
         [92479] = {
-            Quest = [=[A Scribbled Letter|1|1|0|0|0|40]=],
+            Quest = [=[A Scribbled Letter|1|1|1|0|9|40]=],
             Start = "197|1429|32|48.8|41.7",
             End = "248415|1429|32|51.2|40.7",
         },
         [92485] = {
-            Quest = [=[A Student of Nature|1|2|0|0|0|85]=],
+            Quest = [=[A Student of Nature|1|2|2|0|1|85]=],
             Start = "251361|2521|32|42.1|23.5",
             End = "251373|2521|32|41.7|23.3",
         },
         [92528] = {
-            Quest = [=[Among the Faithful|1|8|0|92550|0|350]=],
+            Quest = [=[Among the Faithful|1|8|5|92550|0|350]=],
             Start = "257065|2521|32|46.9|56.2",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -13153,12 +13083,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [92529] = {
-            Quest = [=[Falaath Village|1|8|0|92528|0|350]=],
+            Quest = [=[Falaath Village|1|8|5|92528|0|350]=],
             Start = "251904|2521|32|44.9|45.5",
             End = "257065|2521|32|46.9|56.2",
         },
         [92550] = {
-            Quest = [=[Havoc in the Highlands|1|8|0|93948|0|700]=],
+            Quest = [=[Havoc in the Highlands|1|8|5|93948|0|700]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "251523|2521|32|45.7|45.5",
             Objectives = {
@@ -13216,7 +13146,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [92551] = {
-            Quest = [=[Stolen Supplies|1|8|0|0|0|525]=],
+            Quest = [=[Stolen Supplies|1|8|5|0|0|530]=],
             Start = "252172|2521|32|45.2|45.2",
             End = "252172|2521|32|45.2|45.2",
             Objectives = {
@@ -13291,12 +13221,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [93036] = {
-            Quest = [=[Infiltrating the Cult|1|8|0|92529|0|70]=],
+            Quest = [=[Infiltrating the Cult|1|8|5|92529|0|70]=],
             Start = "251523|2521|32|45.7|45.5",
             End = "251904|2521|32|44.9|45.5",
         },
         [95041] = {
-            Quest = [=[Data Hoarders|1|10|0|0|0|625]=],
+            Quest = [=[Data Hoarders|1|10|7|0|0|630]=],
             Start = "11028|1455|32|68|44.6",
             End = "11028|1455|32|68|44.3",
             Objectives = {
@@ -13316,7 +13246,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95212] = {
-            Quest = [=[Never Saddle on Quality|1|10|0|0|0|625]=],
+            Quest = [=[Never Saddle on Quality|1|10|7|0|0|630]=],
             Start = "1265|1426|32|63.1|49.9",
             End = "1265|1426|32|63.1|49.9",
             Objectives = {
@@ -13348,7 +13278,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95217] = {
-            Quest = [=[The Quarry's Smith|1|10|0|0|0|625]=],
+            Quest = [=[The Quarry's Smith|1|10|7|0|0|630]=],
             Start = "1698|1426|32|69|55.9",
             End = "1698|1426|32|68.8|55.9",
             Objectives = {
@@ -13412,7 +13342,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95998] = {
-            Quest = [=[The Great Outdoors|1|6|0|97923|0|410]=],
+            Quest = [=[The Great Outdoors|1|6|4|97923|0|405]=],
             Start = "263399|1429|32|44.9|63.2",
             End = "263399|1429|32|45|63.3",
             Objectives = {
@@ -13425,7 +13355,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96047] = {
-            Quest = [=[Camping 101: First Aid|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: First Aid|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.7|53.9",
             End = "2326|1426|32|47.2|52.6",
             Objectives = {
@@ -13437,7 +13367,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96059] = {
-            Quest = [=[Camping 101: Enchanting|1|6|0|0|0|140]=],
+            Quest = [=[Camping 101: Enchanting|1|6|4|0|0|270]=],
             Start = "11065|1455|32|60.3|45.2",
             End = "11065|1455|32|60.3|45.2",
             Objectives = {
@@ -13447,7 +13377,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96626] = {
-            Quest = [=[Camping 101: Cooking|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Cooking|1|6|4|0|0|270]=],
             Start = "263399|1429|32|45|63.3",
             End = "1430|1429|32|44.3|66",
             Objectives = {
@@ -13457,17 +13387,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [96627] = {
-            Quest = [=[The Adventurer|1|6|0|95998|0|410]=],
+            Quest = [=[The Adventurer|1|6|4|95998|0|405]=],
             Start = "197|1429|32|48.8|41.6",
             End = "263399|1429|32|44.9|63.2",
         },
         [97263] = {
-            Quest = [=[Your Package Has Arrived|1|2|0|0|0|20]=],
+            Quest = [=[Your Package Has Arrived|1|2|1|0|0|45]=],
             Start = "660964|1455|32|72.1|48.9",
             End = "258098|1455|32|47.2|13.5",
         },
         [97916] = {
-            Quest = [=[Camping 101: Blacksmithing|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Blacksmithing|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.8|63.3",
             End = "514|1429|32|41.7|65.6",
             Objectives = {
@@ -13477,7 +13407,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97920] = {
-            Quest = [=[Camping 101: Fishing|1|6|0|0|0|140]=],
+            Quest = [=[Camping 101: Fishing|1|6|4|0|0|270]=],
             Start = "263399|1429|32|45|63.3",
             End = "1651|1429|32|47.6|62.3",
             Objectives = {
@@ -13487,7 +13417,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97922] = {
-            Quest = [=[Camping 101: Leatherworking|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Leatherworking|1|6|4|0|0|270]=],
             Start = "263399|1429|32|45|63.3",
             End = "1632|1429|32|46.4|62.2",
             Objectives = {
@@ -13497,7 +13427,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97923] = {
-            Quest = [=[Camping 101: Mining|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Mining|1|6|4|0|0|270]=],
             Start = "263399|1429|32|45|63.3",
             End = "5513|1453|32|59.1|37.8",
             Objectives = {
@@ -13507,7 +13437,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97924] = {
-            Quest = [=[Camping 101: Skinning|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Skinning|1|6|4|0|0|270]=],
             Start = "263399|1429|32|45|63.3",
             End = "6306|1429|32|46.3|62.2",
             Objectives = {
@@ -13517,7 +13447,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97973] = {
-            Quest = [=[Camping 101: Tailoring|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.9",
             End = "251991|2521|32|44.8|44.2",
             Objectives = {
@@ -13527,7 +13457,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98286] = {
-            Quest = [=[Camping 101: Enchanting|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: Enchanting|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.9",
             End = "257020|2521|32|43.2|43.2",
             Objectives = {
@@ -13537,12 +13467,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [98323] = {
-            Quest = [=[Secure the Mountain|1|8|0|291|0|70]=],
+            Quest = [=[Secure the Mountain|1|8|4|291|0|70]=],
             Start = "271546|1426|32|44.1|57",
             End = "1252|1426|32|46.7|53.8",
         },
         [98326] = {
-            Quest = [=[Frosthowl|1|9|0|0|0|775]=],
+            Quest = [=[Frosthowl|1|9|5|0|0|780]=],
             Start = "8508|1426|32|31.5|44.7",
             End = "8508|1426|32|31.5|44.7",
             Objectives = {
@@ -13554,7 +13484,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99127] = {
-            Quest = [=[A Net Disaster|1|7|0|99128|0|625]=],
+            Quest = [=[A Net Disaster|1|7|4|99128|0|475]=],
             Start = "383|1429|32|47.4|62.2",
             End = "383|1429|32|47.5|62.1",
             Objectives = {
@@ -13579,7 +13509,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99128] = {
-            Quest = [=[Slimy Menace|1|7|0|99129|0|625]=],
+            Quest = [=[Slimy Menace|1|7|4|99129|0|630]=],
             Start = "383|1429|32|47.5|62.1",
             End = "383|1429|32|47.4|62.2",
             Objectives = {
@@ -13609,12 +13539,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [99129] = {
-            Quest = [=[A Man About a Murloc|1|7|0|99130|0|65]=],
+            Quest = [=[A Man About a Murloc|1|7|4|99130|0|65]=],
             Start = "383|1429|32|47.4|62.2",
             End = "241|1429|32|42.2|67.2",
         },
         [99130] = {
-            Quest = [=[An Enticing Offer|1|7|0|99131|0|625]=],
+            Quest = [=[An Enticing Offer|1|7|4|99131|0|630]=],
             Start = "241|1429|32|42.2|67.2",
             End = "241|1429|32|42.1|67.3",
             Objectives = {
@@ -13810,12 +13740,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [99131] = {
-            Quest = [=[Baited for Success|1|7|0|0|0|625]=],
+            Quest = [=[Baited for Success|1|7|4|0|0|65]=],
             Start = "241|1429|32|42.1|67.3",
             End = "383|1429|32|47.5|62.3",
         },
         [99143] = {
-            Quest = [=[Bottles and Baubles|1|7|0|0|0|625]=],
+            Quest = [=[Bottles and Baubles|1|7|4|0|0|475]=],
             Start = "1651|1429|32|47.6|62.3",
             End = "1651|1429|32|47.5|62.3",
             Objectives = {
@@ -13830,12 +13760,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [94006] = {
-            Quest = [=[The Great Ursera Spirit|1|10|0|94638|0|850]=],
+            Quest = [=[The Great Ursera Spirit|1|10|10|94638|1|840]=],
             Start = "252359|2521|32|64|75.1",
             End = "255853|2521|32|69.8|61.7",
         },
         [94638] = {
-            Quest = [=[Strength and Mercy|1|10|0|0|0|850]=],
+            Quest = [=[Strength and Mercy|1|10|10|0|1|840]=],
             Start = "255853|2521|32|69.8|61.7",
             End = "255853|2521|32|69.9|61.8",
             Objectives = {
@@ -13858,27 +13788,27 @@ function Nx.ModQuests:Data1()
             },
         },
         [94912] = {
-            Quest = [=[Child of Nature|1|10|0|94914|0|850]=],
+            Quest = [=[Child of Nature|1|10|10|94914|1|840]=],
             Start = "270459|1416|32|11.8|56.6",
             End = "5504|1453|32|36|67.2",
         },
         [94914] = {
-            Quest = [=[Moonglade|1|10|0|0|0|210]=],
+            Quest = [=[Moonglade|1|10|10|5929|1|210]=],
             Start = "5504|1453|32|36|67.2",
             End = "11802|1450|32|56.3|30.4",
         },
         [99260] = {
-            Quest = [=[Fillion's Mission|1|10|0|92840|0|85]=],
+            Quest = [=[Fillion's Mission|1|10|5|92840|0|85]=],
             Start = "253285|2521|32|66.2|79.9",
             End = "252475|2521|32|66.6|79.9",
         },
         [490] = {
-            Quest = [=[Bounty: Gnarlpine Furbolg|3|8|0|0|0|700]=],
+            Quest = [=[Bounty: Gnarlpine Furbolg|1|8|5|0|0|700]=],
             End = "2155|1438|32|39.3|52.4",
             Start = "2155|1438|32|40.46|50.73",
         },
         [94792] = {
-            Quest = [=[Taming the Beast|1|10|0|94863|0|850]=],
+            Quest = [=[Taming the Beast|1|10|10|94863|19|840]=],
             Start = "251507|1429|32|41.2|66.3",
             End = "251507|1429|32|41.2|66.3",
             Objectives = {
@@ -13936,12 +13866,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [94793] = {
-            Quest = [=[Training the Beast|1|10|0|0|0|420]=],
+            Quest = [=[Training the Beast|1|10|10|0|19|420]=],
             Start = "251507|1429|32|41.2|66.3",
             End = "258930|1429|32|41.7|66.4",
         },
         [94863] = {
-            Quest = [=[Taming the Beast|1|10|0|94864|0|850]=],
+            Quest = [=[Taming the Beast|1|10|0|94864|0|840]=],
             Start = "251507|1429|32|41.2|66.3",
             End = "251507|1429|32|41.3|66.3",
             Objectives = {
@@ -13989,7 +13919,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94864] = {
-            Quest = [=[Taming the Beast|1|10|0|94793|0|850]=],
+            Quest = [=[Taming the Beast|1|10|10|94793|19|840]=],
             Start = "251507|1429|32|41.3|66.3",
             End = "251507|1429|32|41.2|66.3",
             Objectives = {
@@ -14139,7 +14069,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97940] = {
-            Quest = [=[Camping 101: Enchanting|3|6|0|0|0|140]=],
+            Quest = [=[Camping 101: Enchanting|1|6|4|0|0|270]=],
             End = "3606|1438|32|36.8|34.2",
             Objectives = {
                 [1] = {
@@ -14149,7 +14079,7 @@ function Nx.ModQuests:Data1()
             Start = "265811|1438|32|57.58|56.64",
         },
         [97948] = {
-            Quest = [=[Camping 101: Mining|3|6|0|0|0|160]=],
+            Quest = [=[Camping 101: Mining|1|6|4|0|0|270]=],
             End = "6297|1439|32|38.2|41.1",
             Start = "265811|1438|32|57.58|56.64",
             Objectives = {
@@ -14159,7 +14089,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97965] = {
-            Quest = [=[Camping 101: First Aid|1|6|0|0|0|270]=],
+            Quest = [=[Camping 101: First Aid|1|6|4|0|0|270]=],
             Start = "263664|2521|32|41.7|44.8",
             End = "257018|2521|32|43.1|46.3",
             Objectives = {
@@ -14169,7 +14099,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99050] = {
-            Quest = [=[The Great Tree Provides|3|10|0|99073|0|850]=],
+            Quest = [=[The Great Tree Provides|1|10|4|99073|0|840]=],
             End = "6094|1438|32|55.4|56.8",
             Objectives = {
                 [1] = {
@@ -14236,12 +14166,12 @@ function Nx.ModQuests:Data1()
             Start = "6094|1438|32|55.29|56.82",
         },
         [99073] = {
-            Quest = [=[Easing Suffering|1|10|0|0|0|85]=],
+            Quest = [=[Easing Suffering|1|10|4|0|0|85]=],
             Start = "6094|1438|32|55.4|56.8",
             End = "275683|1438|32|37.6|36.9",
         },
         [91753] = {
-            Quest = [=[An Enchanting Lesson|1|7|0|0|0|0]=],
+            Quest = [=[An Enchanting Lesson|1|7|5|0|0|475]=],
             Start = "11072|1429|32|64.9|70.6",
             End = "11072|1429|32|64.9|70.7",
             Objectives = {
@@ -14254,7 +14184,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [76156] = {
-            Quest = [=[Stalk With The Earthmother|2|10|4|76160|0|0]=],
+            Quest = [=[Stalk With The Earthmother|2|10|4|76160|0|630]=],
             Start = "205729|1456|32|39.44|65.82",
             End = "205729|1456|32|39.44|65.82",
             Objectives = {
@@ -14273,7 +14203,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [86784] = {
-            Quest = [=[Sticks and Bones|2|7|4|0|0|0]=],
+            Quest = [=[Sticks and Bones|2|7|4|0|0|630]=],
             Start = "1742|1420|32|58.47|51.39",
             End = "265812|1420|32|57.28|55.49",
             Objectives = {
@@ -14301,7 +14231,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [87288] = {
-            Quest = [=[Soft Saber Pelts|1|7|4|0|0|0]=],
+            Quest = [=[Soft Saber Pelts|1|7|4|0|0|630]=],
             Start = "3608|1438|32|55.51|57.15",
             End = "3608|1438|32|55.51|57.15",
             Objectives = {
@@ -14363,7 +14293,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [90902] = {
-            Quest = [=[Rediscovering the Light|2|2|2|0|0|0]=],
+            Quest = [=[Rediscovering the Light|2|2|2|0|7|85]=],
             Start = "244808|1420|32|31.01|66.24",
             End = "244808|1420|32|31.01|66.24",
             Objectives = {
@@ -14387,7 +14317,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91208] = {
-            Quest = [=[Coming to Terms|2|4|4|0|0|0]=],
+            Quest = [=[Coming to Terms|2|4|4|91209|7|180]=],
             Start = "244808|1420|32|31.01|66.24",
             End = "244808|1420|32|31.01|66.24",
             Objectives = {
@@ -14397,7 +14327,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [91209] = {
-            Quest = [=[Continue Your Training|2|4|4|0|0|0]=],
+            Quest = [=[Continue Your Training|2|4|4|0|7|90]=],
             Start = "244808|1420|32|31.01|66.24",
             End = "246152|1420|32|60.22|52.66",
             Objectives = {
@@ -14412,12 +14342,12 @@ function Nx.ModQuests:Data1()
             End = "562131|1429|32|24.55|58.04",
         },
         [91738] = {
-            Quest = [=[An Apple Treat|1|10|7|0|0|0]=],
+            Quest = [=[An Apple Treat|1|10|7|0|0|630]=],
             Start = "955|1429|32|24.08|73.2",
             End = "955|1429|32|24.08|73.2",
         },
         [92109] = {
-            Quest = [=[My First Alchemy Set|1|10|10|92110|0|0]=],
+            Quest = [=[My First Alchemy Set|1|10|10|92110|0|420]=],
             Start = "249713|1436|32|42.83|72.76",
             End = "249713|1436|32|42.83|72.76",
             Objectives = {
@@ -15754,42 +15684,37 @@ function Nx.ModQuests:Data1()
             },
         },
         [92110] = {
-            Quest = [=[My First Real Potion|1|10|10|0|0|0]=],
+            Quest = [=[My First Real Potion|1|10|10|0|0|420]=],
             Start = "249713|1436|32|42.83|72.76",
             End = "249713|1436|32|42.83|72.76",
         },
         [92482] = {
-            Quest = [=[The Way of the Hunter|3|2|2|0|0|0]=],
+            Quest = [=[The Way of the Hunter|3|2|2|0|19|85]=],
             Start = "251361|2521|32|42.05|23.49",
             End = "251376|2521|32|42.49|23.79",
         },
         [92532] = {
-            Quest = [=[The Warrior's Path|3|2|2|0|0|0]=],
+            Quest = [=[The Warrior's Path|3|2|2|0|9|85]=],
             Start = "251361|2521|32|42.05|23.49",
             End = "251964|2521|32|43.65|24.11",
         },
         [92579] = {
-            Quest = [=[To Valanaar|2|8|6|92700|0|0]=],
+            Quest = [=[To Valanaar|2|8|6|92700|0|175]=],
             Start = "251523|2521|32|45.67|45.5",
             End = "252383|2521|32|66.14|76.63",
         },
         [92700] = {
-            Quest = [=[The Grand Skyseer|2|9|4|0|0|0]=],
+            Quest = [=[The Grand Skyseer|2|9|4|0|0|80]=],
             Start = "252383|2521|32|66.14|76.63",
             End = "251968|2521|32|59.15|79.78",
         },
-        [93161] = {
-            Quest = [=[The Ancient Hilt|3|1|1|97029|0|0]=],
-            Start = "676059|2521|32|58.16|24.01",
-            End = "259012|2521|32|65.96|74.31",
-        },
         [93735] = {
-            Quest = [=[The Broken Construct|2|9|4|93737|0|0]=],
+            Quest = [=[The Broken Construct|2|9|4|93737|0|590]=],
             Start = "251968|2521|32|59.15|79.78",
             End = "256083|2521|32|59.06|72.98",
         },
         [93736] = {
-            Quest = [=[Unwelcome Spirits|2|9|4|0|0|0]=],
+            Quest = [=[Unwelcome Spirits|2|9|4|0|0|780]=],
             Start = "254344|2521|32|58.13|78.3",
             End = "254344|2521|32|58.13|78.3",
             Objectives = {
@@ -15812,7 +15737,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [93737] = {
-            Quest = [=[The Broken Construct|2|9|4|93738|0|0]=],
+            Quest = [=[The Broken Construct|2|9|4|93738|0|780]=],
             Start = "256083|2521|32|59.06|72.98",
             End = "256083|2521|32|59.06|72.98",
             Objectives = {
@@ -15853,12 +15778,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [93738] = {
-            Quest = [=[The Broken Construct|2|9|4|93746|0|0]=],
+            Quest = [=[The Broken Construct|2|9|4|93746|0|590]=],
             Start = "256083|2521|32|59.06|72.98",
             End = "251968|2521|32|59.15|79.78",
         },
         [93746] = {
-            Quest = [=[A Firm Response|2|9|4|0|0|0]=],
+            Quest = [=[A Firm Response|2|9|4|0|0|590]=],
             Start = "251968|2521|32|59.15|79.78",
             End = "251968|2521|32|59.15|79.78",
             Objectives = {
@@ -15868,7 +15793,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94003] = {
-            Quest = [=[The Skybreaker Bulwark|3|10|10|0|0|0]=],
+            Quest = [=[The Skybreaker Bulwark|3|10|10|0|9|840]=],
             Start = "252377|2521|32|59.89|72.87",
             End = "252377|2521|32|59.89|72.87",
             Objectives = {
@@ -15878,12 +15803,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [94007] = {
-            Quest = [=[Taming the Beast|3|10|10|0|0|0]=],
+            Quest = [=[Taming the Beast|3|10|10|94978|19|210]=],
             Start = "254084|2521|32|45.26|44.24",
             End = "252389|2521|32|59.56|72.63",
         },
         [94013] = {
-            Quest = [=[Taming the Beast|3|10|10|94050|0|0]=],
+            Quest = [=[Taming the Beast|3|10|10|6101|19|840]=],
             Start = "252389|2521|32|59.56|72.63",
             End = "252389|2521|32|59.56|72.63",
             Objectives = {
@@ -15993,12 +15918,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [94050] = {
-            Quest = [=[Training the Beast|3|10|10|0|0|0]=],
+            Quest = [=[Training the Beast|3|10|10|0|19|420]=],
             Start = "252389|2521|32|59.56|72.63",
             End = "254411|2521|32|59.74|72.76",
         },
         [94373] = {
-            Quest = [=[Call of Earth|1|4|4|94374|0|0]=],
+            Quest = [=[Call of Earth|1|4|4|94374|2|270]=],
             Start = "257446|1426|32|28.79|66.18",
             End = "257446|1426|32|28.79|66.18",
             Objectives = {
@@ -16026,17 +15951,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [94374] = {
-            Quest = [=[Call of Earth|1|4|4|94375|0|0]=],
+            Quest = [=[Call of Earth|1|4|4|94375|2|270]=],
             Start = "257446|1426|32|28.79|66.18",
             End = "5891|1426|32|24.84|61.86",
         },
         [94375] = {
-            Quest = [=[Call of Earth|1|4|4|0|0|0]=],
+            Quest = [=[Call of Earth|1|4|4|0|2|445]=],
             Start = "5891|1426|32|24.84|61.86",
             End = "257446|1426|32|28.79|66.18",
         },
         [94449] = {
-            Quest = [=[Call of Fire|1|10|10|0|0|0]=],
+            Quest = [=[Call of Fire|1|10|10|0|0|420]=],
             Start = "258098|1455|32|47.1|13.79",
             End = "257597|1426|32|87.94|44.8",
         },
@@ -16046,77 +15971,79 @@ function Nx.ModQuests:Data1()
             End = "257446|1426|32|28.79|66.18",
         },
         [94773] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|0]=],
             Start = "376|1453|32|49.53|44.6",
             End = "376|1453|32|49.53|44.6",
         },
         [94774] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|210]=],
             Start = "377|1429|32|43.28|65.72",
             End = "376|1453|32|49.53|44.6",
         },
         [94775] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|210]=],
             Start = "3600|1438|32|55.56|56.75",
             End = "376|1453|32|49.53|44.6",
         },
         [94776] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|210]=],
             Start = "1226|1426|32|47.34|52.19",
             End = "376|1453|32|49.53|44.6",
         },
         [94777] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|210]=],
             Start = "11397|1453|32|35.68|63.18",
             End = "376|1453|32|49.53|44.6",
         },
         [94778] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|0]=],
         },
         [94779] = {
-            Quest = [=[Divine Grace|1|10|10|0|0|0]=],
+            Quest = [=[Divine Grace|1|10|10|0|20|210]=],
+            End = "376|1453|32|49.53|44.60",
         },
         [94817] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|0]=],
             Start = "258785|1426|32|55.05|22.38",
             End = "258785|1426|32|55.05|22.38",
         },
         [94821] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|210]=],
             Start = "376|1453|32|49.53|44.6",
             End = "258785|1426|32|55.05|22.38",
         },
         [94822] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|0|210]=],
             Start = "377|1429|32|43.28|65.72",
             End = "258785|1426|32|55.05|22.38",
         },
         [94823] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|210]=],
+            Start = "3600|1438|32|55.56|56.75",
         },
         [94824] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|210]=],
             Start = "1226|1426|32|47.34|52.19",
             End = "258785|1426|32|55.05|22.38",
         },
         [94825] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|210]=],
         },
         [94826] = {
-            Quest = [=[Confounding Flash|1|10|10|0|0|0]=],
+            Quest = [=[Confounding Flash|1|10|10|0|20|210]=],
         },
         [94911] = {
-            Quest = [=[Child of Nature|3|10|10|0|0|0]=],
+            Quest = [=[Child of Nature|2|10|10|0|1|840]=],
             Start = "259118|1412|32|33.42|22.59",
             End = "3033|1456|32|76.48|27.22",
         },
         [94913] = {
-            Quest = [=[Moonglade|3|10|10|0|0|0]=],
+            Quest = [=[Moonglade|2|10|10|5930|1|210]=],
             Start = "3033|1456|32|76.48|27.22",
             End = "11802|1450|32|56.21|30.64",
         },
         [94978] = {
-            Quest = [=[Taming the Beast|3|10|10|94979|0|0]=],
+            Quest = [=[Taming the Beast|3|10|10|6101|19|840]=],
             Start = "252389|2521|32|59.56|72.63",
             End = "252389|2521|32|59.56|72.63",
             Objectives = {
@@ -16219,7 +16146,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [94979] = {
-            Quest = [=[Taming the Beast|3|10|10|94013|0|0]=],
+            Quest = [=[Taming the Beast|3|10|10|6101|19|840]=],
             Start = "252389|2521|32|59.56|72.63",
             End = "252389|2521|32|59.56|72.63",
             Objectives = {
@@ -16279,7 +16206,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95213] = {
-            Quest = [=[Stolen Blasting Powder|1|10|7|95214|0|0]=],
+            Quest = [=[Stolen Blasting Powder|1|10|7|95214|0|85]=],
             End = "1256|1426|32|69.16|54.8",
             Objectives = {
                 [1] = {
@@ -16321,7 +16248,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95214] = {
-            Quest = [=[Stolen Blasting Powder|1|10|7|0|0|0]=],
+            Quest = [=[Stolen Blasting Powder|1|10|7|0|0|840]=],
             Start = "1256|1426|32|69.16|54.8",
             End = "1256|1426|32|69.16|54.8",
             Objectives = {
@@ -16353,7 +16280,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [95314] = {
-            Quest = [=[That Shadowvale Green Elixir|2|10|7|0|0|0]=],
+            Quest = [=[That Shadowvale Green Elixir|2|10|7|0|0|840]=],
             Start = "2132|1420|32|59.43|52.19",
             End = "2132|1420|32|59.43|52.19",
             Objectives = {
@@ -16381,12 +16308,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [95805] = {
-            Quest = [=[Grace of An'she and Mu'sha|2|4|1|0|0|0]=],
+            Quest = [=[Grace of An'she and Mu'sha|2|4|1|0|0|355]=],
             Start = "2982|1412|32|42.54|90.13",
             End = "660739|1412|32|56.61|88.7",
         },
         [96031] = {
-            Quest = [=[Camping 101: Leatherworking|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Leatherworking|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "1466|1455|32|38.81|32.88",
             Objectives = {
@@ -16396,7 +16323,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96044] = {
-            Quest = [=[Camping 101: Blacksmithing|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "1241|1426|32|45.34|51.94",
             Objectives = {
@@ -16406,7 +16333,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96045] = {
-            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|270]=],
             Start = "1246|1455|32|66.33|55.69",
             End = "1246|1455|32|66.33|55.69",
             Objectives = {
@@ -16416,7 +16343,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96046] = {
-            Quest = [=[Camping 101: Mining|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Mining|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "5392|1426|32|50.01|50.31",
             Objectives = {
@@ -16426,7 +16353,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96050] = {
-            Quest = [=[Camping 101: Fishing|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Fishing|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "1700|1426|32|35.48|40.22",
             Objectives = {
@@ -16436,7 +16363,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96055] = {
-            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "5137|1455|32|55.9|59.13",
             Objectives = {
@@ -16446,7 +16373,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96056] = {
-            Quest = [=[Camping 101: Skinning|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Skinning|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "6291|1455|32|39.86|32.5",
             Objectives = {
@@ -16456,7 +16383,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96057] = {
-            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "1703|1455|32|43.82|27.86",
             Objectives = {
@@ -16466,7 +16393,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96058] = {
-            Quest = [=[Camping 101: Engineering|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|1|6|4|0|0|270]=],
             Start = "265813|1426|32|46.65|53.88",
             End = "1702|1426|32|50.18|50.38",
             Objectives = {
@@ -16476,7 +16403,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96102] = {
-            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "2855|1454|32|62.93|49.24",
             Objectives = {
@@ -16486,7 +16413,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96130] = {
-            Quest = [=[Chakuyak|2|5|4|0|0|0]=],
+            Quest = [=[Chakuyak|2|5|4|0|0|335]=],
             Start = "3065|1412|32|46.93|59.65",
             End = "3065|1412|32|46.93|59.65",
             Objectives = {
@@ -16496,12 +16423,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96243] = {
-            Quest = [=[Call of Earth|1|4|4|0|0|0]=],
+            Quest = [=[Call of Earth|1|4|4|94373|2|180]=],
             Start = "258098|1455|32|47.1|13.79",
             End = "257446|1426|32|28.79|66.18",
         },
         [96604] = {
-            Quest = [=[The Great Outdoors|2|6|4|0|0|0]=],
+            Quest = [=[The Great Outdoors|2|6|4|0|0|405]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "265809|1411|32|52.02|47.31",
             Objectives = {
@@ -16526,7 +16453,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96605] = {
-            Quest = [=[The Great Outdoors|2|6|4|0|0|0]=],
+            Quest = [=[The Great Outdoors|2|6|4|0|0|405]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "265810|1412|32|46.18|67.3",
             Objectives = {
@@ -16551,7 +16478,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96606] = {
-            Quest = [=[The Great Outdoors|1|6|4|0|0|0]=],
+            Quest = [=[The Great Outdoors|1|6|4|0|0|405]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "265811|1438|32|57.58|56.64",
             Objectives = {
@@ -16576,7 +16503,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96607] = {
-            Quest = [=[The Great Outdoors|2|6|4|0|0|0]=],
+            Quest = [=[The Great Outdoors|2|6|4|0|0|405]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "265812|1420|32|57.28|55.49",
             Objectives = {
@@ -16601,12 +16528,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96630] = {
-            Quest = [=[The Adventurer|1|6|4|96606|0|0]=],
+            Quest = [=[The Adventurer|1|6|4|96606|0|405]=],
             Start = "654846|1438|32|59.07|39.55",
             End = "265811|1438|32|57.58|56.64",
         },
         [96634] = {
-            Quest = [=[Camping 101: Cooking|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Cooking|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "6286|1438|32|57.12|61.3",
             Objectives = {
@@ -16616,12 +16543,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96652] = {
-            Quest = [=[The Adventurer|2|6|4|96604|0|0]=],
+            Quest = [=[The Adventurer|2|6|4|96604|0|405]=],
             Start = "654925|1411|32|42.8|69.13",
             End = "265809|1411|32|52.02|47.31",
         },
         [96655] = {
-            Quest = [=[Camping 101: Cooking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Cooking|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "3191|1411|32|51.11|42.45",
             Objectives = {
@@ -16631,12 +16558,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96656] = {
-            Quest = [=[The Adventurer|2|6|4|96607|0|0]=],
+            Quest = [=[The Adventurer|2|6|4|96607|0|405]=],
             Start = "1570|1420|32|32.15|66.01",
             End = "265812|1420|32|57.28|55.49",
         },
         [96658] = {
-            Quest = [=[Camping 101: Cooking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Cooking|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "265944|1420|32|61.75|51.44",
             Objectives = {
@@ -16646,12 +16573,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96659] = {
-            Quest = [=[The Adventurer|2|6|4|96605|0|0]=],
+            Quest = [=[The Adventurer|2|6|4|96605|0|405]=],
             Start = "2981|1412|32|43.89|76.66",
             End = "265810|1412|32|46.18|67.3",
         },
         [96661] = {
-            Quest = [=[Camping 101: Cooking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Cooking|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "3067|1412|32|44.92|61.67",
             Objectives = {
@@ -16661,7 +16588,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96821] = {
-            Quest = [=[Legging It|2|6|1|0|0|0]=],
+            Quest = [=[Legging It|2|6|1|0|0|540]=],
             Start = "3194|1411|32|55.96|73.93",
             End = "3139|1411|32|51.95|43.5",
             Objectives = {
@@ -16714,7 +16641,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96822] = {
-            Quest = [=[For Honor|2|7|3|0|0|0]=],
+            Quest = [=[For Honor|2|7|3|0|0|475]=],
             Start = "266940|1411|32|53.95|42.59",
             End = "266940|1411|32|53.95|42.59",
             Objectives = {
@@ -16730,7 +16657,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96825] = {
-            Quest = [=[This Fruit Could Bite Back|2|6|3|0|0|0]=],
+            Quest = [=[This Fruit Could Bite Back|2|6|3|0|0|540]=],
             Start = "3191|1411|32|51.11|42.45",
             End = "3191|1411|32|51.11|42.45",
             Objectives = {
@@ -16749,12 +16676,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [96873] = {
-            Quest = [=[A Pain in the Neck|2|8|5|0|0|0]=],
+            Quest = [=[A Pain in the Neck|2|8|5|0|0|530]=],
             Start = "266881|1411|32|56.69|73.74",
             End = "266881|1411|32|56.69|73.74",
         },
         [96874] = {
-            Quest = [=[This Is Spinal Axe|2|10|6|0|0|0]=],
+            Quest = [=[This Is Spinal Axe|2|10|6|0|0|840]=],
             Start = "10266|1454|32|80.77|23.7",
             End = "10266|1454|32|80.77|23.7",
             Objectives = {
@@ -16774,7 +16701,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [96875] = {
-            Quest = [=[Beasts of Thunder Ridge|2|10|6|0|0|0]=],
+            Quest = [=[Beasts of Thunder Ridge|2|10|6|0|0|840]=],
             Start = "5811|1454|32|63.28|44.75",
             End = "5811|1454|32|63.28|44.75",
             Objectives = {
@@ -16794,16 +16721,11 @@ function Nx.ModQuests:Data1()
             },
         },
         [96876] = {
-            Quest = [=[Ukor's Lost Pack|2|8|5|0|0|0]=],
+            Quest = [=[Ukor's Lost Pack|2|8|5|0|0|880]=],
             End = "6786|1411|32|52.06|68.31",
         },
-        [97029] = {
-            Quest = [=[Eluvi'ana|3|1|1|0|0|0]=],
-            Start = "259012|2521|32|65.96|74.31",
-            End = "259012|2521|32|65.96|74.31",
-        },
         [97223] = {
-            Quest = [=[Bloodtalon Matriarch|2|9|5|0|0|0]=],
+            Quest = [=[Bloodtalon Matriarch|2|9|5|0|0|780]=],
             Start = "7953|1411|32|55.28|75.49",
             End = "7953|1411|32|55.28|75.49",
             Objectives = {
@@ -16813,7 +16735,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97225] = {
-            Quest = [=[Forgotten Loa Idols|2|9|4|0|0|0]=],
+            Quest = [=[Forgotten Loa Idols|2|9|4|0|0|780]=],
             Start = "3304|1411|32|55.94|74.39",
             End = "3188|1411|32|55.95|74.72",
             Objectives = {
@@ -16834,16 +16756,16 @@ function Nx.ModQuests:Data1()
             },
         },
         [97236] = {
-            Quest = [=[Fang of Githyiss|1|5|1|0|0|0]=],
+            Quest = [=[Fang of Githyiss|1|5|1|0|0|450]=],
             End = "2082|1438|32|57.81|41.65",
         },
         [97243] = {
-            Quest = [=[Call of Fire|3|10|10|97244|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|97244|2|420]=],
             Start = "252382|2521|32|58.31|78.51",
             End = "268592|2521|32|51.24|86.19",
         },
         [97244] = {
-            Quest = [=[Call of Fire|2|10|10|97245|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|97245|2|840]=],
             Start = "268592|2521|32|51.24|86.19",
             End = "268592|2521|32|51.24|86.19",
             Objectives = {
@@ -16853,7 +16775,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97245] = {
-            Quest = [=[Call of Fire|2|10|10|97257|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|97257|2|840]=],
             Start = "268592|2521|32|51.24|86.19",
             End = "268592|2521|32|51.24|86.19",
             Objectives = {
@@ -16863,7 +16785,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97257] = {
-            Quest = [=[Call of Fire|2|10|10|0|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|0|2|1050]=],
             Start = "268592|2521|32|51.24|86.19",
             End = "252382|2521|32|58.31|78.51",
             Objectives = {
@@ -16876,7 +16798,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97279] = {
-            Quest = [=[Wayward Weapons|2|2|1|0|0|0]=],
+            Quest = [=[Wayward Weapons|2|2|1|0|0|170]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3159|1411|32|40.47|68.0",
             Objectives = {
@@ -16910,7 +16832,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97282] = {
-            Quest = [=[Stormy Potential|3|10|6|0|0|0]=],
+            Quest = [=[Stormy Potential|3|10|6|0|0|840]=],
             Start = "3293|1411|32|46.37|22.94",
             End = "3293|1411|32|46.37|22.94",
             Objectives = {
@@ -16930,7 +16852,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97485] = {
-            Quest = [=[Traditions of the Bluff|2|10|3|0|0|0]=],
+            Quest = [=[Traditions of the Bluff|2|10|3|0|0|420]=],
             Start = "269068|1456|32|38.0|55.9",
             End = "269068|1456|32|38.0|55.9",
             Objectives = {
@@ -16945,7 +16867,7 @@ function Nx.ModQuests:Data1()
             End = "269452|1458|32|57.27|64.97",
         },
         [97899] = {
-            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "11046|1454|32|55.79|32.9",
             Objectives = {
@@ -16955,7 +16877,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97900] = {
-            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "3174|1411|32|52.03|40.72",
             Objectives = {
@@ -16965,7 +16887,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97901] = {
-            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "11066|1454|32|53.47|38.55",
             Objectives = {
@@ -16975,7 +16897,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97902] = {
-            Quest = [=[Camping 101: Engineering|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "11025|1411|32|52.18|40.8",
             Objectives = {
@@ -16985,7 +16907,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97903] = {
-            Quest = [=[Camping 101: First Aid|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: First Aid|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "5943|1411|32|54.17|41.93",
             Objectives = {
@@ -16995,7 +16917,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97904] = {
-            Quest = [=[Camping 101: Fishing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Fishing|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "5941|1411|32|53.25|81.59",
             Objectives = {
@@ -17005,7 +16927,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97905] = {
-            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "3404|1454|32|55.62|39.46",
             Objectives = {
@@ -17015,7 +16937,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97906] = {
-            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "3365|1454|32|62.81|44.15",
             Objectives = {
@@ -17025,7 +16947,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97907] = {
-            Quest = [=[Camping 101: Mining|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Mining|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "3175|1411|32|51.81|40.88",
             Objectives = {
@@ -17035,7 +16957,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97908] = {
-            Quest = [=[Camping 101: Skinning|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Skinning|2|6|4|0|0|270]=],
             Start = "265809|1411|32|52.02|47.31",
             End = "7088|1454|32|63.36|45.42",
             Objectives = {
@@ -17045,7 +16967,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97915] = {
-            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "1215|1429|32|39.84|48.23",
             Objectives = {
@@ -17055,7 +16977,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97917] = {
-            Quest = [=[Camping 101: Enchanting|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Enchanting|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "11068|1453|32|53.03|73.73",
             Objectives = {
@@ -17065,7 +16987,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97918] = {
-            Quest = [=[Camping 101: Engineering|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "11026|1453|32|61.88|30.56",
             Objectives = {
@@ -17075,7 +16997,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97919] = {
-            Quest = [=[Camping 101: First Aid|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: First Aid|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "2329|1429|32|43.39|65.55",
             Objectives = {
@@ -17085,7 +17007,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97921] = {
-            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "1218|1429|32|39.96|48.41",
             Objectives = {
@@ -17095,7 +17017,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97925] = {
-            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|270]=],
             Start = "263399|1429|32|44.9|63.36",
             End = "1103|1429|32|79.22|69.03",
             Objectives = {
@@ -17105,7 +17027,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97927] = {
-            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "11047|1456|32|46.68|34.43",
             Objectives = {
@@ -17115,7 +17037,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97928] = {
-            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "10278|1456|32|39.43|56.66",
             Objectives = {
@@ -17125,7 +17047,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97929] = {
-            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "11071|1456|32|44.61|38.5",
             Objectives = {
@@ -17135,7 +17057,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97930] = {
-            Quest = [=[Camping 101: Engineering|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "10993|1412|32|58.65|39.38",
             Objectives = {
@@ -17145,7 +17067,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97931] = {
-            Quest = [=[Camping 101: First Aid|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: First Aid|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "5939|1412|32|46.08|63.96",
             Objectives = {
@@ -17155,7 +17077,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97932] = {
-            Quest = [=[Camping 101: Fishing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Fishing|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "5938|1412|32|44.16|63.8",
             Objectives = {
@@ -17165,7 +17087,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97933] = {
-            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "3013|1456|32|49.95|40.41",
             Objectives = {
@@ -17175,7 +17097,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97934] = {
-            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "3069|1412|32|44.94|61.46",
             Objectives = {
@@ -17185,7 +17107,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97935] = {
-            Quest = [=[Camping 101: Mining|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Mining|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "3001|1456|32|34.37|57.9",
             Objectives = {
@@ -17195,7 +17117,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97936] = {
-            Quest = [=[Camping 101: Skinning|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Skinning|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "6290|1412|32|44.97|61.4",
             Objectives = {
@@ -17205,7 +17127,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97937] = {
-            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|270]=],
             Start = "265810|1412|32|46.18|67.3",
             End = "11051|1456|32|44.26|44.34",
             Objectives = {
@@ -17215,7 +17137,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97938] = {
-            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "3603|1438|32|57.64|60.8",
             Objectives = {
@@ -17225,7 +17147,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97939] = {
-            Quest = [=[Camping 101: Blacksmithing|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "6300|1439|32|38.14|41.11",
             Objectives = {
@@ -17235,7 +17157,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97941] = {
-            Quest = [=[Camping 101: Engineering|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "11037|1439|32|38.3|41.12",
             Objectives = {
@@ -17245,7 +17167,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97942] = {
-            Quest = [=[Camping 101: First Aid|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: First Aid|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "6094|1438|32|55.29|56.82",
             Objectives = {
@@ -17255,7 +17177,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97943] = {
-            Quest = [=[Camping 101: Fishing|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Fishing|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "4156|1457|32|47.89|56.65",
             Objectives = {
@@ -17265,7 +17187,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97944] = {
-            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "3604|1438|32|57.72|60.64",
             Objectives = {
@@ -17275,7 +17197,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97946] = {
-            Quest = [=[Camping 101: Leatherworking|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Leatherworking|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "3605|1438|32|41.88|49.44",
             Objectives = {
@@ -17285,7 +17207,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97949] = {
-            Quest = [=[Camping 101: Skinning|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Skinning|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "6287|1438|32|42.09|49.96",
             Objectives = {
@@ -17295,7 +17217,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97950] = {
-            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|1|6|4|0|0|270]=],
             Start = "265811|1438|32|57.58|56.64",
             End = "11050|1457|32|63.55|21.21",
             Objectives = {
@@ -17305,7 +17227,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97951] = {
-            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Alchemy|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "2132|1420|32|59.43|52.19",
             Objectives = {
@@ -17315,7 +17237,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97952] = {
-            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "4605|1458|32|60.17|29.09",
             Objectives = {
@@ -17325,7 +17247,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97953] = {
-            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "5695|1420|32|61.77|51.56",
             Objectives = {
@@ -17335,7 +17257,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97954] = {
-            Quest = [=[Camping 101: Engineering|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "4586|1458|32|75.34|73.13",
             Objectives = {
@@ -17345,7 +17267,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97955] = {
-            Quest = [=[Camping 101: First Aid|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: First Aid|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "5759|1420|32|61.82|52.83",
             Objectives = {
@@ -17355,7 +17277,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97956] = {
-            Quest = [=[Camping 101: Fishing|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Fishing|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "5690|1420|32|67.17|50.99",
             Objectives = {
@@ -17365,7 +17287,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97957] = {
-            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Herbalism|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "2114|1420|32|59.79|52.12",
             Objectives = {
@@ -17375,7 +17297,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97958] = {
-            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Leatherworking|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "3549|1420|32|65.43|60.12",
             Objectives = {
@@ -17385,7 +17307,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97959] = {
-            Quest = [=[Camping 101: Mining|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Mining|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "4598|1458|32|56.03|37.45",
             Objectives = {
@@ -17395,7 +17317,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97960] = {
-            Quest = [=[Camping 101: Skinning|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Skinning|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "6289|1420|32|65.58|60.03",
             Objectives = {
@@ -17405,7 +17327,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97961] = {
-            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|270]=],
             Start = "265812|1420|32|57.28|55.49",
             End = "3523|1420|32|52.59|55.52",
             Objectives = {
@@ -17415,7 +17337,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97964] = {
-            Quest = [=[Camping 101: Blacksmithing|3|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Blacksmithing|3|6|4|0|0|270]=],
             Start = "263664|2521|32|41.69|44.79",
             End = "251913|2521|32|44.88|44.37",
             Objectives = {
@@ -17425,7 +17347,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97970] = {
-            Quest = [=[Camping 101: Mining|3|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Mining|3|6|4|0|0|270]=],
             Start = "263664|2521|32|41.69|44.79",
             End = "257022|2521|32|44.77|44.56",
             Objectives = {
@@ -17435,7 +17357,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97972] = {
-            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Tailoring|2|6|4|0|0|270]=],
             Start = "263664|2521|32|41.69|44.79",
             End = "251991|2521|32|44.88|44.28",
             Objectives = {
@@ -17445,7 +17367,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [97977] = {
-            Quest = [=[Nature's Call|1|3|1|0|0|0]=],
+            Quest = [=[Nature's Call|1|3|1|0|0|250]=],
             Start = "1992|1438|32|57.83|45.21",
             End = "1992|1438|32|57.83|45.21",
             Objectives = {
@@ -17467,12 +17389,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [97979] = {
-            Quest = [=[The Goddess Provides|1|1|1|0|0|0]=],
+            Quest = [=[The Goddess Provides|1|1|1|0|0|40]=],
             Start = "3595|1438|32|59.17|40.44",
             End = "3595|1438|32|59.17|40.44",
         },
         [98284] = {
-            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Enchanting|2|6|4|0|0|270]=],
             Start = "263664|2521|32|41.69|44.79",
             End = "257020|2521|32|43.24|43.15",
             Objectives = {
@@ -17482,7 +17404,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98285] = {
-            Quest = [=[Camping 101: Engineering|2|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|2|6|4|0|0|270]=],
             Start = "251684|2521|32|53.96|38.9",
             End = "251684|2521|32|53.96|38.9",
             Objectives = {
@@ -17492,7 +17414,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98287] = {
-            Quest = [=[Camping 101: Engineering|1|6|4|0|0|0]=],
+            Quest = [=[Camping 101: Engineering|1|6|4|0|0|270]=],
             Objectives = {
                 [1] = {
                     "Sprite Jumpsprocket|1453|32|61.88|30.56",
@@ -17500,7 +17422,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [98389] = {
-            Quest = [=[A Light in the Darkness|2|4|2|0|0|0]=],
+            Quest = [=[A Light in the Darkness|2|4|2|0|0|355]=],
             Start = "244808|1420|32|31.01|66.24",
             End = "244808|1420|32|31.01|66.24",
             Objectives = {
@@ -17518,12 +17440,12 @@ function Nx.ModQuests:Data1()
             },
         },
         [98391] = {
-            Quest = [=[The Sisterhood of Elune|1|10|5|2519|0|0]=],
+            Quest = [=[The Sisterhood of Elune|1|10|5|2519|0|85]=],
             Start = "3600|1438|32|55.56|56.75",
             End = "7316|1457|32|28.94|45.8",
         },
         [98424] = {
-            Quest = [=[Fizsprocket's Notes|2|10|5|98427|0|0]=],
+            Quest = [=[Fizsprocket's Notes|2|10|5|98427|0|840]=],
             End = "2988|1412|32|54.76|64.27",
             Objectives = {
                 [1] = {
@@ -17538,61 +17460,66 @@ function Nx.ModQuests:Data1()
             },
         },
         [98430] = {
-            Quest = [=[The Longwalkers|2|8|1|0|0|0]=],
+            Quest = [=[The Longwalkers|2|8|1|0|0|700]=],
             Start = "272203|1412|32|33.11|65.95",
             End = "3057|1456|32|60.3|51.68",
+            Objectives = {
+                [1] = {
+                    "Escort Perith Stormhoof out of Palemane Rock|1412|32|37.19|64.62",
+                },
+            },
         },
         [98435] = {
-            Quest = [=[Thunderhorn's Report|2|10|4|0|0|0]=],
+            Quest = [=[Thunderhorn's Report|2|10|4|0|0|85]=],
             Start = "2948|1412|32|47.52|63.58",
             End = "5769|1456|32|78.62|28.56",
         },
         [98517] = {
-            Quest = [=[Call of Fire|3|10|10|97243|0|0]=],
+            Quest = [=[Call of Fire|2|10|10|97243|2|420]=],
             End = "252382|2521|32|58.31|78.51",
         },
         [98574] = {
-            Quest = [=[Hallowed Memorandum|1|1|1|0|0|0]=],
+            Quest = [=[Hallowed Memorandum|1|1|1|0|20|40]=],
             Start = "658|1426|32|29.93|71.2",
             End = "837|1426|32|28.6|66.39",
         },
         [98575] = {
-            Quest = [=[Tainted Tablet|2|1|1|0|0|0]=],
+            Quest = [=[Tainted Tablet|2|1|1|0|8|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "3156|1411|32|40.65|68.52",
         },
         [98576] = {
-            Quest = [=[Glyphic Parchment|2|1|1|0|0|0]=],
+            Quest = [=[Glyphic Parchment|2|1|1|0|17|40]=],
             Start = "3143|1411|32|42.06|68.33",
             End = "5884|1411|32|42.51|69.04",
         },
         [98581] = {
-            Quest = [=[Archaic Rune|1|1|1|0|0|0]=],
+            Quest = [=[Archaic Rune|1|1|1|0|2|40]=],
             Start = "658|1426|32|29.93|71.2",
             End = "257446|1426|32|28.79|66.18",
         },
         [98601] = {
-            Quest = [=[A Difficult Path|2|1|1|0|0|0]=],
+            Quest = [=[A Difficult Path|2|1|1|0|7|40]=],
             Start = "1569|1420|32|30.84|66.2",
             End = "244808|1420|32|31.01|66.24",
         },
         [99046] = {
-            Quest = [=[The Lost Runner|1|9|4|99047|0|0]=],
+            Quest = [=[The Lost Runner|1|9|4|99047|0|80]=],
             Start = "2081|1438|32|56.0|59.52",
             End = "275683|1438|32|37.54|36.81",
         },
         [99047] = {
-            Quest = [=[Not Dead Yet|1|9|4|99050|0|0]=],
+            Quest = [=[Not Dead Yet|1|9|4|99050|0|80]=],
             Start = "275683|1438|32|37.54|36.81",
             End = "6094|1438|32|55.29|56.82",
         },
         [99048] = {
-            Quest = [=[A Missing Hand|2|9|9|99049|0|0]=],
+            Quest = [=[A Missing Hand|2|9|8|99049|0|80]=],
             Start = "3142|1411|32|52.24|43.15",
             End = "275657|1411|32|58.6|45.6",
         },
         [99049] = {
-            Quest = [=[Threat from Below|2|9|9|99051|0|0]=],
+            Quest = [=[Threat from Below|2|9|8|99051|0|390]=],
             Start = "275657|1411|32|58.6|45.6",
             End = "3142|1411|32|52.24|43.15",
             Objectives = {
@@ -17608,27 +17535,32 @@ function Nx.ModQuests:Data1()
             },
         },
         [99053] = {
-            Quest = [=[Escaping Ban'ethil|1|10|4|0|0|0]=],
+            Quest = [=[Escaping Ban'ethil|1|10|4|0|0|840]=],
             Start = "275744|1438|32|44.66|58.92",
             End = "2081|1438|32|56.0|59.52",
+            Objectives = {
+                [1] = {
+                    "Escort Lynessa Duskblossom out of Ban'ethil|1438|32|43.08|51.65",
+                },
+            },
         },
         [99079] = {
-            Quest = [=[Longwalker Malah|2|9|4|99081|0|0]=],
+            Quest = [=[Longwalker Malah|2|9|4|99081|0|80]=],
             Start = "3222|1412|32|46.68|63.83",
             End = "275789|1412|32|57.62|63.18",
         },
         [99081] = {
-            Quest = [=[Grim Tidings|2|9|4|99101|0|0]=],
+            Quest = [=[Grim Tidings|2|9|4|99101|0|80]=],
             Start = "275789|1412|32|57.62|63.18",
             End = "3222|1412|32|46.68|63.83",
         },
         [99101] = {
-            Quest = [=[Our Ancient Enemy|2|9|4|99080|0|0]=],
+            Quest = [=[Our Ancient Enemy|2|9|4|99080|0|80]=],
             Start = "3222|1412|32|46.68|63.83",
             End = "2993|1412|32|46.67|63.38",
         },
         [99108] = {
-            Quest = [=[Sparring Match|2|6|4|0|0|0]=],
+            Quest = [=[Sparring Match|2|6|4|0|0|270]=],
             Start = "3063|1412|32|48.35|63.74",
             End = "3063|1412|32|48.35|63.74",
             Objectives = {
@@ -17640,12 +17572,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [99123] = {
-            Quest = [=[Lost in the Shadows|2|8|4|0|0|0]=],
+            Quest = [=[Lost in the Shadows|2|8|4|0|0|700]=],
             Start = "275811|1411|32|46.3|78.64",
             End = "3304|1411|32|55.94|74.39",
+            Objectives = {
+                [1] = {
+                    "Escort Pal'juh out of Kolkar Crag.|1411|32|51.41|79.29",
+                },
+            },
         },
         [99134] = {
-            Quest = [=[Discipline|2|6|4|0|0|0]=],
+            Quest = [=[Discipline|2|6|4|0|0|405]=],
             Start = "1515|1420|32|60.59|51.76",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -17689,7 +17626,7 @@ function Nx.ModQuests:Data1()
             },
         },
         [99141] = {
-            Quest = [=[Patience|2|6|4|0|0|0]=],
+            Quest = [=[Patience|2|6|4|0|0|405]=],
             Start = "1515|1420|32|60.59|51.76",
             End = "1515|1420|32|60.59|51.76",
             Objectives = {
@@ -17705,12 +17642,17 @@ function Nx.ModQuests:Data1()
             },
         },
         [99144] = {
-            Quest = [=[Seeking Refuge|2|7|5|0|0|0]=],
+            Quest = [=[Seeking Refuge|2|7|5|0|0|630]=],
             Start = "275954|1420|32|31.96|46.35",
             End = "246152|1420|32|60.22|52.66",
+            Objectives = {
+                [1] = {
+                    "Escort Bareth Dawnstone out of Crusader's Outpost|1420|32|39.00|48.75",
+                },
+            },
         },
         [99411] = {
-            Quest = [=[Kyle's Gone Missing!|2|7|5|0|0|0]=],
+            Quest = [=[Kyle's Gone Missing!|2|7|5|0|0|630]=],
             Start = "277182|1412|32|47.28|57.63",
             End = "277182|1412|32|47.28|57.63",
             Objectives = {

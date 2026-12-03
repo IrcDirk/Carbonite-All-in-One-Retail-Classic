@@ -2128,6 +2128,7 @@ function Nx.Quest.Watch:UpdateList()
     local itemAlpha = qwProfile.ItemAlpha
     local oMaxLen = qwProfile.OMaxLen
     local hideBlizz = qwProfile.HideBlizz
+    local xpPlayer = Quest:GetQuestXPPlayer()
 
     -- Cache color settings
     local Cols = Quest.Cols
@@ -2693,7 +2694,10 @@ function Nx.Quest.Watch:UpdateList()
                                         .. (self.Modern and "~R" or ""))
                                 end
                             end
-                            list:ItemSetButtonTip ((cur.ObjText or "?") .. (cur.PartyDesc or ""))
+                            local tip = (cur.ObjText or "?") .. (cur.PartyDesc or "")
+                            local xp = Quest:GetQuestXPText(qId, xpPlayer, qi > 0, true)
+                            if xp then tip = tip .. "\n" .. xp end
+                            list:ItemSetButtonTip (tip)
                             -- Older quest modules expose only the level-based color helper.
                             local getTitleColor = Quest.GetQuestTitleColorStr or Quest.GetCachedDifficultyColorStr
                             local difficultyColor = getTitleColor and getTitleColor(level, qId) or "|cffffffff"
@@ -2738,6 +2742,7 @@ function Nx.Quest.Watch:UpdateList()
                             if cur.Party then
                                 nameStr = nameStr .. " |cffb0b0f0" .. cur.Party
                             end
+                            if xp then nameStr = nameStr .. "  |cffb0b0b0" .. xp .. "|r" end
                             list:ItemSet (2, nameStr)
                             if cur.TimeExpire then    -- Have a timer?
                                 list:ItemAdd (0)

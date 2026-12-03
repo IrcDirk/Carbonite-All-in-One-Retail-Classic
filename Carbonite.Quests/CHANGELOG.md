@@ -1,5 +1,19 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-03 — Forever quest XP and pickup levels
+
+- Show the character's turn-in XP in the Quest Log, Database and Watch window. The watch icon tooltip also shows the reward.
+- Use Forever's quest-ID reward total for accepted quests and inspected database quests when available. Opening the Database computes estimates locally for other entries. Selecting a quest requests its details.
+- Mark level-based previews with `~`. Show the required pickup level when browsing below it and display zero XP at the character's effective cap or with XP gain disabled. Omit an unrecorded reward until data is available.
+- Refresh on player-level changes, XP gain changes and relevant quest-data notifications. Retain existing quest tags, tracking, sorting and watch buttons.
+- Recheck all 5,924 bundled quest IDs on the 1.60.1.70959 baseline. This follow-up updates 58 base rewards and 12 pickup levels. Uldaman Reagent Run (17) now stores 6,050 XP and The Defias Brotherhood (166) stores 6,200 XP.
+
+### Earlier bundled Forever data update
+
+The cumulative release includes the previous update to 4,534 quest records or name lookups, with 3,959 base reward changes, 666 minimum-level changes, localized quest names, corrected quest chains and location corrections. The level-adjusted display reads those shared values at runtime.
+
+Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected server-template fields and turn-in observations were compared to the supplied quest records and adapted for Carbonite. The review archive lists the individual sources. Forever entity data and traces come from [QuestieDB v1.1.10](https://github.com/Questie/QuestieDB/releases/tag/v1.1.10). Client tables and game content belong to Blizzard Entertainment.
+
 ## 2026-12-01 — Classic Era escort quest item
 
 - Show a usable Horn of Awakening button beside The Sleeper Has Awakened while the escort is active and the horn is in your bags, even when the quest log omits its special-item link.
