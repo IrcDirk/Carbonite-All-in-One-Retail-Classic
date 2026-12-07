@@ -54,6 +54,104 @@ local m_sin, m_cos, m_rad = math.sin, math.cos, math.rad
 local ExtToolTip = LibStub('LibQTip-1.0RS')
 
 -------------------------------------------------------------------------------
+-- Battleground flag API compatibility
+-------------------------------------------------------------------------------
+-- Retail/Forever expose the flag position through C_PvP and require the
+-- displayed UI map ID; the old global GetBattlefieldFlagPosition is gone
+-- there (only GetNumBattlefieldFlagPositions remains). Classic clients still
+-- use the one-argument global. A nil global call here was only reached while
+-- a player carried the flag (the count is 0 otherwise), so it produced a
+-- continuous stream of "attempt to call a nil value" errors in the per-frame
+-- map update. Keep both paths behind one guarded accessor.
+
+local function PublicNumber(value)
+    if _G.canaccessvalue and not _G.canaccessvalue(value) then
+        return nil
+    end
+    if _G.issecretvalue and _G.issecretvalue(value) then
+        return nil
+    end
+    if type(value) ~= "number" then
+        return nil
+    end
+    return value
+end
+
+local function GetBattlegroundFlagCount()
+    local getCount = _G.GetNumBattlefieldFlagPositions
+    if type(getCount) ~= "function" then
+        return 0
+    end
+
+    local ok, count = pcall(getCount)
+    count = ok and PublicNumber(count) or nil
+    if not count or count < 0 then
+        return 0
+    end
+    return math.floor(count)
+end
+
+local function GetBattlegroundFlagPosition(index, mapID)
+    local x, y, texture
+    local pvp = _G.C_PvP
+    local getter = pvp and pvp.GetBattlefieldFlagPosition
+    local ok = false
+
+    if type(getter) == "function" then
+        ok, x, y, texture = pcall(getter, index, mapID)
+    end
+
+    -- Classic clients (and any client that still ships the legacy alias).
+    -- Also fall through when a compatibility stub accepted the call but
+    -- returned no usable values.
+    if (not ok or (x == nil and y == nil and texture == nil))
+        and type(_G.GetBattlefieldFlagPosition) == "function" then
+        ok, x, y, texture = pcall(_G.GetBattlefieldFlagPosition, index)
+    end
+
+    if not ok then
+        return nil
+    end
+
+    x = PublicNumber(x)
+    y = PublicNumber(y)
+    if _G.canaccessvalue and not _G.canaccessvalue(texture) then
+        texture = nil
+    elseif _G.issecretvalue and _G.issecretvalue(texture) then
+        texture = nil
+    end
+
+    return x, y, texture
+end
+
+local function SetBattlegroundFlagTexture(textureRegion, flagTexture)
+    if not textureRegion or not textureRegion.SetTexture then
+        return
+    end
+    if flagTexture == nil then
+        return
+    end
+    if _G.canaccessvalue and not _G.canaccessvalue(flagTexture) then
+        return
+    end
+    if _G.issecretvalue and _G.issecretvalue(flagTexture) then
+        return
+    end
+
+    if type(flagTexture) == "string" then
+        -- Legacy clients return "AllianceFlag"/"HordeFlag"; C_PvP returns a
+        -- texture fileID number. Pass a full path through unchanged.
+        if flagTexture:find("\\", 1, true) then
+            textureRegion:SetTexture(flagTexture)
+        else
+            textureRegion:SetTexture("Interface\\WorldStateFrame\\" .. flagTexture)
+        end
+    elseif type(flagTexture) == "number" then
+        textureRegion:SetTexture(flagTexture)
+    end
+end
+
+-------------------------------------------------------------------------------
 -- Relocation note
 -------------------------------------------------------------------------------
 -- The 15600-line map engine: world map / minimap / waypoints /
@@ -2231,7 +2329,7 @@ function Nx.Map:SetWorldMapIcons (scale)
             f:SetScale (scale)
         end
     end
-    local flags = GetNumBattlefieldFlagPositions()
+    local flags = GetBattlegroundFlagCount()
     for n = 1, flags do
         local f = _G["WorldMapFlag" .. n]
         if f then
@@ -6959,16 +7057,17 @@ function Nx.Map:Update (elapsed)
 
     -- map BG Flags
 
-    if GetNumBattlefieldFlagPositions() > 0 then
-        for fpn = 1, GetNumBattlefieldFlagPositions() do
-            local fpX, fpY, flagIcon = GetBattlefieldFlagPosition(fpn)
-            if fpX and fpY and flagIcon then
+    local flagNum = GetBattlegroundFlagCount()
+    if flagNum > 0 then
+        for fpn = 1, flagNum do
+            local fpX, fpY, flagTexture = GetBattlegroundFlagPosition(fpn, self.MapId)
+            if fpX and fpY and flagTexture then
                 local ficon = self:GetIcon(3)
                 fpX = fpX * 100
                 fpY = fpY * 100
                 fpX, fpY = self:GetWorldPos (self.MapId, fpX, fpY)
                 self:ClipFrameWChop(ficon, fpX, fpY, 32 * self.ScaleDraw, 32 * self.ScaleDraw)
-                ficon.texture:SetTexture("Interface\\WorldStateFrame\\" .. flagIcon)
+                SetBattlegroundFlagTexture(ficon.texture, flagTexture)
             end
         end
     end
@@ -7696,17 +7795,17 @@ function Nx.Map:Update (elapsed)
     -- Battlefield flags
 
     local fX, fY, fToken
-    local flagNum = GetNumBattlefieldFlagPositions()
+    local flagNum = GetBattlegroundFlagCount()
 
     for i = 1, flagNum do
 
-        fX, fY, fToken = GetBattlefieldFlagPosition (i)
+        fX, fY, fToken = GetBattlegroundFlagPosition(i, self.MapId)
 
-        if fX ~= 0 or fY ~= 0 then
+        if fX and fY and fToken and (fX ~= 0 or fY ~= 0) then
 
             local f = self:GetIconNI()
-            f.texture:SetTexture (fToken)
-            self:ClipFrameZ (f, (fX or 0) * 100, (fY or 0) * 100, 36, 36, 0)
+            SetBattlegroundFlagTexture(f.texture, fToken)
+            self:ClipFrameZ (f, fX * 100, fY * 100, 36, 36, 0)
         end
     end
 
