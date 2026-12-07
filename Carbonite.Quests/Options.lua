@@ -1060,6 +1060,20 @@ function Nx.Quest:GetOptionsConfig()
                                 Nx.Quest.Watch:Update()
                             end,
                         },
+                        qwshowxp = {
+                            order = 16.5,
+                            type = "toggle",
+                            width = "full",
+                            name = L["Show Quest Experience (XP)"],
+                            desc = L["Show experience rewards in quest watch titles. Tooltips and the quest log are unaffected."],
+                            get = function()
+                                return Nx.qdb.profile.QuestWatch.ShowXP == true
+                            end,
+                            set = function(_, value)
+                                Nx.qdb.profile.QuestWatch.ShowXP = value == true
+                                Nx.Quest.Watch:RefreshXPVisibility()
+                            end,
+                        },
                         qwhideobject = {
                             order = 17,
                             type = "toggle",

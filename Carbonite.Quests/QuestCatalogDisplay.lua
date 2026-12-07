@@ -25,6 +25,97 @@ local function FormatObjective(objective)
     return text
 end
 
+-- Display-only Era collection totals. The quest API remains authoritative
+-- for completion, objective colors, tracking, and turn-in readiness.
+local eraItemIDs = { [2178] = { [1] = 5469 } }
+local bankDisplays = {}
+local L = LibStub("AceLocale-3.0"):GetLocale("Carbonite.Quest", true)
+
+function Quest:FormatBankAwareObjective(questID, objectiveIndex, text, kind)
+    if not Nx.isClassicEra or Nx.isCamelot or kind ~= "item"
+        or type(text) ~= "string" or not C_Item or not C_Item.GetItemCount then
+        return text
+    end
+
+    local name, carried, required = text:match("^(.-):%s*(%d+)%s*/%s*(%d+)%s*$")
+    carried, required = tonumber(carried), tonumber(required)
+    if not name or name == "" or not required or required <= 0 then return text end
+
+    local ids = eraItemIDs[questID]
+    local itemID = ids and ids[objectiveIndex]
+    if not itemID then
+        -- The client has no objective item-ID field in Era. Accept only an
+        -- exact localized cache match, never a fuzzy search or a guessed ID.
+        local getInfo = C_Item.GetItemInfo or GetItemInfo
+        if getInfo then
+            local resolvedName, link = getInfo(name)
+            if resolvedName == name and type(link) == "string" then
+                itemID = tonumber(link:match("item:(%d+)"))
+            end
+        end
+    end
+    if not itemID then return text end
+
+    local bags = C_Item.GetItemCount(itemID, false)
+    local total = C_Item.GetItemCount(itemID, true)
+    if type(bags) ~= "number" or type(total) ~= "number"
+        or bags ~= carried or total < bags then return text end
+
+    -- Store only resolved active objective IDs, not inventory contents.
+    local rows = bankDisplays[questID] or {}
+    bankDisplays[questID] = rows
+    rows[objectiveIndex] = { id = itemID, banked = total - bags }
+    local banked = total - bags
+    if banked <= 0 then return text end
+    return string.format("%s: %d/%d (%s)", name, math.min(total, required),
+        required, string.format(L["%d banked"], banked))
+end
+
+-- Bank moves can change the display without changing the quest log.
+-- Coalesce events and repaint only when a known bank count actually changes.
+if Nx.isClassicEra and not Nx.isCamelot and CreateFrame then
+    local frame = CreateFrame("Frame")
+    local pending = false
+    frame:SetScript("OnEvent", function()
+        if pending then return end
+        pending = true
+        C_Timer.After(0.1, function()
+            pending = false
+            local changed = false
+            for questID, rows in pairs(bankDisplays) do
+                local cur = Quest.QIds and Quest.QIds[questID]
+                if not cur or not cur.QI or cur.QI <= 0 then
+                    bankDisplays[questID] = nil
+                else
+                    for _, row in pairs(rows) do
+                        local bags = C_Item.GetItemCount(row.id, false)
+                        local total = C_Item.GetItemCount(row.id, true)
+                        if type(bags) == "number" and type(total) == "number"
+                            and total >= bags and row.banked ~= total - bags then
+                            row.banked = total - bags
+                            changed = true
+                        end
+                    end
+                end
+            end
+            if changed then
+                local watch, list = Quest.Watch, Quest.List
+                if watch and watch.List then watch.ForceListRefresh = true end
+                if list and list.List and list.Win and list.Win:IsShown() then
+                    list:Update()
+                elseif watch and watch.List then
+                    watch:Update()
+                end
+            end
+        end)
+    end)
+    -- Optional events differ by client build; an absent event cannot abort init.
+    for _, event in ipairs({"BAG_UPDATE_DELAYED", "PLAYERBANKSLOTS_CHANGED",
+        "BANKFRAME_OPENED", "BANKFRAME_CLOSED"}) do
+        pcall(frame.RegisterEvent, frame, event)
+    end
+end
+
 function Display:Prepare(reason)
     if self.preparing then return end
     self.preparing = true

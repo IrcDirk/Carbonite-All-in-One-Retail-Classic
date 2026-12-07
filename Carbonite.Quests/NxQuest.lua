@@ -572,6 +572,7 @@ Nx.Quest.defaults = {
             ShareMinimizePosition = true,               -- Share full/minimized position
             ShowClose = false,                          -- Show close button
             ModernLook = true,                          -- Blizzard-tracker style header/icons
+            ShowXP = false,                             -- Show XP in watch titles
             ShowDist = true,                            -- Show distance
             ShowPerColor = false,                       -- Color by progress
             CompleteColor = "1|.82|0|1",                -- Complete quest color

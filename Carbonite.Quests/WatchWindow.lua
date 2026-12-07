@@ -498,6 +498,10 @@ function Nx.Quest.Watch:CreateControlMenu()
     option(maps, "MapQuestGiversHighLevel")
 
     local appearance = group(L["Watch Appearance"])
+    local experience = appearance:AddItem(0, L["Show Quest Experience (XP)"], self.RefreshXPVisibility, self)
+    refresh[#refresh + 1] = function()
+        experience:SetChecked(Nx.qdb.profile.QuestWatch, "ShowXP")
+    end
     option(appearance, "WatchFontSize")
     option(appearance, "WatchFontSpacing")
     command(appearance, L["Options..."])
@@ -1460,6 +1464,13 @@ local function checkWatchTimer()
     return true
 end
 
+-- Presentation-only refresh; the XP cache and tooltip are independent.
+function Nx.Quest.Watch:RefreshXPVisibility()
+    if not self.List then return end
+    self.ForceListRefresh = true
+    self:Update()
+end
+
 function Nx.Quest.Watch:Update()
     self.CalcDistI = 1
     self.CalcDistCnt = 25
@@ -2122,6 +2133,7 @@ function Nx.Quest.Watch:UpdateList()
     local qwProfile = Nx.qdb.profile.QuestWatch
     local fixedSize = qwProfile.FixedSize
     local showDist = qwProfile.ShowDist
+    local showXP = qwProfile.ShowXP == true
     local showPerColor = qwProfile.ShowPerColor
     local hideDoneObj = qwProfile.HideDoneObj
     local itemScale = qwProfile.ItemScale
@@ -2742,7 +2754,7 @@ function Nx.Quest.Watch:UpdateList()
                             if cur.Party then
                                 nameStr = nameStr .. " |cffb0b0f0" .. cur.Party
                             end
-                            if xp then nameStr = nameStr .. "  |cffb0b0b0" .. xp .. "|r" end
+                            if showXP and xp then nameStr = nameStr .. "  |cffb0b0b0" .. xp .. "|r" end
                             list:ItemSet (2, nameStr)
                             if cur.TimeExpire then    -- Have a timer?
                                 list:ItemAdd (0)
@@ -2769,11 +2781,13 @@ function Nx.Quest.Watch:UpdateList()
                                     if obj then
                                         desc, zone = Nx.Quest:UnpackObjectiveNew (obj[1])
                                     end
+                                    local objectiveType
                                     if ln <= lbNum then
-                                        local cachedText, _, cachedDone =
+                                        local cachedText, cachedType, cachedDone =
                                             Quest:GetCatalogDisplayObjective(catalogRecord, ln)
                                         desc = cachedText or cur[ln]
                                         if cachedText then
+                                            objectiveType = cachedType
                                             done = cachedDone
                                         else
                                             done = cur[ln + 300]
@@ -2804,6 +2818,9 @@ function Nx.Quest.Watch:UpdateList()
                                             end
                                         else
                                             color = done and oCompColor or oIncompColor
+                                        end
+                                        if qi > 0 and not cur.Party then
+                                            desc = Quest:FormatBankAwareObjective(qId, ln, desc, objectiveType)
                                         end
                                         if Nx.qdb.profile.QuestWatch.OCntFirst then
                                             local s1, s2 = strmatch (desc, "(.+): (.+)")

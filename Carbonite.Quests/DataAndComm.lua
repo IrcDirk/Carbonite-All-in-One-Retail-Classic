@@ -44,7 +44,7 @@ end
 
 -- Read character state once for each list refresh. Quest headers always retain base XP.
 function Nx.Quest:GetQuestXPPlayer()
-    if not Nx.isCamelot then return end
+    if not (Nx.isCamelot or Nx.isClassicEra) then return end
     local level = UnitLevel("player")
     if not level or level <= 0 then return end
 
@@ -54,13 +54,32 @@ function Nx.Quest:GetQuestXPPlayer()
     return { level = level, earnsXP = not capped and not (IsXPUserDisabled and IsXPUserDisabled()) }
 end
 
+-- Era's reward API uses the currently selected log entry. Capture only
+-- while the normal quest-log scan has selected and verified this quest.
+function Nx.Quest:CaptureEraQuestXP(questID)
+    if not Nx.isClassicEra or Nx.isCamelot or not GetQuestLogSelectedID
+        or not GetQuestLogRewardXP or GetQuestLogSelectedID() ~= questID then return end
+    local amount = GetQuestLogRewardXP()
+    if type(amount) == "number" and amount >= 0 then return amount end
+end
+
 function Nx.Quest:GetQuestXPText(questID, player, inLog, inspected, questLevel, minLevel, baseXP)
     if not player or (issecretvalue and issecretvalue(questID))
         or type(questID) ~= "number" or questID <= 0 then return end
 
+    -- Classic Era has verified live XP for accepted quests only. Do not
+    -- reuse Forever's offline reward curve or query party-only quest IDs.
+    if not Nx.isCamelot and not inLog then return end
+
     local amount, estimated
     if not player.earnsXP then
         amount = 0
+    elseif Nx.isClassicEra and not Nx.isCamelot then
+        local cur = self.QIds and self.QIds[questID]
+        if cur and cur.QId == questID and cur.QI and cur.QI > 0
+            and cur.EraXPLevel == player.level then
+            amount = cur.EraXP
+        end
     elseif (inLog or inspected) and GetQuestLogRewardXP then
         -- The first return is this character's total. Query by ID without changing selection.
         local total = GetQuestLogRewardXP(questID)
@@ -73,6 +92,8 @@ function Nx.Quest:GetQuestXPText(questID, player, inLog, inspected, questLevel, 
             end
         end
     end
+
+    if not Nx.isCamelot and amount == nil then return end
 
     if not questLevel and (not inLog or amount == nil) then
         local row = Nx.Quests and Nx.Quests[questID]

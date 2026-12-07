@@ -151,6 +151,13 @@ function Nx.Quest.List:Open()
         CarboniteQuest:RegisterEvent("ENABLE_XP_GAIN", RefreshQuestXP)
         CarboniteQuest:RegisterEvent("DISABLE_XP_GAIN", RefreshQuestXP)
         CarboniteQuest:RegisterEvent("QUEST_DATA_LOAD_RESULT", OnQuestXPDataLoaded)
+    elseif Nx.isClassicEra then
+        -- Era does not expose QUEST_DATA_LOAD_RESULT. QUEST_LOG_UPDATE
+        -- below already handles quest changes; level-up refreshes XP.
+        CarboniteQuest:RegisterEvent("PLAYER_LEVEL_UP", function()
+            -- Re-scan selected-entry rewards after the new level settles.
+            Nx.Quest.List:Refresh("PLAYER_LEVEL_UP")
+        end)
     end
     --CarboniteQuest:RegisterEvent ("UPDATE_FACTION", "OnQuestUpdate")
     --CarboniteQuest:RegisterEvent ("GARRISON_MISSION_COMPLETE_RESPONSE", "OnQuestUpdate")
@@ -2650,6 +2657,9 @@ function Nx.Quest.List:Update()
                             end
                             if not desc then desc = "?" end
                             color = done and oCompColor or oIncompColor
+                            if qn > 0 then
+                                desc = Quest:FormatBankAwareObjective(qId, ln, desc, typ)
+                            end
                             str = format ("     %s%s", color, desc)
 
                             list:ItemAdd (qId * 0x10000 + ln * 0x100 + qn)

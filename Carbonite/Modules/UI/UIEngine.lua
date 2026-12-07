@@ -6887,6 +6887,37 @@ function Nx.List:CreateButtons()
     end
 end
 
+-- Classic Era quest items may start a cooldown without a quest-log update.
+-- Refresh only the visual child and icon; never alter secure click attributes.
+local function UpdateEraWatchItemCooldown(button, force)
+    local start, duration, enable
+    local itemID = button.bagItemID or button.cooldownItemID
+    if not button.bagItemID and GetQuestLogSpecialItemCooldown
+        and GetQuestLogSpecialItemInfo and button.questLogIndex then
+        local link = GetQuestLogSpecialItemInfo(button.questLogIndex)
+        -- A log index can change while the secure button is frozen in combat.
+        if link and link == button.cooldownItemLink then
+            start, duration, enable = GetQuestLogSpecialItemCooldown(button.questLogIndex)
+        end
+    end
+    if itemID and (not start or start <= 0 or not duration or duration <= 0) then
+        local getCooldown = C_Container and C_Container.GetItemCooldown or GetItemCooldown
+        if getCooldown then
+            start, duration, enable = getCooldown(itemID)
+        end
+    end
+    start = tonumber(start) or 0
+    duration = tonumber(duration) or 0
+    enable = (enable == true or enable == 1) and 1 or 0
+    if force or button.cooldownStart ~= start or button.cooldownDuration ~= duration
+        or button.cooldownEnabled ~= enable then
+        button.cooldownStart, button.cooldownDuration, button.cooldownEnabled = start, duration, enable
+        CooldownFrame_Set(button.Cooldown, start, duration, enable)
+        local tint = duration > 0 and enable == 0 and 0.4 or 1
+        SetItemButtonTextureVertexColor(button, tint, tint, tint)
+    end
+end
+
 function Nx.List:Update (showLast)
 
     if self.SortColumnId and not self.Sorted then
@@ -7117,15 +7148,26 @@ function Nx.List:Update (showLast)
                     local link, start, duration, enable
                     if f.bagItemID then
                         link = "item:" .. f.bagItemID
-                        start, duration, enable = C_Container.GetItemCooldown(f.bagItemID)
+                        if not (Nx.isClassicEra and not Nx.isCamelot) then
+                            start, duration, enable = C_Container.GetItemCooldown(f.bagItemID)
+                        end
                         f.HotKey:Hide()
                     else
                         link = GetQuestLogSpecialItemInfo(id)
-                        start, duration, enable = GetQuestLogSpecialItemCooldown(id)
+                        if not (Nx.isClassicEra and not Nx.isCamelot) then
+                            start, duration, enable = GetQuestLogSpecialItemCooldown(id)
+                        end
                     end
-                    CooldownFrame_Set(f.Cooldown, start or 0, duration or 0, enable or 0)
-                    local tint = duration and duration > 0 and enable == 0 and 0.4 or 1
-                    SetItemButtonTextureVertexColor(f, tint, tint, tint)
+                    if Nx.isClassicEra and not Nx.isCamelot then
+                        f.cooldownItemLink = link
+                        f.cooldownItemID = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
+                        f.cooldownTimer = 0.2
+                        UpdateEraWatchItemCooldown(f, true)
+                    else
+                        CooldownFrame_Set(f.Cooldown, start or 0, duration or 0, enable or 0)
+                        local tint = duration and duration > 0 and enable == 0 and 0.4 or 1
+                        SetItemButtonTextureVertexColor(f, tint, tint, tint)
+                    end
                     f:SetAttribute("item", link)
 
                     if doBind then
@@ -9232,6 +9274,13 @@ function Nx.Graph:OnLeave (motion)
 end
 
 function NxWatchListItem_OnUpdate(self, elapsed)
+    if Nx.isClassicEra and not Nx.isCamelot then
+        self.cooldownTimer = (self.cooldownTimer or 0) - elapsed
+        if self.cooldownTimer <= 0 then
+            self.cooldownTimer = 0.2
+            UpdateEraWatchItemCooldown(self)
+        end
+    end
     if self.bagItemID then return end
     -- Handle range indicator
     local rangeTimer = self.rangeTimer;

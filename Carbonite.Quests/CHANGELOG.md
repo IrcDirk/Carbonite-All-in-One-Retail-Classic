@@ -1,5 +1,38 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-07 — Classic Era bank-aware collection display
+
+- Show bank-inclusive collection totals with a banked-item annotation in the Watch and Quest Log when the objective item can be resolved and the carried count matches the live quest objective.
+- Retain Blizzard completion, colors and tracking state. Refresh display on relevant inventory changes; skip unresolved items. Supersedes the earlier item-objective source-priority experiment.
+
+## 2026-12-07 — Classic Era watch item cooldown
+
+- Refresh visible quest-use item cooldowns independently of quest-log changes, including bag-backed quest items.
+- Preserve secure item-use bindings and only update cooldown graphics when the timing changes. Other client paths and R4 XP behavior remain unchanged.
+
+## 2026-12-07 — Quest Watch XP appearance (R4)
+
+- Hide inline quest XP in the Watch by default to reduce visual clutter. Add a profile preference in Watch Appearance and Quest Watch options to show it again.
+- Refresh the Watch when toggled; keep XP visible in existing watch tooltips, Quest Log, Database and World Quest displays where supported.
+- Retain R3 per-quest Classic Era XP caching and Forever calculations without changes.
+
+## 2026-12-07 — Classic Era per-quest XP hotfix (R3)
+
+- Capture Era rewards while each verified quest is selected during the existing quest-log scan; reuse quest-ID keyed values in the Watch, Quest Log and active Database rows.
+- Refresh the snapshot on normal quest-log updates and level-up; avoid stale level values and selection changes in watch rendering.
+- Preserve Forever XP estimates and the R2 event compatibility fix.
+
+## 2026-12-06 — Classic Era XP initialization hotfix (R2)
+
+- Remove the unsupported Classic Era QUEST_DATA_LOAD_RESULT registration that interrupted quest initialization and left watch/map controls uncreated.
+- Retain live XP, level-up and normal quest-log refreshes; preserve Forever event registration and estimates.
+
+## 2026-12-06 — Classic Era quest XP display
+
+- Enable live character-specific quest XP for accepted Classic Era quests in the Quest Log, Database and Watch window, including the watch tooltip.
+- Refresh on level-up and normal quest-log updates. Preserve Forever XP estimates and leave unavailable Classic Era rewards blank instead of applying the Forever scaling curve.
+- Preserve quest data, tracking, existing layouts and bundled libraries.
+
 ## 2026-12-03 — Forever quest XP and pickup levels
 
 - Show the character's turn-in XP in the Quest Log, Database and Watch window. The watch icon tooltip also shows the reward.
