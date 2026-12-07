@@ -179,7 +179,7 @@ local function renderWP(map, layer, cls, frameLvl, wpScale, wpMin)
 
     -- Size override for fullscreen Eastern Kingdoms / Kalimdor.
     if map.Win:IsSizeMax() then
-        local zone = map:GetCurrentMapAreaID()
+        local zone = map.MapId or map:GetCurrentMapAreaID()
         if zone == 87 or zone == 125 then
             w, h = w * .5, h * .5
         end

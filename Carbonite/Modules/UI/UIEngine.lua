@@ -4053,10 +4053,22 @@ function Nx.Window:OnUpdate (elapsed)
 
     if (x or win.Sizing) and secureOk then
 
-        win:Adjust()
+        -- Layout is already refreshed by SetSize / SetTotalSize / Attach /
+        -- OnMouseUp. Re-running it on every hovered frame re-anchors and
+        -- resizes the map child while the map is panning or restamping
+        -- icons. With a map full of integration pins that invalidates the
+        -- whole clipped child tree every frame - this is the hover while
+        -- moving freeze. Layout only on pointer entry and while the window
+        -- is actually being moved/resized.
+        if not win.NxHovered or win.MovSizing or win.Sizing then
+            win.NxHovered = true
+            win:Adjust()
+        end
+
         win.BackgndFadeTarget = win.BackgndFadeIn
     else
 
+        win.NxHovered = nil
         win.BackgndFadeTarget = win.BackgndFadeOut
     end
 

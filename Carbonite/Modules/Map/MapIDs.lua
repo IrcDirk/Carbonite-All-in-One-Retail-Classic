@@ -283,6 +283,50 @@ function MapIDs:GetPlayerWorldMapID()
     return nil
 end
 
+-- Hover-to-select is a world-map browsing feature. It must not run while the
+-- same window is acting as the player-following minimap: there the cursor
+-- starts inside an overlapping city/town hotspot, so selecting it on entry
+-- changes the rendered map and forces a full zone-art + overlay rebuild just
+-- to show a tooltip. Hover still updates the location tooltip; it just no
+-- longer swaps the map being rendered.
+function MapIDs:CanSelectMapOnHover()
+    local NxMap = nxMap()
+    local map = NxMap and NxMap.Maps and NxMap.Maps[1]
+    if not map then return false end
+
+    -- A maximized map is the explicit full-world-map browser.
+    if map.Win and map.Win.IsSizeMax and map.Win:IsSizeMax() then
+        return true
+    end
+
+    -- Following the player means this window is the minimap.
+    if map.CurOpts and map.CurOpts.NXPlyrFollow then
+        return false
+    end
+
+    -- Detail / minimap tiles are the fog-of-war view. Selecting on hover
+    -- here is exactly the transition that rebuilds the full zone art.
+    local detailScale = map.LOpts and map.LOpts.NXDetailScale or 4
+    if map.ScaleDraw and map.ScaleDraw > detailScale then
+        return false
+    end
+
+    return true
+end
+
+-- Map ID the renderer should draw. Hover only participates when the user is
+-- actually browsing the world map; otherwise the window keeps the player's
+-- displayable map (the same ID it uses while the cursor is outside it).
+function MapIDs:GetRenderMapAreaID()
+    local NxMap = nxMap()
+    local displayable = self:GetDisplayableMapForPlayer()
+    if NxMap and NxMap.MouseOver and NxMap.MouseIsOverMap
+        and self:CanSelectMapOnHover() then
+        return NxMap.MouseIsOverMap
+    end
+    return displayable
+end
+
 -- The map ID Carbonite considers "current" - prefers the open map's
 -- selection when the user is hovering it.
 function MapIDs:GetCurrentMapAreaID()
@@ -477,6 +521,8 @@ local function rewireLegacy()
     NxMap.GetPlayerWorldMapID = function(_) return MapIDs:GetPlayerWorldMapID() end
     NxMap.CanonicalizeMapID = function(_, mapID) return MapIDs:CanonicalizeMapID(mapID) end
     NxMap.GetCurrentMapAreaID = function(_) return MapIDs:GetCurrentMapAreaID() end
+    NxMap.GetRenderMapAreaID  = function(_) return MapIDs:GetRenderMapAreaID() end
+    NxMap.CanSelectMapOnHover = function(_) return MapIDs:CanSelectMapOnHover() end
     NxMap.GetCurrentMapId     = function(_) return MapIDs:GetCurrentMapId() end
     NxMap.IdToContZone        = function(_, mapID) return MapIDs:IdToContZone(mapID) end
     NxMap.IsNormalMap         = function(_, mapID) return MapIDs:IsNormalMap(mapID) end

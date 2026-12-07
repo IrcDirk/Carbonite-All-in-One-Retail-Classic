@@ -2088,7 +2088,7 @@ function Nx.Map:UpdateWorldMap()
         if isZooming or self.Scrolling or isInstanceMap then
             self.Arch:Hide()
         elseif Nx.db.char.Map.ShowArchBlobs then
-            local digSites = C_ResearchInfo.GetDigSitesForMap(Nx.Map:GetCurrentMapAreaID());
+            local digSites = C_ResearchInfo.GetDigSitesForMap(self.MapId);
             for i, digSite in ipairs(digSites) do
                 self.Arch:DrawBlob(digSite.poiBlobID, true)
             end
@@ -2096,7 +2096,7 @@ function Nx.Map:UpdateWorldMap()
             self.Arch:SetFrameLevel(self.Level)
             self.Arch:SetFillAlpha(255 * self.ArchAlpha)
             self.Arch:SetBorderAlpha(255 * self.ArchAlpha)
-            self.Arch:SetMapID(Nx.Map:GetCurrentMapAreaID())
+            self.Arch:SetMapID(self.MapId)
             self.Arch:Show()
         else
             self.Arch:Hide()
@@ -2160,7 +2160,7 @@ function Nx.Map:UpdateWorldMap()
                 self.QuestWin:SetFrameLevel(self.Level)
                 self.QuestWin:SetFillAlpha(255 * self.QuestAlpha)
                 self.QuestWin:SetBorderAlpha(255 * self.QuestAlpha)
-                self.QuestWin:SetMapID(Nx.Map:GetCurrentMapAreaID())
+                self.QuestWin:SetMapID(self.MapId)
                 self.QuestWin:Show()
                 -- Anchor AFTER Show — on retail the QuestPOIFrame
                 -- repositions itself during Show/SetMapID; running
@@ -5604,9 +5604,22 @@ function Nx.Map.OnUpdate(this, elapsed)
         winx = nil
     end
 
+    local wasMouseOver = map.MouseIsOver
     map.MouseIsOver = winx
     Nx.Map.MouseOver = winx ~= nil
 
+    -- Follow / auto-scale is suspended below while the pointer owns the
+    -- map. Stop any in-flight Move() animation as well. Otherwise ScaleDraw
+    -- keeps travelling after the suspension and can cross NXDetailScale,
+    -- switching between detail/minimap tiles and full zone art (and
+    -- reloading overlays) the moment the pointer enters.
+    if winx and not wasMouseOver and map.ScaleDraw and map.ScaleDraw > 0 then
+        map.Scale = map.ScaleDraw
+        map.RealScale = map.ScaleDraw
+        map.MapPosX = map.MapPosXDraw
+        map.MapPosY = map.MapPosYDraw
+        map.StepTime = 0
+    end
 
     -- Scroll map with mouse
 
@@ -5711,9 +5724,19 @@ function Nx.Map.OnUpdate(this, elapsed)
 
             local wx, wy = map:FramePosToWorldPos (winx, winy)
             if not menuOpened then
---                local tm = GetTime()
-                map:CheckWorldHotspots (wx, wy)
---                Nx.prt ("CheckWorldHotspots Time %s", GetTime() - tm)
+                -- Hover selection only changes when the world point under
+                -- the cursor (or the displayed map) changes. Re-scanning the
+                -- full hotspot table on every update is wasted work, and on
+                -- a following map the cursor point does not change at all.
+                local hoverMapId = map.MapId or 0
+                local lastWX, lastWY = map.NxHoverWX, map.NxHoverWY
+                if map.NxHoverMapId ~= hoverMapId or not lastWX
+                        or abs (wx - lastWX) > .01
+                        or abs (wy - lastWY) > .01 then
+                    map.NxHoverMapId = hoverMapId
+                    map.NxHoverWX, map.NxHoverWY = wx, wy
+                    map:CheckWorldHotspots (wx, wy)
+                end
             end
 
             local x, y = map:GetZonePos (Nx.Map.RMapId, wx, wy)
@@ -5792,6 +5815,14 @@ function Nx.Map.OnUpdate(this, elapsed)
 --            map.TooltipType = 0
 --            GameTooltip:Hide()
 --        end
+
+        -- Force a fresh hotspot scan next time the pointer enters or the
+        -- cursor is otherwise repositioned over the map. Also drop the last
+        -- hovered map so a stale hotspot cannot select a map on re-entry.
+        map.NxHoverMapId = nil
+        map.NxHoverWX = nil
+        map.NxHoverWY = nil
+        Nx.Map.MouseIsOverMap = nil
 
         if not map.Scrolling and not menuOpened then
 
@@ -5877,7 +5908,17 @@ function Nx.Map.OnUpdate(this, elapsed)
         end
 
         local over = winx and not Nx.Util_IsMouseOver (map.ToolBar.Frm)
-        map:SetLocationTip (over and not menuOpened and map.WorldHotspotTipStr and (map.WorldHotspotTipStr .. tip))
+        local locTip = over and not menuOpened and map.WorldHotspotTipStr
+            and (map.WorldHotspotTipStr .. tip)
+        -- SetLocationTip re-measures every line and resizes the tooltip
+        -- frame. The text is usually identical between updates (the map is
+        -- stationary while the cursor is over it), so skip the reflow.
+        local locTipShown = map.LocTipFrm and map.LocTipFrm:IsShown()
+        if locTip ~= map.LastLocationTip
+                or (locTip and not locTipShown) then
+            map.LastLocationTip = locTip
+            map:SetLocationTip (locTip)
+        end
     end
 
     if map.Win:IsSizeMax() then
@@ -6220,8 +6261,12 @@ function Nx.Map:Update (elapsed)
     self:MouseEnable (self.Win:IsSizeMax())
 
     -- Resolve the visible map once so texture loading and zone geometry use
-    -- the same map throughout this render pass.
-    local mapId = Nx.Map:GetCurrentMapAreaID()
+    -- the same map throughout this render pass. Mouse-over only selects a
+    -- different map when the user is browsing a world map; on the following
+    -- minimap it must not trigger a full zone-art/overlay rebuild.
+    local mapId = Nx.Map.GetRenderMapAreaID
+        and Nx.Map:GetRenderMapAreaID()
+        or Nx.Map:GetCurrentMapAreaID()
     self:UpdateWorld(mapId)
 
     if debugProfile then
@@ -6516,7 +6561,7 @@ function Nx.Map:Update (elapsed)
 
         local x, y = self:GetWorldPos (Nx.Map.UpdateMapID, 0, 0)
         local lvl = max (Nx.Map:GetCurrentMapDungeonLevel(), 1)        -- 0 if no level
-        if Nx.Map:GetCurrentMapAreaID() == 520 then
+        if Nx.Map.UpdateMapID == 520 then
             if Nx.Map:GetCurrentMapDungeonLevel() == 0 then
                 lvl = 1
             else
@@ -7925,7 +7970,7 @@ function Nx.Map:ScanContinents()
 
     --local oldZone = GetCurrentMapZone()
     local mapLvl = Nx.Map:GetCurrentMapDungeonLevel()
-    local isMicroDungeon = Nx.Map:IsMicroDungeon(Nx.Map:GetCurrentMapAreaID())
+    local isMicroDungeon = Nx.Map:IsMicroDungeon(Nx.Map.UpdateMapID)
 
 --    Nx.prt ("ScanContinents cont zone, %s %s", oldCont, oldZone)
 
@@ -9318,7 +9363,9 @@ end
 
 function Nx.Map:ApplyWorldHotspot(spot, instanceOverlay)
     if not spot then return end
-    if spot.MapId ~= self:GetCurrentMapId() then
+    local selectable = not self.CanSelectMapOnHover
+        or self:CanSelectMapOnHover()
+    if selectable and spot.MapId ~= self:GetCurrentMapId() then
         Nx.Map:SetCurrentMap(spot.MapId)
     end
     Nx.Map.MouseIsOverMap = spot.MapId
@@ -10074,7 +10121,7 @@ end
 
 function Nx.Map:UpdateOverlay (mapId, bright, noUnexplored)
     if self:UsesModernInstanceCanvas(self.MapId) and self:GetInstanceMapCanvas() then return end
-    if(mapId == 0) then mapId = Nx.Map:GetCurrentMapAreaID(); end
+    if(mapId == 0) then mapId = self.MapId; end
     if (mapId == nil or mapId == -1) then
         return
     end
