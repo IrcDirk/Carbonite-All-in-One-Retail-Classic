@@ -1,5 +1,11 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-07 — Classic Era bank transfer refresh (R2)
+
+- Invalidate the quest catalog and schedule a normal quest-log refresh when a resolved collection item changes in bags or bank.
+- Display current inventory totals for verified item IDs even while quest objective text is stale; preserve native completion and tracking state.
+- Coalesce inventory events and avoid unnecessary rescans when counts are unchanged.
+
 ## 2026-12-07 — Classic Era bank-aware collection display
 
 - Show bank-inclusive collection totals with a banked-item annotation in the Watch and Quest Log when the objective item can be resolved and the carried count matches the live quest objective.

@@ -43,6 +43,13 @@ function Quest:FormatBankAwareObjective(questID, objectiveIndex, text, kind)
 
     local ids = eraItemIDs[questID]
     local itemID = ids and ids[objectiveIndex]
+    local rows = bankDisplays[questID]
+    local previous = rows and rows[objectiveIndex]
+    local verified = itemID ~= nil
+    if not itemID and previous and previous.name == name
+        and previous.required == required then
+        itemID, verified = previous.id, true
+    end
     if not itemID then
         -- The client has no objective item-ID field in Era. Accept only an
         -- exact localized cache match, never a fuzzy search or a guessed ID.
@@ -59,20 +66,30 @@ function Quest:FormatBankAwareObjective(questID, objectiveIndex, text, kind)
     local bags = C_Item.GetItemCount(itemID, false)
     local total = C_Item.GetItemCount(itemID, true)
     if type(bags) ~= "number" or type(total) ~= "number"
-        or bags ~= carried or total < bags then return text end
+        or bags < 0 or total < bags or (not verified and bags ~= carried) then
+        return text
+    end
 
-    -- Store only resolved active objective IDs, not inventory contents.
-    local rows = bankDisplays[questID] or {}
+    -- After an ID is verified, inventory changes are authoritative for the
+    -- display count even if the quest API still carries the pre-transfer text.
+    -- Completion and tracking continue to use native quest state.
+    rows = rows or {}
     bankDisplays[questID] = rows
-    rows[objectiveIndex] = { id = itemID, banked = total - bags }
+    rows[objectiveIndex] = {
+        id = itemID, name = name, required = required, bags = bags, total = total,
+    }
     local banked = total - bags
-    if banked <= 0 then return text end
+    if banked <= 0 then
+        if bags == carried then return text end
+        return string.format("%s: %d/%d", name, math.min(bags, required), required)
+    end
     return string.format("%s: %d/%d (%s)", name, math.min(total, required),
         required, string.format(L["%d banked"], banked))
 end
 
 -- Bank moves can change the display without changing the quest log.
--- Coalesce events and repaint only when a known bank count actually changes.
+-- Coalesce events and refresh the quest snapshot plus visible displays when
+-- a resolved item's carried or combined count actually changes.
 if Nx.isClassicEra and not Nx.isCamelot and CreateFrame then
     local frame = CreateFrame("Frame")
     local pending = false
@@ -91,18 +108,22 @@ if Nx.isClassicEra and not Nx.isCamelot and CreateFrame then
                         local bags = C_Item.GetItemCount(row.id, false)
                         local total = C_Item.GetItemCount(row.id, true)
                         if type(bags) == "number" and type(total) == "number"
-                            and total >= bags and row.banked ~= total - bags then
-                            row.banked = total - bags
+                            and bags >= 0 and total >= bags
+                            and (row.bags ~= bags or row.total ~= total) then
+                            row.bags, row.total = bags, total
                             changed = true
                         end
                     end
                 end
             end
             if changed then
+                -- Mark the catalog dirty before the normal quest refresh.
+                -- Merely repainting previously reused a stale objective count.
+                Catalog:ScheduleRefresh("classic-era-item-inventory", true)
                 local watch, list = Quest.Watch, Quest.List
                 if watch and watch.List then watch.ForceListRefresh = true end
-                if list and list.List and list.Win and list.Win:IsShown() then
-                    list:Update()
+                if list and list.List and list.Refresh then
+                    list:Refresh("CLASSIC_ERA_ITEM_INVENTORY")
                 elseif watch and watch.List then
                     watch:Update()
                 end
@@ -110,7 +131,7 @@ if Nx.isClassicEra and not Nx.isCamelot and CreateFrame then
         end)
     end)
     -- Optional events differ by client build; an absent event cannot abort init.
-    for _, event in ipairs({"BAG_UPDATE_DELAYED", "PLAYERBANKSLOTS_CHANGED",
+    for _, event in ipairs({"BAG_UPDATE", "BAG_UPDATE_DELAYED", "PLAYERBANKSLOTS_CHANGED",
         "BANKFRAME_OPENED", "BANKFRAME_CLOSED"}) do
         pcall(frame.RegisterEvent, frame, event)
     end

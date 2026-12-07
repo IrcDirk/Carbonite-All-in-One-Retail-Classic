@@ -1816,6 +1816,7 @@ local QuestListRefreshAt
 function Nx.Quest.List:Refresh(event)
     local delay
     if event == "QUEST_LOG_UPDATE"
+            or event == "CLASSIC_ERA_ITEM_INVENTORY"
             or event == "QUEST_WATCH_UPDATE"
             or event == "UNIT_QUEST_LOG_CHANGED"
             or event == "WORLD_QUEST_COMPLETED_BY_SPELL" then
