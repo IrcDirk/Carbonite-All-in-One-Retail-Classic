@@ -58,6 +58,20 @@ local function unpackRect(map, chunk, size)
         tonumber(chunk:sub(10, 12), 16) * 100 / 4095
 end
 
+local function describe(map, mapID)
+    local name = map:IdToName(mapID)
+    local MapIDs = Carbonite.Modules.Map.MapIDs
+    if not MapIDs or not MapIDs.GetZoneDescription then return name end
+    local color, desc = MapIDs:GetZoneDescription(mapID)
+    local info = map.MapWorldInfo and map.MapWorldInfo[mapID]
+    local cname = info and finite(info.Cont) and map.GetWorldContinentInfo
+        and map:GetWorldContinentInfo(info.Cont)
+    if cname then
+        return ("%s, %s%s (%s)"):format(cname, color, name, desc)
+    end
+    return ("%s%s (%s)"):format(color, name, desc)
+end
+
 function Hotspots:Record(map, mapID, tip)
     if not finite(mapID) or mapID <= 0 then return end
     self.byMap = self.byMap or {}
@@ -69,7 +83,7 @@ function Hotspots:Record(map, mapID, tip)
     record = {
         spots = {}, city = info.City or info.StartZone or false,
         fallback = loc == nil, disabled = loc == "",
-        spot = {MapId = mapID, mapID = mapID, NxTipBase = tip or map:IdToName(mapID)},
+        spot = {MapId = mapID, mapID = mapID, NxTipBase = tip or describe(map, mapID)},
     }
     self.byMap[mapID] = record
     return record
@@ -169,7 +183,7 @@ function Hotspots:Find(map, wx, wy, quad)
         local spot = map._hoverInstanceSpot
         if not spot or spot.MapId ~= map.InstMapId then
             spot = {MapId = map.InstMapId, mapID = map.InstMapId,
-                NxTipBase = map:IdToName(map.InstMapId)}
+                NxTipBase = describe(map, map.InstMapId)}
             map._hoverInstanceSpot = spot
         end
         spot.WX1, spot.WY1 = map.InstMapWX1, map.InstMapWY1

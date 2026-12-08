@@ -1038,6 +1038,8 @@ end
 
 local EMPTY = {}
 local AREA_OPTS = {}
+local ICON_DIRTY_QUIET   = 0.3   -- PERF FIX: coalesce bursts of quest events
+local ICON_DIRTY_MAXWAIT = 1.5
 
 function Nx.Quest:UpdateIcons (map)
     if not Nx.QInit then
@@ -1101,16 +1103,14 @@ function Nx.Quest:UpdateIcons (map)
     local activeQID = (C_SuperTrack and C_SuperTrack.GetSuperTrackedQuestID
         and C_SuperTrack.GetSuperTrackedQuestID()) or 0
     if activeQID == 0 then activeQID = Nx.Quest.ActiveQID or 0 end
-    local hoverCur  = Quest.IconHoverCur
-    local hoverObjI = Quest.IconHoverObjI or 0
     local trackSig = 0
     for id, m in pairs(Quest.Tracking or EMPTY) do
         trackSig = (trackSig * 31 + (tonumber(id) or 0) + (tonumber(m) or 0)) % 2147483629
     end
     local qprof = Nx.qdb.profile.Quest
-    local safety = math.floor(GetTime() / 10)
+    local safety = math.floor(GetTime() / 60)   -- PERF FIX: was 10 s (50 ms rebuild + ~3 MB garbage each time)
     local fp = (map.MapId or 0) .. "|" .. activeQID .. "|"
-            .. (hoverCur and hoverCur.QId or 0) .. "|" .. hoverObjI
+            .. "h"   -- PERF FIX: hover recolors in place (ApplyAreaHover)
             .. "|" .. safety .. "|" .. (instanceIconContext and 1 or 0)
             .. "|" .. (isMinimizedMap and 1 or 0)
             .. "|" .. trackSig .. "|" .. (Quest.CurQ and #Quest.CurQ or 0)
@@ -1125,9 +1125,32 @@ function Nx.Quest:UpdateIcons (map)
     -- HideExtraIcons silently hid them. Player saw it as every retail
     -- world-quest pin blinking at ~2 Hz (the dirty-frame cadence).
     -- Run the per-quest walk only when dirty; always run the WQ block.
-    local _walkDirty = (self._lastIconFP ~= fp) or self._iconDirty
+    -- PERF FIX (local patch): quest events (QUEST_LOG_UPDATE, QUEST_POI_UPDATE,
+    -- objective progress...) set _iconDirty several times within ~0.5 s for a
+    -- single "Objective: 1/8" update. Each set used to trigger its own full
+    -- rebuild (~50 ms + ~3 MB garbage each, 3-4 in a row = visible hitch).
+    -- Coalesce them: consume the flag into a timestamp and rebuild once the
+    -- events have been quiet for ICON_DIRTY_QUIET seconds (or at most
+    -- ICON_DIRTY_MAXWAIT after the first one). Fingerprint changes (map
+    -- switch, tracking/quest-count change...) still rebuild immediately.
+    local now = GetTime()
+    if self._iconDirty then
+        self._iconDirty = false
+        self._iconPendingAt = now
+        self._iconPendingFirst = self._iconPendingFirst or now
+    end
+    local fpChanged = self._lastIconFP ~= fp
+    local _walkDirty = fpChanged
+    if self._iconPendingAt and (fpChanged
+        or now - self._iconPendingAt >= ICON_DIRTY_QUIET
+        or now - self._iconPendingFirst >= ICON_DIRTY_MAXWAIT) then
+        _walkDirty = true
+    end
+    if _walkDirty then
+        self._iconPendingAt = nil
+        self._iconPendingFirst = nil
+    end
     self._lastIconFP = fp
-    self._iconDirty  = false
 
     if _walkDirty then
 
@@ -1140,6 +1163,7 @@ function Nx.Quest:UpdateIcons (map)
     if Nx.Quest.ClearProviderPins then
         Nx.Quest:ClearProviderPins()
     end
+    Quest._areaVCs = {}   -- PERF FIX: shared area color tables, recolored on hover
 
     local opts = self.GOpts
     local showWatchAreas = Nx.qdb.profile.Quest.MapShowWatchAreas
@@ -1668,12 +1692,25 @@ function Nx.Quest:UpdateIcons (map)
                                                 -- via SetColorTexture (pin.color path when
                                                 -- areaTex is nil).
                                                 if not areaVC then
-                                                    if hover then
-                                                        areaVC = { hovR, hovG, hovB, tonumber(hovA) or 1 }
-                                                    elseif tracking then
-                                                        areaVC = { trkR, trkG, trkB, tonumber(trkA) or 1 }
+                                                    -- PERF FIX: build the normal/tracking color and
+                                                    -- register the table; hover is applied by
+                                                    -- mutating it in place (ApplyAreaHover) instead
+                                                    -- of rebuilding every quest pin.
+                                                    local br, bg, bb, ba
+                                                    if tracking then
+                                                        br, bg, bb, ba = trkR, trkG, trkB, tonumber(trkA) or 1
                                                     else
-                                                        areaVC = { r, g, b, tonumber(col[4]) or 1 }
+                                                        br, bg, bb, ba = r, g, b, tonumber(col[4]) or 1
+                                                    end
+                                                    areaVC = { br, bg, bb, ba }
+                                                    local reg = Quest._areaVCs
+                                                    if reg then
+                                                        reg[#reg + 1] = { cur = cur, n = n, vc = areaVC,
+                                                            base = { br, bg, bb, ba } }
+                                                    end
+                                                    if hover then
+                                                        areaVC[1], areaVC[2], areaVC[3], areaVC[4] =
+                                                            hovR, hovG, hovB, tonumber(hovA) or 1
                                                     end
                                                 end
                                                 local ao = AREA_OPTS
@@ -2074,20 +2111,75 @@ function Nx.Quest:UpdateIcons (map)
     end
 end
 
+-- PERF FIX (local patch): hovering quest areas used to force a full
+-- UpdateIcons rebuild (ClearProviderPins + re-walk of every quest and
+-- every objective location string) on EVERY OnEnter and OnLeave. Quest
+-- areas are drawn as many small adjacent span rectangles, so moving the
+-- mouse across one area fired leave/enter pairs constantly and rebuilt
+-- the whole quest overlay several times per second -> heavy stutter that
+-- grows with the number of quests on the map.
+-- Hover is no longer part of the UpdateIcons fingerprint. Area pins keep
+-- references to shared color tables (Quest._areaVCs); ApplyAreaHover
+-- recolors them in place and the renderer shows it on its next stamp.
+-- We therefore:
+--   * only touch hover state when the hovered quest/objective changes,
+--   * never set _iconDirty from hover handlers,
+--   * delay clearing the hover on leave, so crossing the gap between two
+--     rectangles of the same area does not toggle hover off and on.
+local HOVER_CLEAR_DELAY = 0.15
+local hoverLeaveToken = 0
+
 function Nx.Quest:IconOnEnter (frm)
 
     local i = frm.NXType - 9000
     local cur = frm.NXData
 
-    self.IconHoverCur = cur
-    self.IconHoverObjI = i
-    self._iconDirty = true   -- area-pin hover color redraws next tick
+    hoverLeaveToken = hoverLeaveToken + 1   -- cancel a pending clear
+
+    if self.IconHoverCur ~= cur or self.IconHoverObjI ~= i then
+        self.IconHoverCur = cur
+        self.IconHoverObjI = i
+        self:ApplyAreaHover()
+    end
+end
+
+-- Recolor the registered area color tables for the current hover target.
+-- Pins reference these tables, so the renderer picks the new color up on
+-- its next stamp without a provider rebuild.
+function Nx.Quest:ApplyAreaHover()
+    local reg = self._areaVCs
+    if not reg then return end
+    local hc, hi = self.IconHoverCur, self.IconHoverObjI
+    local C = self.Cols or {}
+    local hovR, hovG, hovB = C["hovR"], C["hovG"], C["hovB"]
+    local hovA = tonumber(C["hovA"]) or 1
+    for i = 1, #reg do
+        local e = reg[i]
+        local vc = e.vc
+        if hc and hovR and e.cur == hc and e.n == hi then
+            vc[1], vc[2], vc[3], vc[4] = hovR, hovG, hovB, hovA
+        else
+            local b = e.base
+            vc[1], vc[2], vc[3], vc[4] = b[1], b[2], b[3], b[4]
+        end
+    end
 end
 
 function Nx.Quest:IconOnLeave (frm)
 
-    self.IconHoverCur = nil
-    self._iconDirty = true
+    hoverLeaveToken = hoverLeaveToken + 1
+    local token = hoverLeaveToken
+    if C_Timer and C_Timer.After then
+        C_Timer.After (HOVER_CLEAR_DELAY, function()
+            if token == hoverLeaveToken and Nx.Quest.IconHoverCur then
+                Nx.Quest.IconHoverCur = nil
+                Nx.Quest:ApplyAreaHover()
+            end
+        end)
+    else
+        self.IconHoverCur = nil
+        self:ApplyAreaHover()
+    end
 end
 
 function Nx.Quest:IconOnMouseDown (frm)

@@ -53,6 +53,50 @@ local m_sin, m_cos, m_rad = math.sin, math.cos, math.rad
 -- Extended tooltip library for enhanced tooltips
 local ExtToolTip = LibStub('LibQTip-1.0RS')
 
+local function BGFlagNumber(value)
+    if issecretvalue and issecretvalue(value) then return nil end
+    if type(value) ~= "number" then return nil end
+    return value
+end
+
+local function GetBattlegroundFlagCount()
+    local getCount = _G.GetNumBattlefieldFlagPositions
+    if type(getCount) ~= "function" then return 0 end
+    local ok, count = pcall(getCount)
+    count = ok and BGFlagNumber(count) or nil
+    if not count or count < 0 then return 0 end
+    return math.floor(count)
+end
+
+local function GetBattlegroundFlagPosition(index, mapID)
+    local ok, x, y, texture = false
+    local getter = C_PvP and C_PvP.GetBattlefieldFlagPosition
+    if type(getter) == "function" then
+        ok, x, y, texture = pcall(getter, index, mapID)
+    end
+    if (not ok or (x == nil and y == nil and texture == nil))
+        and type(_G.GetBattlefieldFlagPosition) == "function" then
+        ok, x, y, texture = pcall(_G.GetBattlefieldFlagPosition, index)
+    end
+    if not ok then return nil end
+    if issecretvalue and issecretvalue(texture) then texture = nil end
+    return BGFlagNumber(x), BGFlagNumber(y), texture
+end
+
+local function SetBattlegroundFlagTexture(region, texture)
+    if not region or not region.SetTexture or texture == nil then return end
+    if issecretvalue and issecretvalue(texture) then return end
+    if type(texture) == "string" then
+        if texture:find("\\", 1, true) then
+            region:SetTexture(texture)
+        else
+            region:SetTexture("Interface\\WorldStateFrame\\" .. texture)
+        end
+    elseif type(texture) == "number" then
+        region:SetTexture(texture)
+    end
+end
+
 -------------------------------------------------------------------------------
 -- Relocation note
 -------------------------------------------------------------------------------
@@ -2231,7 +2275,7 @@ function Nx.Map:SetWorldMapIcons (scale)
             f:SetScale (scale)
         end
     end
-    local flags = GetNumBattlefieldFlagPositions()
+    local flags = GetBattlegroundFlagCount()
     for n = 1, flags do
         local f = _G["WorldMapFlag" .. n]
         if f then
@@ -5874,18 +5918,19 @@ function Nx.Map.OnUpdate(this, elapsed)
 
     --
 
-    if Nx.Tick % 3 == 0 then    -- Do less often, since tip makes garbage
+    local tip = format (" %s", cursorLocStr)
+    if map.Debug and winx then
+        local x, y = map:FramePosToWorldPos (winx, winy)
+        tip = tip .. format ("\n|cffc080a0%.2f WXY %6.2f %6.2f PXY %6.2f %6.2f", map.Scale, x, y, map.PlyrX, map.PlyrY)
+        map.DebugWX = x
+        map.DebugWY = y
+    end
 
-        local tip = format (" %s", cursorLocStr)
-        if map.Debug and winx then
-            local x, y = map:FramePosToWorldPos (winx, winy)
-            tip = tip .. format ("\n|cffc080a0%.2f WXY %6.2f %6.2f PXY %6.2f %6.2f", map.Scale, x, y, map.PlyrX, map.PlyrY)
-            map.DebugWX = x
-            map.DebugWY = y
-        end
-
-        local over = winx and not Nx.Util_IsMouseOver (map.ToolBar.Frm)
-        map:SetLocationTip (over and not menuOpened and map.WorldHotspotTipStr and (map.WorldHotspotTipStr .. tip))
+    local over = winx and not Nx.Util_IsMouseOver (map.ToolBar.Frm)
+    local locTip = over and not menuOpened and map.WorldHotspotTipStr and (map.WorldHotspotTipStr .. tip)
+    if locTip ~= map.LastLocationTip or (locTip and not map.LocTipFrm:IsShown()) then
+        map.LastLocationTip = locTip
+        map:SetLocationTip (locTip)
     end
 
     if map.Win:IsSizeMax() then
@@ -6922,16 +6967,17 @@ function Nx.Map:Update (elapsed)
 
     -- map BG Flags
 
-    if GetNumBattlefieldFlagPositions() > 0 then
-        for fpn = 1, GetNumBattlefieldFlagPositions() do
-            local fpX, fpY, flagIcon = GetBattlefieldFlagPosition(fpn)
-            if fpX and fpY and flagIcon then
+    local flagNum = GetBattlegroundFlagCount()
+    if flagNum > 0 then
+        for fpn = 1, flagNum do
+            local fpX, fpY, flagTexture = GetBattlegroundFlagPosition(fpn, self.MapId)
+            if fpX and fpY and flagTexture then
                 local ficon = self:GetIcon(3)
                 fpX = fpX * 100
                 fpY = fpY * 100
                 fpX, fpY = self:GetWorldPos (self.MapId, fpX, fpY)
                 self:ClipFrameWChop(ficon, fpX, fpY, 32 * self.ScaleDraw, 32 * self.ScaleDraw)
-                ficon.texture:SetTexture("Interface\\WorldStateFrame\\" .. flagIcon)
+                SetBattlegroundFlagTexture(ficon.texture, flagTexture)
             end
         end
     end
@@ -7659,17 +7705,17 @@ function Nx.Map:Update (elapsed)
     -- Battlefield flags
 
     local fX, fY, fToken
-    local flagNum = GetNumBattlefieldFlagPositions()
+    local flagNum = GetBattlegroundFlagCount()
 
     for i = 1, flagNum do
 
-        fX, fY, fToken = GetBattlefieldFlagPosition (i)
+        fX, fY, fToken = GetBattlegroundFlagPosition (i, self.MapId)
 
-        if fX ~= 0 or fY ~= 0 then
+        if fX and fY and fToken and (fX ~= 0 or fY ~= 0) then
 
             local f = self:GetIconNI()
-            f.texture:SetTexture (fToken)
-            self:ClipFrameZ (f, (fX or 0) * 100, (fY or 0) * 100, 36, 36, 0)
+            SetBattlegroundFlagTexture (f.texture, fToken)
+            self:ClipFrameZ (f, fX * 100, fY * 100, 36, 36, 0)
         end
     end
 
@@ -11165,6 +11211,10 @@ function Nx.Map:ResetVertexOffsets (frm)
     end
     frm.Nx3DTexName = nil
     frm.Nx3D = nil
+    if frm.Nx3DHit then
+        frm:SetHitRectInsets (0, 0, 0, 0)
+        frm.Nx3DHit = nil
+    end
 end
 
 -- Inverse of Project3D: projected clip-area coords -> flat map coords.
@@ -11483,6 +11533,16 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     frm:SetPoint ("TOPLEFT", minX, -minY - self.TitleH)
     frm:SetWidth (fw)
     frm:SetHeight (fh)
+
+    local il, ir = max (0, -minX), max (0, maxX - self.MapW)
+    local it, ib = max (0, -minY), max (0, maxY - self.MapH)
+    if il > 0 or ir > 0 or it > 0 or ib > 0 then
+        frm:SetHitRectInsets (il, ir, it, ib)
+        frm.Nx3DHit = true
+    elseif frm.Nx3DHit then
+        frm:SetHitRectInsets (0, 0, 0, 0)
+        frm.Nx3DHit = nil
+    end
 
     if not frm.Nx3D then
         frm.Nx3D = true
@@ -12166,6 +12226,10 @@ function Nx.Map:GetIcon (levelAdd)
     end
 
     f:EnableMouse (self.MouseEnabled ~= false)
+    if f.Nx3DHit then
+        f:SetHitRectInsets (0, 0, 0, 0)
+        f.Nx3DHit = nil
+    end
     f:SetFrameLevel (self.Level + (levelAdd or 0))
 
     f.texture:SetVertexColor (1, 1, 1, 1)
@@ -12505,6 +12569,11 @@ function Nx.Map:GetIconStatic (levelAdd)
         lbl:SetShadowColor(0, 0, 0, 1)
         lbl:SetShadowOffset(1, -1)
         lbl:Hide()
+    end
+
+    if f.Nx3DHit then
+        f:SetHitRectInsets (0, 0, 0, 0)
+        f.Nx3DHit = nil
     end
 
     -- A pooled frame may have represented a gathering location above the

@@ -4053,10 +4053,14 @@ function Nx.Window:OnUpdate (elapsed)
 
     if (x or win.Sizing) and secureOk then
 
-        win:Adjust()
+        if not win.NxHovered or win.MovSizing or win.Sizing then
+            win.NxHovered = true
+            win:Adjust()
+        end
         win.BackgndFadeTarget = win.BackgndFadeIn
     else
 
+        win.NxHovered = nil
         win.BackgndFadeTarget = win.BackgndFadeOut
     end
 
