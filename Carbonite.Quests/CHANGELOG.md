@@ -1,5 +1,58 @@
 # Carbonite Quests Project Changelog
 
+## 2026-12-07 — Classic Era bank transfer refresh (R2)
+
+- Invalidate the quest catalog and schedule a normal quest-log refresh when a resolved collection item changes in bags or bank.
+- Display current inventory totals for verified item IDs even while quest objective text is stale; preserve native completion and tracking state.
+- Coalesce inventory events and avoid unnecessary rescans when counts are unchanged.
+
+## 2026-12-07 — Classic Era bank-aware collection display
+
+- Show bank-inclusive collection totals with a banked-item annotation in the Watch and Quest Log when the objective item can be resolved and the carried count matches the live quest objective.
+- Retain Blizzard completion, colors and tracking state. Refresh display on relevant inventory changes; skip unresolved items. Supersedes the earlier item-objective source-priority experiment.
+
+## 2026-12-07 — Classic Era watch item cooldown
+
+- Refresh visible quest-use item cooldowns independently of quest-log changes, including bag-backed quest items.
+- Preserve secure item-use bindings and only update cooldown graphics when the timing changes. Other client paths and R4 XP behavior remain unchanged.
+
+## 2026-12-07 — Quest Watch XP appearance (R4)
+
+- Hide inline quest XP in the Watch by default to reduce visual clutter. Add a profile preference in Watch Appearance and Quest Watch options to show it again.
+- Refresh the Watch when toggled; keep XP visible in existing watch tooltips, Quest Log, Database and World Quest displays where supported.
+- Retain R3 per-quest Classic Era XP caching and Forever calculations without changes.
+
+## 2026-12-07 — Classic Era per-quest XP hotfix (R3)
+
+- Capture Era rewards while each verified quest is selected during the existing quest-log scan; reuse quest-ID keyed values in the Watch, Quest Log and active Database rows.
+- Refresh the snapshot on normal quest-log updates and level-up; avoid stale level values and selection changes in watch rendering.
+- Preserve Forever XP estimates and the R2 event compatibility fix.
+
+## 2026-12-06 — Classic Era XP initialization hotfix (R2)
+
+- Remove the unsupported Classic Era QUEST_DATA_LOAD_RESULT registration that interrupted quest initialization and left watch/map controls uncreated.
+- Retain live XP, level-up and normal quest-log refreshes; preserve Forever event registration and estimates.
+
+## 2026-12-06 — Classic Era quest XP display
+
+- Enable live character-specific quest XP for accepted Classic Era quests in the Quest Log, Database and Watch window, including the watch tooltip.
+- Refresh on level-up and normal quest-log updates. Preserve Forever XP estimates and leave unavailable Classic Era rewards blank instead of applying the Forever scaling curve.
+- Preserve quest data, tracking, existing layouts and bundled libraries.
+
+## 2026-12-03 — Forever quest XP and pickup levels
+
+- Show the character's turn-in XP in the Quest Log, Database and Watch window. The watch icon tooltip also shows the reward.
+- Use Forever's quest-ID reward total for accepted quests and inspected database quests when available. Opening the Database computes estimates locally for other entries. Selecting a quest requests its details.
+- Mark level-based previews with `~`. Show the required pickup level when browsing below it and display zero XP at the character's effective cap or with XP gain disabled. Omit an unrecorded reward until data is available.
+- Refresh on player-level changes, XP gain changes and relevant quest-data notifications. Retain existing quest tags, tracking, sorting and watch buttons.
+- Recheck all 5,924 bundled quest IDs on the 1.60.1.70959 baseline. This follow-up updates 58 base rewards and 12 pickup levels. Uldaman Reagent Run (17) now stores 6,050 XP and The Defias Brotherhood (166) stores 6,200 XP.
+
+### Earlier bundled Forever data update
+
+The cumulative release includes the previous update to 4,534 quest records or name lookups, with 3,959 base reward changes, 666 minimum-level changes, localized quest names, corrected quest chains and location corrections. The level-adjusted display reads those shared values at runtime.
+
+Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected server-template fields and turn-in observations were compared to the supplied quest records and adapted for Carbonite. The review archive lists the individual sources. Forever entity data and traces come from [QuestieDB v1.1.10](https://github.com/Questie/QuestieDB/releases/tag/v1.1.10). Client tables and game content belong to Blizzard Entertainment.
+
 ## 2026-12-01 — Classic Era escort quest item
 
 - Show a usable Horn of Awakening button beside The Sleeper Has Awakened while the escort is active and the horn is in your bags, even when the quest log omits its special-item link.

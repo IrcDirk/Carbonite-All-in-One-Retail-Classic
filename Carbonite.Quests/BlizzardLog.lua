@@ -551,6 +551,7 @@ function Nx.Quest:RecordQuestsLog (validatedQuestCount)
     local header = "?"
 
     local index = #curq + 1
+    local eraXPLevel = Nx.isClassicEra and not Nx.isCamelot and UnitLevel("player")
 
     for qn = 1, qcnt do
         local title, level, groupCnt, isHeader, isCollapsed, isComplete, frequency, questID, startEvent, displayQuestID, isOnMap, hasLocalPOI, isTask, isBounty, isStory, isHidden = GetQuestLogTitle(qn)
@@ -580,6 +581,10 @@ function Nx.Quest:RecordQuestsLog (validatedQuestCount)
 
             local qId = questID
             local qLevel = level
+            local eraXP
+            if eraXPLevel and qId and qId > 0 and not isHidden then
+                eraXP = self:CaptureEraQuestXP(qId)
+            end
 
             --Nx.prt ("%d",GetQuestLogQuestType(qn)) -- Seeing what quest type function returns
             --Nx.prt("%s", qDesc)
@@ -616,6 +621,8 @@ function Nx.Quest:RecordQuestsLog (validatedQuestCount)
                         tostring(cur.Index), tostring(qn), tostring(cur.QId), tostring(qId), tostring(title or "?"))
                 end
                 cur.QId = qId
+                cur.EraXP = eraXP
+                cur.EraXPLevel = eraXPLevel or nil
                 cur.Header = header
                 cur.Title = title
                 cur.ObjText = qObj

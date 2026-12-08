@@ -443,3 +443,8 @@ L["Sort Order"] = true
 L["Map and Quest Givers"] = true
 
 L["Watch Appearance"] = true
+
+L["Show Quest Experience (XP)"] = true
+L["Show experience rewards in quest watch titles. Tooltips and the quest log are unaffected."] = true
+
+L["%d banked"] = true
