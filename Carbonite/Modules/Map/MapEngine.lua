@@ -3821,6 +3821,8 @@ function Nx.Map:MinimapDetachFrms()
         -- Find and own any minimap child windows
 
         local mmNames = self.AddonMinimapNames
+        local hbdp = LibStub and LibStub("HereBeDragons-Pins-2.0", true)
+        local hbdpPins = hbdp and hbdp.minimapPins
         local ch = { mm:GetChildren() }
 
         for n = 1, #ch do
@@ -3849,7 +3851,7 @@ function Nx.Map:MinimapDetachFrms()
 
                         local name = gsub (c:GetName() or "", "%d", "")
 
-                        if mmNames[name] then
+                        if mmNames[name] or (hbdpPins and hbdpPins[c]) then
 
                             if self.MMOwn then
                                 self.MMOwnedFrms[c] = 0
@@ -3861,8 +3863,14 @@ function Nx.Map:MinimapDetachFrms()
                             local excludeFrame = false
                             local excludeFrames = {'HandyNotesPin', 'QuestieFrame'}
 
-                            for k, exF in ipairs (excludeFrames) do
-                                if c:GetName() and Nx.strpos(c:GetName(), exF) then excludeFrame = true end
+                            if not c:IsObjectType ("Button") and not c:GetName() then
+                                excludeFrame = true
+                            end
+
+                            if not excludeFrame then
+                                for k, exF in ipairs (excludeFrames) do
+                                    if c:GetName() and Nx.strpos(c:GetName(), exF) then excludeFrame = true end
+                                end
                             end
 
                             if not excludeFrame then
@@ -16007,7 +16015,7 @@ function Nx.Map.Dock:MinimapOwnInit()
     local mm = _G["Minimap"]
 
     local mmOwnerNames = {
-        "NXMiniMapBut","GameTimeFrame","TimeManagerClockButton","MiniMapWorldMapButton","MiniMapMailFrame","MiniMapTracking","MiniMapVoiceChatFrame","QueueStatusMinimapButton","MiniMapInstanceDifficulty","GarrisonLandingPageMinimapButton","LFGMinimapFrame",
+        "NXMiniMapBut","GameTimeFrame","TimeManagerClockButton","MiniMapWorldMapButton","MiniMapMailFrame","MiniMapTracking","MiniMapVoiceChatFrame","QueueStatusMinimapButton","MiniMapInstanceDifficulty","GarrisonLandingPageMinimapButton","LFGMinimapFrame","ExpansionLandingPageMinimapButton","AddonCompartmentFrame",
     }
 
     local f = _G["MinimapBackdrop"]    -- Add so it gets ignored
@@ -16030,9 +16038,33 @@ function Nx.Map.Dock:MinimapOwnInit()
         end
     end
 
+    -- Retail 10.0+ moved Tracking, InstanceDifficulty, and Mail/Crafting indicators onto MinimapCluster
+    local mmc = _G["MinimapCluster"]
+    if mmc then
+        local clusterButtons = {
+            { frame = mmc.Tracking, show = true },
+            { frame = mmc.InstanceDifficulty },
+            { frame = mmc.IndicatorFrame },
+        }
+        for _, entry in ipairs (clusterButtons) do
+            local cf = entry.frame
+            if cf and not map.MMOwnedFrms[cf] then
+                map.MMOwnedFrms[cf] = 0
+                tinsert (self.MMFrms, cf)
+                cf:SetParent (self.Win.Frm)
+                if entry.show then
+                    cf:Show()
+                end
+            end
+        end
+    end
+
     -- Scan all frames
 
     local texnames = { ["Interface\\AddOns\\CT_Core\\Images\\minimapIcon"] = 1, }
+
+    local hbdp = LibStub and LibStub("HereBeDragons-Pins-2.0", true)
+    local hbdpPins = hbdp and hbdp.minimapPins
 
     local mapf = map.Frm
     local winf = self.Win.Frm
@@ -16045,7 +16077,9 @@ function Nx.Map.Dock:MinimapOwnInit()
         if not f:IsObjectType ("Model") then
 --        if f:IsShown() and not f:IsObjectType ("Model") then
 
-            if pcall(f.GetPoint, f) then
+            local isPin = (hbdpPins and hbdpPins[f]) or (not f:IsObjectType ("Button") and not f:GetName())
+
+            if not isPin and f ~= mmc and pcall(f.GetPoint, f) then
                 local pt, relTo = f:GetPoint()
                 if relTo == mm then
 
