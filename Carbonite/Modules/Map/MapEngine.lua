@@ -3185,7 +3185,7 @@ function Nx.Map:MinimapSyncPlayerArrowLayer()
         if strata and playerFrame:GetFrameStrata() ~= strata then
             playerFrame:SetFrameStrata(strata)
         end
-        playerFrame:SetFrameLevel(mm:GetFrameLevel() + 3)
+        playerFrame:SetFrameLevel(max(playerFrame:GetFrameLevel(), mm:GetFrameLevel() + 3))
         playerFrame.NxMinimapRaised = true
     end
 end
