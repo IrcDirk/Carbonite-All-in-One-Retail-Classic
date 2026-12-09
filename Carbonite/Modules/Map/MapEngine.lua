@@ -10520,6 +10520,33 @@ function Nx.Map:UpdateMiniFrames()
         end
         miniX, miniY = tx0, ty0
         blksX, blksY = tx1 - tx0 + 1, ty1 - ty0 + 1
+    elseif self.ScaleDraw > 0 and self.MapW > 0 and self.MapH > 0 then
+        local halfW = (self.MapW * 0.5) / self.ScaleDraw
+        local halfH = (self.MapH * 0.5) / self.ScaleDraw
+        local tx0 = floor ((self.MapPosXDraw - halfW - basex) / scale)
+        local tx1 = floor ((self.MapPosXDraw + halfW - basex) / scale)
+        local ty0 = floor ((self.MapPosYDraw - halfH - basey) / scale)
+        local ty1 = floor ((self.MapPosYDraw + halfH - basey) / scale)
+        local maxTiles = 1200
+        local cols = tx1 - tx0 + 1
+        local rows = ty1 - ty0 + 1
+        if cols > 0 and rows > 0 then
+            if cols * rows > maxTiles then
+                local aspect = cols / rows
+                local maxRows = max (1, floor (sqrt (maxTiles / aspect)))
+                local maxCols = max (1, floor (maxTiles / maxRows))
+                if cols > maxCols then
+                    local cut = floor ((cols - maxCols) / 2)
+                    tx0, tx1 = tx0 + cut, tx0 + cut + maxCols - 1
+                end
+                if rows > maxRows then
+                    local cut = floor ((rows - maxRows) / 2)
+                    ty0, ty1 = ty0 + cut, ty0 + cut + maxRows - 1
+                end
+            end
+            miniX, miniY = tx0, ty0
+            blksX, blksY = tx1 - tx0 + 1, ty1 - ty0 + 1
+        end
     end
     local need = blksX * blksY
     if #self.MiniFrms < need then
