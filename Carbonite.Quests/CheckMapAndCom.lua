@@ -367,9 +367,24 @@ function Nx.Quest:LinkChat (qId)
     ChatEdit_ActivateChat (box)
 
     if box then
-        local s = self.List:MakeDescLink (nil, qId, IsControlKeyDown())
-        if s then
-            box:Insert (s)
+        local isModernAPI = Nx.isRetail or Nx.isCamelot
+        local tryInsertQuestLink = (ChatFrameUtil and ChatFrameUtil.TryInsertQuestLinkForQuestID)
+            or ChatEdit_TryInsertQuestLinkForQuestID
+        if not (isModernAPI and not IsControlKeyDown()
+                and not Nx.qdb.profile.Quest.ShowLinkExtra
+                and tryInsertQuestLink
+                and type(qId) == "number" and qId > 0
+                and tryInsertQuestLink(qId)) then
+            local s = self.List:MakeDescLink (nil, qId, IsControlKeyDown())
+            if s then
+                if ChatFrameUtil and ChatFrameUtil.InsertLink then
+                    ChatFrameUtil.InsertLink(s)
+                elseif ChatEdit_InsertLink then
+                    ChatEdit_InsertLink(s)
+                else
+                    box:Insert (s)
+                end
+            end
         end
     else
 
