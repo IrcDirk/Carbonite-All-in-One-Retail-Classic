@@ -1448,9 +1448,25 @@ function Nx.Quest.List:OnListEvent (eventName, sel, val2, click)
                 local box = Nx:FindActiveChatFrameEditBox()
                 if box then
 
-                    local s = self:MakeDescLink (cur, id or qId, IsControlKeyDown())
-                    if s then
-                        box:Insert (s)
+                    local isModernAPI = Nx.isRetail or Nx.isCamelot
+                    local linkQId = (cur and cur.QId) or id or qId
+                    local tryInsertQuestLink = (ChatFrameUtil and ChatFrameUtil.TryInsertQuestLinkForQuestID)
+                        or ChatEdit_TryInsertQuestLinkForQuestID
+                    if not (isModernAPI and not IsControlKeyDown()
+                            and not Nx.qdb.profile.Quest.ShowLinkExtra
+                            and tryInsertQuestLink
+                            and type(linkQId) == "number" and linkQId > 0
+                            and tryInsertQuestLink(linkQId)) then
+                        local s = self:MakeDescLink (cur, id or qId, IsControlKeyDown())
+                        if s then
+                            if ChatFrameUtil and ChatFrameUtil.InsertLink then
+                                ChatFrameUtil.InsertLink(s)
+                            elseif ChatEdit_InsertLink then
+                                ChatEdit_InsertLink(s)
+                            else
+                                box:Insert (s)
+                            end
+                        end
                     end
 
                 else
@@ -1749,14 +1765,22 @@ function Nx.Quest.List:MakeDescLink (cur, id, debug)
     end
 
     -- Try to get the proper quest link from WoW API
+    local isModernAPI = Nx.isRetail or Nx.isCamelot
     local questLink
-    local questLogIndex = GetQuestLogIndexByID(qId)
-    if questLogIndex and questLogIndex > 0 and GetQuestLink then
-        questLink = GetQuestLink(questLogIndex)
+    if GetQuestLink then
+        if isModernAPI then
+            questLink = GetQuestLink(qId)
+        else
+            local questLogIndex = GetQuestLogIndexByID(qId)
+            if questLogIndex and questLogIndex > 0 then
+                questLink = GetQuestLink(questLogIndex)
+            end
+        end
     end
 
-    -- Fall back to manually created link if GetQuestLink not available or quest not in log
-    if not questLink then
+    -- Fall back to manually created link on legacy Classic; on Retail/Forever
+    -- a manual |Hquest:id:level|h link is rejected by the chat server
+    if not questLink and not isModernAPI then
         questLink = Quest:CreateLink(qId, realLevel, title)
     end
 
