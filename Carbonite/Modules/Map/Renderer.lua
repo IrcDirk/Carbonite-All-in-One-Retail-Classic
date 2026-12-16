@@ -22,6 +22,7 @@ local Renderer = {}
 Carbonite.Modules.Map.Renderer = Renderer
 
 local strbyte, abs, max = strbyte, math.abs, math.max
+local format = string.format
 local pairs, type = pairs, type
 local GetTime = GetTime
 
@@ -125,7 +126,7 @@ end
 
 -- ZP — zone-relative point. Coords are already in the map's local
 -- space; ClipFrameZ does the screen transform.
-local function renderZP(map, layer, cls, frameLvl)
+local function renderZP(map, layer, cls, frameLvl, pool)
     local c2rgb = Nx.Util_c2rgb
     local scale = map.IconScale
     local w = (cls.w or 16) * scale
@@ -140,7 +141,7 @@ local function renderZP(map, layer, cls, frameLvl)
         if isPinMapRelevant(map, pin)
             and ((not pinLevel and dungeonLevel == 0)
                 or pinLevel == dungeonLevel) then
-            local f = map:GetIconStatic(frameLvl)
+            local f = map:GetLayerPinFrame(pool, frameLvl)
             if clip(map, f, pin.x, pin.y, w, h, 0) then
                 f.NxTip = pin.tip
                 f.NxPin = pin
@@ -157,7 +158,7 @@ end
 
 -- WP — world point. The dominant path. Adds vis-cull, dock-minimap
 -- exclusion, optional AlphaNear pulse, dungeon-level Y offset.
-local function renderWP(map, layer, cls, frameLvl, wpScale, wpMin)
+local function renderWP(map, layer, cls, frameLvl, wpScale, wpMin, pool)
     -- c2rgba handles both "AARRGGBB" hex strings (legacy) and
     -- {r,g,b,a} tables (Quest area-span pins). c2rgb only handled
     -- strings — area pins with table colors rendered invisible
@@ -246,7 +247,7 @@ local function renderWP(map, layer, cls, frameLvl, wpScale, wpMin)
             if levelOK and not hidden then
                 local pinTex = pin.tex
                 local pinIsFrame = type(pinTex) == "table"
-                local f = pinIsFrame and pinTex or map:GetIconStatic(frameLvl)
+                local f = pinIsFrame and pinTex or map:GetLayerPinFrame(pool, frameLvl)
                 local pw, ph = w, h
                 if rawSize then
                     if pin.w then pw = pin.w end
@@ -351,9 +352,19 @@ end
 
 -- Render-time cache for path screen-coords. Each entry:
 --   { sx1, sy1, sx2, sy2, pin }
--- Re-built every renderLINE pass so hover hit-tests use the same
--- transform as what's drawn.
+-- Reused across renderLINE passes to avoid per-frame table allocations.
 local lineHits = {}
+local lineHitsCount = 0
+
+local function pushLineHit(x1, y1, x2, y2, pin)
+    lineHitsCount = lineHitsCount + 1
+    local entry = lineHits[lineHitsCount]
+    if entry then
+        entry[1], entry[2], entry[3], entry[4], entry[5] = x1, y1, x2, y2, pin
+    else
+        lineHits[lineHitsCount] = { x1, y1, x2, y2, pin }
+    end
+end
 
 -- LINE — connect two world-space points with a line on the map
 -- frame. Used for patrol paths, navigation polylines, etc. Each pin
@@ -399,7 +410,7 @@ local function renderLINE(map, layer, cls)
                             line:SetColorTexture(1, 1, 1, 1)
                         end
                         line:Show()
-                        lineHits[#lineHits + 1] = { px, py, qx, qy, pin }
+                        pushLineHit(px, py, qx, qy, pin)
                     end
                 end
                 px, py, pok = qx, qy, qok
@@ -426,9 +437,7 @@ local function renderLINE(map, layer, cls)
                 line:Show()
                 -- Append to the hit cache so the hover ticker can
                 -- find which line is under the cursor.
-                lineHits[#lineHits + 1] = {
-                    sx1, sy1, sx2, sy2, pin,
-                }
+                pushLineHit(sx1, sy1, sx2, sy2, pin)
             end
         end
     end
@@ -436,7 +445,7 @@ end
 
 -- ZR — zone rectangle. Two corners in zone space; both transform to
 -- world via GetWorldPos. Used very rarely (area highlights).
-local function renderZR(map, layer, cls, frameLvl)
+local function renderZR(map, layer, cls, frameLvl, pool)
     local c2rgba = Nx.Util_c2rgba
     local clsTex = cls.tex
     local clip = clipFn(map, cls.clipKind)
@@ -448,7 +457,7 @@ local function renderZR(map, layer, cls, frameLvl)
         if isPinMapRelevant(map, pin)
             and ((not pinLevel and dungeonLevel == 0)
                 or pinLevel == dungeonLevel) then
-            local f = map:GetIconStatic(frameLvl)
+            local f = map:GetLayerPinFrame(pool, frameLvl)
             f.NxTip = pin.tip
             f.NxPin = pin
             local x1, y1 = map:GetWorldPos(pin.mapID, pin.x,  pin.y)
@@ -461,34 +470,114 @@ local function renderZR(map, layer, cls, frameLvl)
     end
 end
 
+local lineLayersScratch = {}
+
 function Renderer:Render(map, drawNonGuide)
     -- Legacy short-circuit: minimap-fullscreen hides every icon.
-    if map:GetMap(1).LOpts.NXMMFull then return end
+    if map:GetMap(1).LOpts.NXMMFull then
+        if not map._rendererWasMMFull then
+            map._rendererWasMMFull = true
+            if map.ResetAllLayerPinPools then
+                map:ResetAllLayerPinPools()
+            end
+            if map.LineFrms then
+                map.LineFrms.Used = max(map.LineFrms.Used or 0, (map.LineFrms.Next or 1) - 1)
+                map.LineFrms.Next = 1
+            end
+            map._rendererLineSig = nil
+            lineHitsCount = 0
+        end
+        return
+    end
+    map._rendererWasMMFull = false
 
     local wpMin = Nx.db.profile.Map.IconScaleMin
     local wpScale = (wpMin >= 0) and (map.ScaleDraw * .08) or 1
 
-    -- Reset the line hit-test cache. renderLINE will repopulate it
-    -- for layers that get drawn this pass.
-    for i = #lineHits, 1, -1 do lineHits[i] = nil end
+    local isMax = map.Win and map.Win:IsSizeMax() and 1 or 0
+    local isInst = (map:IsInstanceMap(map.UpdateMapID) or map:IsBattleGroundMap(map.UpdateMapID)) and 1 or 0
+    local instCanvas = (isInst == 1 and map.CurOpts and map.CurOpts.NXInstanceMaps) and 1 or 0
+    local mmFlags = (map.MMZoomType or 0) * 2 + (map.MMOwn and 1 or 0)
+    local viewSig = format("%.2f|%.2f|%.5f|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.3f|%.3f|%.3f|%d|%s|%s",
+        map.MapPosXDraw or 0, map.MapPosYDraw or 0, map.ScaleDraw or 1,
+        map.MapW or 0, map.MapH or 0, map.TitleH or 0,
+        map.MapId or 0, map.UpdateMapID or 0, map.DungeonLevel or 0,
+        drawNonGuide and 1 or 0, isMax, isInst * 2 + instCanvas,
+        map.IconScale or 1, map.IconNavScale or 1, wpMin or 0,
+        map.Level or 0, mmFlags .. (map.View3DActive and ":3D" or ":2D"),
+        map.View3DSig or "")
+
+    local lineCount = 0
+    local lineSig = viewSig
 
     for _, layer in pairs(Layer.All()) do
         local cls = Pin.GetClass(layer.name)
         if cls then
             local enabled, frameLvl = computeEnabled(cls, layer, drawNonGuide, map)
-            if enabled and #layer.pins > 0 then
-                local mode = cls.drawMode or "WP"
-                if mode == "WP" then
-                    renderWP(map, layer, cls, frameLvl, wpScale, wpMin)
-                elseif mode == "ZP" then
-                    renderZP(map, layer, cls, frameLvl)
-                elseif mode == "ZR" then
-                    renderZR(map, layer, cls, frameLvl)
-                elseif mode == "LINE" then
-                    renderLINE(map, layer, cls)
+            local mode = cls.drawMode or "WP"
+            if mode == "LINE" then
+                if enabled and #layer.pins > 0 then
+                    lineCount = lineCount + 1
+                    lineLayersScratch[lineCount] = layer
+                    lineSig = lineSig .. "|" .. layer.name .. ":" .. tostring(layer.version)
+                end
+            else
+                local pool = map:GetLayerPinPool(layer.name)
+                if enabled and #layer.pins > 0 then
+                    local isDynamic = cls.alphaNear or cls.dynamic
+                    local layerSig = viewSig .. "|" .. tostring(layer.version) .. "|" .. tostring(frameLvl or 0)
+                    if isDynamic or pool._sig ~= layerSig then
+                        pool.Used = max(pool.Used or 0, (pool.Next or 1) - 1)
+                        pool.Next = 1
+                        if mode == "WP" then
+                            renderWP(map, layer, cls, frameLvl, wpScale, wpMin, pool)
+                        elseif mode == "ZP" then
+                            renderZP(map, layer, cls, frameLvl, pool)
+                        elseif mode == "ZR" then
+                            renderZR(map, layer, cls, frameLvl, pool)
+                        end
+                        pool._sig = isDynamic and nil or layerSig
+                    end
+                else
+                    if (pool.Next or 1) > 1 or (pool.Used or 0) > 0 then
+                        pool.Used = max(pool.Used or 0, (pool.Next or 1) - 1)
+                        pool.Next = 1
+                    end
+                    pool._sig = nil
                 end
             end
         end
+    end
+
+    if lineCount == 0 then
+        if map.LineFrms then
+            map.LineFrms.Used = max(map.LineFrms.Used or 0, (map.LineFrms.Next or 1) - 1)
+            map.LineFrms.Next = 1
+        end
+        map._rendererLineSig = nil
+        lineHitsCount = 0
+    elseif map._rendererLineSig ~= lineSig then
+        if map.LineFrms then
+            map.LineFrms.Used = max(map.LineFrms.Used or 0, (map.LineFrms.Next or 1) - 1)
+            map.LineFrms.Next = 1
+        end
+        lineHitsCount = 0
+        for i = 1, lineCount do
+            local layer = lineLayersScratch[i]
+            lineLayersScratch[i] = nil
+            renderLINE(map, layer, Pin.GetClass(layer.name))
+        end
+        map._rendererLineSig = lineSig
+        map._lastLineNext = map.LineFrms and map.LineFrms.Next or 1
+        map._lastLineHitsCount = lineHitsCount
+    else
+        for i = 1, lineCount do
+            lineLayersScratch[i] = nil
+        end
+        if map.LineFrms then
+            map.LineFrms.Next = map._lastLineNext or 1
+        end
+        lineHitsCount = map._lastLineHitsCount or 0
     end
 
     -- Legacy quirk preserved: zone 85 (Orgrimmar pre-Cata) seeded
@@ -544,7 +633,7 @@ local function ensureHoverTicker()
         -- frame regardless; this skips the throttle counter, the
         -- cursor math, and the host-frame visibility lookup that
         -- otherwise ran 60×/sec on maps with no patrol paths.
-        if #lineHits == 0 and not pathTooltipActive and not lastPin then
+        if lineHitsCount == 0 and not pathTooltipActive and not lastPin then
             return
         end
         lastT = lastT + elapsed
@@ -573,7 +662,7 @@ local function ensureHoverTicker()
 
         -- Find the closest line within hit threshold (6px²).
         local bestPin, bestD = nil, 36
-        for i = 1, #lineHits do
+        for i = 1, lineHitsCount do
             local h = lineHits[i]
             local d = pointToSegmentSq(lx, ly, h[1], h[2] + map.TitleH, h[3], h[4] + map.TitleH)
             if d < bestD then
