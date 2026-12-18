@@ -2463,19 +2463,22 @@ function Nx.Quest:UpdateQuestOfferIcons(map)
                     icon.texture:SetVertexColor(1, 1, 1, 1)
                 end
                 
-                -- Set tooltip
-                local tipText = offer.questName or ("Quest " .. questID)
-                if offer.questLineName then
-                    tipText = tipText .. "\n|cFF808080" .. offer.questLineName .. "|r"
+                -- Set tooltip (cached per offer to avoid per-frame string churn)
+                local tipText = offer._cachedTip
+                if not tipText then
+                    tipText = offer.questName or ("Quest " .. questID)
+                    if offer.questLineName then
+                        tipText = tipText .. "\n|cFF808080" .. offer.questLineName .. "|r"
+                    end
+                    if offer.isCampaign then
+                        tipText = "|cFFFFD100[Campaign]|r " .. tipText
+                    elseif offer.isImportant then
+                        tipText = "|cFFFF8000[Important]|r " .. tipText
+                    elseif offer.isLegendary then
+                        tipText = "|cFFFF8000[Legendary]|r " .. tipText
+                    end
+                    offer._cachedTip = tipText
                 end
-                if offer.isCampaign then
-                    tipText = "|cFFFFD100[Campaign]|r " .. tipText
-                elseif offer.isImportant then
-                    tipText = "|cFFFF8000[Important]|r " .. tipText
-                elseif offer.isLegendary then
-                    tipText = "|cFFFF8000[Legendary]|r " .. tipText
-                end
-                
                 icon.NxTip = tipText
                 -- Use NXType 8500 range for quest offers (not 9000+ which is for active quests)
                 -- This prevents IconOnEnter from treating these as active quest icons

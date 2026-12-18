@@ -920,6 +920,9 @@ function Nx.Map:Create(index)
     m.IconStaticFrms.Next = 1
     m.IconStaticFrms.Used = 0
 
+    -- Per-layer pin frame pools (used by Renderer for dirty-checked layers)
+    m.LayerPinFrms = {}
+
     -- Line pool (lines on the map frame, used by the LINE Pin drawMode).
     -- Frame:CreateLine() returns a Line texture region; pre-allocating
     -- N lines on one host frame is cheaper than spawning frames per
@@ -1966,8 +1969,13 @@ function Nx.Map:MainOnUpdate(elapsed)
                 return
             end
 
-            -- Continue processing updates even when hidden
-            self.OnUpdate(map.Frm, elapsed)
+            -- Continue processing updates even when hidden, throttled to 4Hz
+            self._hiddenTTL = (self._hiddenTTL or 0) + elapsed
+            if self._hiddenTTL >= 0.25 then
+                local dt = self._hiddenTTL
+                self._hiddenTTL = 0
+                self.OnUpdate(map.Frm, dt)
+            end
         end
     end
 end
@@ -3351,12 +3359,24 @@ end
 -- Synchronize every gathering-location pin produced during this render pass.
 --
 function Nx.Map:MinimapSyncGatherLayer(minimapLevel)
-    for _, frame in ipairs(self.GatherOverlayFrms or {}) do
-        -- The static pool caps at 1,500 frames and can reuse its last frame
-        -- within a dense render pass. Do not re-raise it if a later non-gather
-        -- pin has already claimed that frame.
-        if frame.NxGatherOverlayActive then
-            self:MinimapSyncGatherFrame(frame, minimapLevel)
+    if self.GatherOverlayFrms then
+        for _, frame in ipairs(self.GatherOverlayFrms) do
+            if frame.NxGatherOverlayActive then
+                self:MinimapSyncGatherFrame(frame, minimapLevel)
+            end
+        end
+    end
+    if self.LayerPinFrms then
+        for _, pool in pairs(self.LayerPinFrms) do
+            if pool._hasGather then
+                local cnt = (pool.Next or 1) - 1
+                for i = 1, cnt do
+                    local frame = pool[i]
+                    if frame and frame.NxGatherOverlayActive and frame:IsShown() then
+                        self:MinimapSyncGatherFrame(frame, minimapLevel)
+                    end
+                end
+            end
         end
     end
 end
@@ -4975,6 +4995,14 @@ function Nx.Map:MouseEnable (max)
         for n, f in ipairs (self.IconStaticFrms) do
             f:EnableMouse (on)
         end
+
+        if self.LayerPinFrms then
+            for _, pool in pairs (self.LayerPinFrms) do
+                for n, f in ipairs (pool) do
+                    f:EnableMouse (on)
+                end
+            end
+        end
     end
 
     --[[if not Nx.db.profile.Map.MaxMouseIgnore and ((Nx.Map:IsInstanceMap(Nx.Map.RMapId) or Nx.Map:IsBattleGroundMap(Nx.Map.RMapId)) and self.CurOpts.NXInstanceMaps) then
@@ -6255,6 +6283,22 @@ function Nx.Map:ApplyInstanceEntryScale(wasInstanceCanvas, previousScale)
     end
 end
 
+local function POI_GetPoiInfo(self)
+    return self.NxPoiInfo
+end
+local function POI_HasDisplayName(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.name and poi.name ~= ""
+end
+local function POI_GetDisplayName(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.name or ""
+end
+local function POI_GetLinkedUIMapID(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.linkedUiMapID
+end
+
 function Nx.Map:Update (elapsed)
     if IS_BACKGROUND_WORLD_CACHING then
         return
@@ -6289,6 +6333,7 @@ function Nx.Map:Update (elapsed)
     self.MapH = self.Frm:GetHeight() - self.TitleH
     self.Level = self.Frm:GetFrameLevel() + 1
     self.Cont, self.Zone = self:IdToContZone (mapId)
+    self.FramePlayerMapId = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player") or nil
 
     local zonePVPInfo = (C_PvP and C_PvP.GetZonePVPInfo) or _G.GetZonePVPInfo
     Nx.InSanctuary = zonePVPInfo ~= nil and zonePVPInfo() == "sanctuary"
@@ -6901,6 +6946,13 @@ function Nx.Map:Update (elapsed)
         -- tile geometry and the occlusion cache stay valid, so a static
         -- view costs almost nothing per frame.
         local P = P3D()
+        local tilt = m_rad (P.View3DTilt or 55)
+        self._p3dHalfW = (self.MapW or 0) * .5
+        self._p3dHalfH = (self.MapH or 0) * .5
+        self._p3dDist = (self.MapH or 0) * (P.View3DDist or 1.2)
+        self._p3dMinD = self._p3dDist * .08
+        self._p3dSin = m_sin (tilt)
+        self._p3dCos = m_cos (tilt)
         self.View3DSig = format ("%.1f|%.1f|%.4f|%d|%d|%s|%s|%s|%s|%.1f",
             self.MapPosXDraw, self.MapPosYDraw, self.ScaleDraw, self.MapW, self.MapH,
             tostring (P.View3DTilt), tostring (P.View3DDist), tostring (P.View3DSub),
@@ -6909,33 +6961,28 @@ function Nx.Map:Update (elapsed)
         self.View3DSig = nil
     end
 
-    self:MoveContinents()
---    self:MoveWorldHotspots()
+    local isMapVisible = self.Frm and self.Frm:IsVisible()
+    local zoneTime, instTime, mmTime, wmTime = 0, 0, 0, 0
 
---    if not (IsAltKeyDown() and IsControlKeyDown()) then
---    end
+    if isMapVisible then
+        self:MoveContinents()
 
-    local zoneStart = debugProfile and debugprofilestop()
-    self:UpdateZones()
-    local zoneTime = debugProfile and (debugprofilestop() - zoneStart) or 0
+        local zoneStart = debugProfile and debugprofilestop()
+        self:UpdateZones()
+        zoneTime = debugProfile and (debugprofilestop() - zoneStart) or 0
 
-    local instStart = debugProfile and debugprofilestop()
-    self:UpdateInstanceMap()
-    local instTime = debugProfile and (debugprofilestop() - instStart) or 0
+        local instStart = debugProfile and debugprofilestop()
+        self:UpdateInstanceMap()
+        instTime = debugProfile and (debugprofilestop() - instStart) or 0
 
-    local wmStart = debugProfile and debugprofilestop()
-    self:UpdateWorldMap()
-    local wmTime = debugProfile and (debugprofilestop() - wmStart) or 0
+        local wmStart = debugProfile and debugprofilestop()
+        self:UpdateWorldMap()
+        wmTime = debugProfile and (debugprofilestop() - wmStart) or 0
 
-    -- Establish the live Blizzard minimap layer after Carbonite's base map
-    -- art has received its final frame levels. Carbonite raises that art from
-    -- faded to opaque while the cursor is over the map. The previous order
-    -- let that opaque art cover the minimap's tracking icons on hover.
-    -- Interactive Carbonite POIs are rendered afterward, preserving the
-    -- AboveIcons option and their click/tooltip ownership.
-    local mmStart = debugProfile and debugprofilestop()
-    self:MinimapUpdate()
-    local mmTime = debugProfile and (debugprofilestop() - mmStart) or 0
+        local mmStart = debugProfile and debugprofilestop()
+        self:MinimapUpdate()
+        mmTime = debugProfile and (debugprofilestop() - mmStart) or 0
+    end
 
 --    self.MMFrm:GetParent():SetAlpha(0)
 
@@ -6948,11 +6995,13 @@ function Nx.Map:Update (elapsed)
         profileSection = debugprofilestop()
     end
 
-    self:DrawContinentsPOIs()
-    self:DrawGarrisonPlots()
+    if isMapVisible then
+        self:DrawContinentsPOIs()
+        self:DrawGarrisonPlots()
 
-    if Nx.db.profile.Map.ShowTrail then
-        self:UpdatePlyrHistory()
+        if Nx.db.profile.Map.ShowTrail then
+            self:UpdatePlyrHistory()
+        end
     end
 
 --[[
@@ -6967,7 +7016,7 @@ function Nx.Map:Update (elapsed)
 
     -- map BG Flags
 
-    local flagNum = GetBattlegroundFlagCount()
+    local flagNum = isMapVisible and GetBattlegroundFlagCount() or 0
     if flagNum > 0 then
         for fpn = 1, flagNum do
             local fpX, fpY, flagTexture = GetBattlegroundFlagPosition(fpn, self.MapId)
@@ -6994,7 +7043,7 @@ function Nx.Map:Update (elapsed)
     local type, name, description, txIndex, pX, pY, atlasIcon
     local txX1, txX2, txY1, txY2
 
-    if not IsAltKeyDown() then
+    if isMapVisible and not IsAltKeyDown() then
         local zPOIs
         local now = GetTime()
         local isZoomingOrScrolling = self.StepTime ~= 0 or self.Scrolling
@@ -7289,6 +7338,18 @@ function Nx.Map:Update (elapsed)
                 sPOIs
             )
 
+            -- Pre-compute static tip and splitname once per cache refresh
+            for _, zPOI in ipairs(zPOIs) do
+                if zPOI then
+                    local nm = zPOI.name
+                    if nm then
+                        local _, sn = strsplit(",", nm)
+                        zPOI._cachedSplitName = sn and strtrim(sn) or strtrim(nm)
+                        zPOI._cachedTip = zPOI.description and format("%s\n%s", nm, zPOI.description) or nm
+                    end
+                end
+            end
+
             -- Cache the POI data
             POI_Cache.mapID = rid
             POI_Cache.instanceContext = isInstanceContext
@@ -7340,11 +7401,7 @@ function Nx.Map:Update (elapsed)
 
             local skip = false
 
-            local _, splitname
-            if name then
-                _, splitname = strsplit(",", name)
-            end
-            if type == 1 and name and not Nx.strpos(Nx.Map:GetMapNameByID(rid), strtrim(splitname or name)) then
+            if type == 1 and name and not Nx.strpos(Nx.Map:GetMapNameByID(rid), zPOI._cachedSplitName or name) then
                 skip = true
             end
 
@@ -7356,10 +7413,7 @@ function Nx.Map:Update (elapsed)
                     and (type ~= 8 or Nx.db.char.Map.ShowGossip)
                     and (type ~= 9 or Nx.db.char.Map.ShowBonusObjective)
                     and (faction == nil or faction == 0 or Nx.PlFactionNum == faction) then
-                    local tip = name
-                    if desc then
-                        tip = format ("%s\n%s", name, desc)
-                    end
+                    local tip = zPOI._cachedTip or name
                     pX = pX * 100
                     pY = pY * 100
 
@@ -7505,19 +7559,10 @@ function Nx.Map:Update (elapsed)
                     end
 
                     -- Add methods for compatibility with Blizzard's AreaPoiUtil.TryShowTooltip
-                    f.GetPoiInfo = function(self) return self.NxPoiInfo end
-                    f.HasDisplayName = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.name and poi.name ~= ""
-                    end
-                    f.GetDisplayName = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.name or ""
-                    end
-                    f.GetLinkedUIMapID = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.linkedUiMapID
-                    end
+                    f.GetPoiInfo = POI_GetPoiInfo
+                    f.HasDisplayName = POI_HasDisplayName
+                    f.GetDisplayName = POI_GetDisplayName
+                    f.GetLinkedUIMapID = POI_GetLinkedUIMapID
 
                     -- Sentinax and Broken Shore bosses
                     if atlasIcon and (Nx.strpos(atlasIcon, 'DemonShip') == 1 or Nx.strpos(atlasIcon, 'DemonInvasion') == 1) then
@@ -7650,12 +7695,14 @@ function Nx.Map:Update (elapsed)
                                 -- target carries the questID we stamped
                                 -- in ToggleGotoQuest.
                                 local gotoActive = false
-                                for _, tar in ipairs(self.Targets or {}) do
+                                if self.Targets then
+                                for _, tar in ipairs(self.Targets) do
                                     if tar.TargetType == "Goto"
                                         and tar.QuestID == zPOI._bonusQuestID then
                                         gotoActive = true
                                         break
                                     end
+                                end
                                 end
                                 local bgAtlas = gotoActive
                                     and "UI-QuestPoi-QuestNumber-SuperTracked"
@@ -7685,27 +7732,28 @@ function Nx.Map:Update (elapsed)
     local comTrackName, comTrackX, comTrackY = Nx.Com:UpdateIcons (self)
 
     self.Level = self.Level + 2
-    self.Guide:UpdateZonePOIIcons()
-    for a,b in pairs(Nx.ModuleUpdateIcon) do
-        if b ~= "test" then
-            Nx[b]:UpdateIcons(self)
+    if isMapVisible then
+        self.Guide:UpdateZonePOIIcons()
+        for a,b in pairs(Nx.ModuleUpdateIcon) do
+            if b ~= "test" then
+                Nx[b]:UpdateIcons(self)
+                self.Level = self.Level + 2
+            end
+        end
+
+        -- Quest offer icons (available quests from quest lines)
+        if Nx.Quest and Nx.Quest.UpdateQuestOfferIcons then
+            Nx.Quest:UpdateQuestOfferIcons(self)
             self.Level = self.Level + 2
         end
-    end
 
-    -- Quest offer icons (available quests from quest lines)
-    if Nx.Quest and Nx.Quest.UpdateQuestOfferIcons then
-        Nx.Quest:UpdateQuestOfferIcons(self)
-        self.Level = self.Level + 2
+        self:UpdateIcons (self.KillShow)
+        self:UpdateAreaLabels()
     end
-
-    self:UpdateIcons (self.KillShow)
-    self:UpdateAreaLabels()
 
     -- Battlefield flags
 
     local fX, fY, fToken
-    local flagNum = GetBattlegroundFlagCount()
 
     for i = 1, flagNum do
 
@@ -7755,8 +7803,9 @@ function Nx.Map:Update (elapsed)
 
     self.TrackETA = false
     local cX, cY
-    if C_Map.GetBestMapForUnit("player") then
-      local CorpseInfo = C_DeathInfo.GetCorpseMapPosition(C_Map.GetBestMapForUnit("player"))
+    local curPlayerMapId = self.FramePlayerMapId
+    if curPlayerMapId and UnitIsDeadOrGhost("player") then
+      local CorpseInfo = C_DeathInfo.GetCorpseMapPosition(curPlayerMapId)
       if CorpseInfo then
           cX = CorpseInfo.x or 0
           cY = CorpseInfo.y or 0
@@ -7773,7 +7822,7 @@ function Nx.Map:Update (elapsed)
 
             self.TrackName = "Corpse"
 
-            local x, y = self:GetWorldPos (C_Map.GetBestMapForUnit("player"), cX * 100, cY * 100)
+            local x, y = self:GetWorldPos (curPlayerMapId, cX * 100, cY * 100)
             self:DrawTracking (plX, plY, x, y, "D")
 
             local f = self:GetIcon (1)
@@ -7857,7 +7906,9 @@ function Nx.Map:Update (elapsed)
 
     self.Frm:SetAlpha(self.BackgndAlpha)
 
-    self:Finish3D()
+    if isMapVisible then
+        self:Finish3D()
+    end
 
     -- Debug
 --[[
@@ -9555,6 +9606,7 @@ function Nx.Map:HideZoneTileFrames (frms, clearTextures)
             end
         end
     end
+    frms._tileSig = nil
     if clearTextures and frms == self.TileFrms then
         self.CurWorldTileCount = 0
     end
@@ -9626,6 +9678,13 @@ function Nx.Map:MoveZoneTiles (cont, zone, frms, alpha, level)
     -- Nx.prt ("MapZ %f, %f", zx, zy, zone)
 
     local scale = self.ScaleDraw
+    local tileSig = format("%d|%d|%.2f|%.2f|%.5f|%d|%d|%d|%.3f|%d",
+        cont or 0, zone or 0, self.MapPosXDraw or 0, self.MapPosYDraw or 0, scale or 1,
+        self.MapW or 0, self.MapH or 0, self.TitleH or 0, alpha or 1, level or 0)
+    if frms._tileSig == tileSig then
+        return
+    end
+    frms._tileSig = tileSig
     local tilex, tiley, layerInfo
     if zone == 0 then
         local rootMapID = self.MapZones[0] and self.MapZones[0][cont]
@@ -9917,7 +9976,8 @@ function Nx.Map:UpdateZones()
     local mapId = self.MapId
     local winfo = self.MapWorldInfo[mapId]
     if not winfo then
-        winfo = {}
+        Nx.Map._EMPTY = Nx.Map._EMPTY or {}
+        winfo = Nx.Map._EMPTY
     end
 --    Nx.prt ("UpdateZones %s, %s", mapId, winfo.Name or "nil")
 
@@ -10176,7 +10236,8 @@ function Nx.Map:UpdateOverlay (mapId, bright, noUnexplored)
     local alpha = self.BackgndAlpha
     local unExAl = self.LOpts.NXUnexploredAlpha
     -- Use cached explored textures (refreshes every 2 seconds instead of every frame)
-    local exploredWHXY = unex and GetCachedExploredTextures(mapId) or {}
+    Nx.Map._EMPTY = Nx.Map._EMPTY or {}
+    local exploredWHXY = unex and GetCachedExploredTextures(mapId) or Nx.Map._EMPTY
 
     -- Use cached layer info (avoids API calls every frame)
     local layerInfo = GetCachedLayerInfo(mapId)
@@ -10377,6 +10438,13 @@ function Nx.Map:ShouldHideQuelThalasZone(mapId)
     return self:ShouldHideNewQuelThalasZone(mapId) or self:ShouldHideOldBloodElfZone(mapId)
 end
 
+local function MiniTileToIndex(map, px, py, cw, ch, sd, basex, basey, scale)
+    local ux, uy = map:Unproject3D (px, py)
+    local mx = map.MapPosXDraw + (ux - cw * .5) / sd
+    local my = map.MapPosYDraw + (uy - ch * .5) / sd
+    return (mx - basex) / scale, (my - basey) / scale
+end
+
 function Nx.Map:UpdateMiniFrames()
 
     -- These are outdoor minimap-detail textures, separate from the live
@@ -10438,7 +10506,7 @@ function Nx.Map:UpdateMiniFrames()
 --    local zname, zx, zy
 
     -- Check if player is in an old Blood Elf zone - if so, use BloodelfMapBlks
-    local playerMapId = C_Map.GetBestMapForUnit("player")
+    local playerMapId = self.FramePlayerMapId or C_Map.GetBestMapForUnit("player")
     local useBloodElfOverlay = playerMapId and OldBloodElfZones[playerMapId]
 
     -- If player is in old Blood Elf zone and we're viewing Eastern Kingdoms area,
@@ -10463,6 +10531,18 @@ function Nx.Map:UpdateMiniFrames()
     end
 
     local level = self.Level
+    local blks = self.MiniBlks
+    local al = self.BackgndAlpha * opts.NXDetailAlpha * alphaPer
+    local miniSig = format("%d|%d|%.2f|%.2f|%.5f|%d|%d|%d|%.3f|%d|%d|%s|%s",
+        mapId or 0, (useBloodElfOverlay and 1 or 0),
+        self.MapPosXDraw or 0, self.MapPosYDraw or 0, self.ScaleDraw or 1,
+        self.MapW or 0, self.MapH or 0, self.TitleH or 0, al or 0,
+        level or 0, blks or 0, tostring(view3D and true or false), tostring(self.View3DSig or ""))
+    if self._miniSig == miniSig and self._miniNextLevel then
+        self.Level = self._miniNextLevel
+        return
+    end
+
     self.Level = self.Level + 1
 
     local f
@@ -10476,23 +10556,16 @@ function Nx.Map:UpdateMiniFrames()
     -- Tile range. Flat view: the usual centred square. Tilted view: the
     -- visible ground is a trapezoid, far wider and much taller towards the
     -- horizon, so unproject the window corners and cover that instead.
-    local blks = self.MiniBlks
     local miniX = floor ((self.MapPosXDraw - basex) / scale - blks / 2 + .5)
     local miniY = floor ((self.MapPosYDraw - basey) / scale - blks / 2 + .5)
     local blksX, blksY = blks, blks
     if view3D then
         local cw, ch = self.MapW, self.MapH
         local sd = self.ScaleDraw
-        local function toTile (px, py)
-            local ux, uy = self:Unproject3D (px, py)
-            local mx = self.MapPosXDraw + (ux - cw * .5) / sd
-            local my = self.MapPosYDraw + (uy - ch * .5) / sd
-            return (mx - basex) / scale, (my - basey) / scale
-        end
-        local fx1, fy1 = toTile (0, 0)
-        local fx2, fy2 = toTile (cw, 0)
-        local fx3, fy3 = toTile (0, ch)
-        local fx4, fy4 = toTile (cw, ch)
+        local fx1, fy1 = MiniTileToIndex (self, 0, 0, cw, ch, sd, basex, basey, scale)
+        local fx2, fy2 = MiniTileToIndex (self, cw, 0, cw, ch, sd, basex, basey, scale)
+        local fx3, fy3 = MiniTileToIndex (self, 0, ch, cw, ch, sd, basex, basey, scale)
+        local fx4, fy4 = MiniTileToIndex (self, cw, ch, cw, ch, sd, basex, basey, scale)
         local tx0 = floor (min (fx1, fx2, fx3, fx4)) - 1
         local tx1 = floor (max (fx1, fx2, fx3, fx4)) + 1
         local ty0 = floor (min (fy1, fy2, fy3, fy4)) - 1
@@ -10561,7 +10634,6 @@ function Nx.Map:UpdateMiniFrames()
 
     local wx
     local wy = basey
-    local al = self.BackgndAlpha * opts.NXDetailAlpha * alphaPer
 
     local rowN = 0
     for y = miniY, miniY + blksY - 1 do
@@ -10587,9 +10659,20 @@ function Nx.Map:UpdateMiniFrames()
                 if self:ClipFrameTL (f, wx, wy, size, size) then
 
                     -- Relief needs back-to-front rows: nearer rows on top.
-                    f:SetFrameLevel (view3D and (level + rowN) or level)
-                    f.texture:SetVertexColor (1, 1, 1, al)
-                    f.texture:SetTexture (txname)
+                    local fLevel = view3D and (level + rowN) or level
+                    if f._miniLevel ~= fLevel then
+                        f:SetFrameLevel (fLevel)
+                        f._miniLevel = fLevel
+                    end
+                    if f._miniSea or f._miniAlpha ~= al then
+                        f.texture:SetVertexColor (1, 1, 1, al)
+                        f._miniAlpha = al
+                    end
+                    if f._miniSea or f._miniTex ~= txname then
+                        f.texture:SetTexture (txname)
+                        f._miniTex = txname
+                        f._miniSea = false
+                    end
                 end
 
             elseif view3D then
@@ -10599,8 +10682,17 @@ function Nx.Map:UpdateMiniFrames()
                 f.Nx3DH = nil
                 f.NxSea = true
                 if self:ClipFrameTL (f, wx, wy, size, size) then
-                    f:SetFrameLevel (level + rowN)
-                    f.texture:SetColorTexture (.07, .14, .2, al)
+                    local fLevel = level + rowN
+                    if f._miniLevel ~= fLevel then
+                        f:SetFrameLevel (fLevel)
+                        f._miniLevel = fLevel
+                    end
+                    if not f._miniSea or f._miniAlpha ~= al then
+                        f.texture:SetColorTexture (.07, .14, .2, al)
+                        f._miniSea = true
+                        f._miniTex = nil
+                        f._miniAlpha = al
+                    end
                 end
 
             else
@@ -10623,6 +10715,9 @@ function Nx.Map:UpdateMiniFrames()
         self.Level = level + blksY + 2
     end
 
+    self._miniSig = miniSig
+    self._miniNextLevel = self.Level
+
 end
 
 function Nx.Map:CreateMiniFrame()
@@ -10636,7 +10731,8 @@ function Nx.Map:CreateMiniFrame()
 end
 
 function Nx.Map:HideMiniFrames()
-
+    self._miniSig = nil
+    self._miniNextLevel = nil
     for n = 1, #self.MiniFrms do
         self.MiniFrms[n]:Hide()
     end
@@ -11239,9 +11335,10 @@ end
 -- Sub textures share the tile's texture and alpha, which callers set on
 -- frm.texture after placement. Sync once per map update.
 function Nx.Map:Finish3D()
-    if not self.View3DActive then
+    if not self.View3DActive or not self._dirty3D then
         return
     end
+    self._dirty3D = nil
     for frm in pairs (self.Frames3D) do
         local subs = frm.Nx3DTex
         if subs and frm:IsShown() then
@@ -11271,31 +11368,31 @@ end
 -- come closer and grow. Third return is the local scale factor.
 -- hpx = elevation above the map plane, already in screen pixels.
 function Nx.Map:Project3D (x, y, hpx)
-    local cw, ch = self.MapW, self.MapH
-    local u = x - cw * .5
-    local v = ch * .5 - y
-    local tilt = m_rad (P3D().View3DTilt or 55)
-    local dist = ch * (P3D().View3DDist or 1.2)
-    local st, ct = m_sin (tilt), m_cos (tilt)
+    local hw, hh = self._p3dHalfW, self._p3dHalfH
+    local dist, minD, st, ct = self._p3dDist, self._p3dMinD, self._p3dSin, self._p3dCos
+    if not st then
+        local cw, ch = self.MapW, self.MapH
+        hw, hh = cw * .5, ch * .5
+        local P = P3D()
+        local tilt = m_rad (P.View3DTilt or 55)
+        dist = ch * (P.View3DDist or 1.2)
+        minD = dist * .08
+        st, ct = m_sin (tilt), m_cos (tilt)
+    end
+    local u = x - hw
+    local v = hh - y
     -- Heights are relative to the terrain under the view centre, so the
     -- centre (player when following) stays in the middle of the window
     -- instead of being lifted by the absolute elevation.
     hpx = (hpx or 0) - (self.View3DBaseH or 0)
-    local d = dist + v * st
-    if hpx then
-        d = d - hpx * ct
-    end
+    local d = dist + v * st - hpx * ct
     -- Behind (or almost at) the camera: no valid screen position. Callers
     -- hide such frames instead of drawing mirrored garbage above the horizon.
-    if d < dist * .08 then
+    if d < minD then
         return nil
     end
     local k = dist / d
-    local up = v * ct
-    if hpx then
-        up = up + hpx * st
-    end
-    return cw * .5 + u * k, ch * .5 - up * k, k
+    return hw + u * k, hh - (v * ct + hpx * st) * k, k
 end
 
 -- One map unit is 5 yards (an ADT tile = 533.33 yd = 106.67 map units).
@@ -11455,6 +11552,8 @@ function Nx.Map:Height3DPx (mx, my)
     return self:HeightToPx (SampleGrid (g, fx - tx, fy - ty))
 end
 
+local v3dGridX, v3dGridY = {}, {}
+
 function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     local tx = frm.texture
     if not tx or not tx.SetVertexOffset then
@@ -11493,20 +11592,31 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         -- Partly behind the camera: keep the tile so the sub-quads that are
         -- still in front can draw; bbox comes from the visible corners.
         local sub0 = floor (P3D().View3DSub or 3)
-        if (not (x1 or x2 or x3 or x4)) or sub0 <= 1 or bw < 45 then
+        if (not (x1 or x2 or x3 or x4)) or frm.NxSea or sub0 <= 1 or bw < 70 then
             frm:Hide()
             return false
         end
     end
 
     local minX, maxX, minY, maxY
-    for _, cxy in ipairs ({ { x1, y1 }, { x2, y2 }, { x3, y3 }, { x4, y4 } }) do
-        if cxy[1] then
-            minX = minX and min (minX, cxy[1]) or cxy[1]
-            maxX = maxX and max (maxX, cxy[1]) or cxy[1]
-            minY = minY and min (minY, cxy[2]) or cxy[2]
-            maxY = maxY and max (maxY, cxy[2]) or cxy[2]
-        end
+    if x1 then minX, maxX, minY, maxY = x1, x1, y1, y1 end
+    if x2 then
+        minX = minX and min(minX, x2) or x2
+        maxX = maxX and max(maxX, x2) or x2
+        minY = minY and min(minY, y2) or y2
+        maxY = maxY and max(maxY, y2) or y2
+    end
+    if x3 then
+        minX = minX and min(minX, x3) or x3
+        maxX = maxX and max(maxX, x3) or x3
+        minY = minY and min(minY, y3) or y3
+        maxY = maxY and max(maxY, y3) or y3
+    end
+    if x4 then
+        minX = minX and min(minX, x4) or x4
+        maxX = maxX and max(maxX, x4) or x4
+        minY = minY and min(minY, y4) or y4
+        maxY = maxY and max(maxY, y4) or y4
     end
     if not allCorners then
         -- Sub-quads near the camera can extend far below; widen the cull box.
@@ -11550,9 +11660,9 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     end
 
     local sub = floor (P3D().View3DSub or 3)
-    if frm.NxSea or bw < 45 then
+    if frm.NxSea or bw < 70 then
         sub = 1
-    elseif bw < 90 then
+    elseif bw < 140 then
         sub = min (sub, 2)
     end
     if sub < 1 then
@@ -11562,6 +11672,10 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     texMaxY = texMaxY or 1
 
     if sub == 1 then
+        if not allCorners then
+            frm:Hide()
+            return false
+        end
         if frm.Nx3DTex then
             for _, st in ipairs (frm.Nx3DTex) do
                 st:Hide()
@@ -11587,9 +11701,24 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         frm.Nx3DTex = subs
     end
 
-    local n = 0
     local sw, sh = bw / sub, bh / sub
+    local cols = sub + 1
+    local invSub = 1 / sub
+    for iy = 0, sub do
+        local sy = y + iy * sh
+        local fy = iy * invSub
+        local rowOff = iy * cols + 1
+        for ix = 0, sub do
+            local idx = rowOff + ix
+            local h = g and (SampleGrid (g, ix * invSub, fy) * hs) or nil
+            v3dGridX[idx], v3dGridY[idx] = self:Project3D (x + ix * sw, sy, h)
+        end
+    end
+
+    local n = 0
     for iy = 0, sub - 1 do
+        local row0 = iy * cols + 1
+        local row1 = row0 + cols
         for ix = 0, sub - 1 do
             n = n + 1
             local st = subs[n]
@@ -11602,44 +11731,32 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
                 frm.Nx3DTexA = nil
             end
 
-            local sx, sy = x + ix * sw, y + iy * sh
-            local ha, hb, hc, hd
-            if g then
-                local f0, f1 = ix / sub, (ix + 1) / sub
-                local e0, e1 = iy / sub, (iy + 1) / sub
-                ha = SampleGrid (g, f0, e0) * hs
-                hb = SampleGrid (g, f1, e0) * hs
-                hc = SampleGrid (g, f0, e1) * hs
-                hd = SampleGrid (g, f1, e1) * hs
-            end
-            local ax, ay = self:Project3D (sx, sy, ha)
-            local bx2, by2 = self:Project3D (sx + sw, sy, hb)
-            local cx, cy = self:Project3D (sx, sy + sh, hc)
-            local dx, dy = self:Project3D (sx + sw, sy + sh, hd)
+            local i00, i10 = row0 + ix, row0 + ix + 1
+            local i01, i11 = row1 + ix, row1 + ix + 1
+            local ax, ay = v3dGridX[i00], v3dGridY[i00]
+            local bx2, by2 = v3dGridX[i10], v3dGridY[i10]
+            local cx, cy = v3dGridX[i01], v3dGridY[i01]
+            local dx, dy = v3dGridX[i11], v3dGridY[i11]
             if not (ax and bx2 and cx and dx) then
                 st:Hide()
-                ax, bx2, cx, dx = nil, nil, nil, nil
-            end
-            if not ax then
-                -- fall through: skip placement for this sub-quad
             else
-            local sminX = min (ax, bx2, cx, dx)
-            local smaxX = max (ax, bx2, cx, dx)
-            local sminY = min (ay, by2, cy, dy)
-            local smaxY = max (ay, by2, cy, dy)
+                local sminX = min (ax, bx2, cx, dx)
+                local smaxX = max (ax, bx2, cx, dx)
+                local sminY = min (ay, by2, cy, dy)
+                local smaxY = max (ay, by2, cy, dy)
 
-            st:SetPoint ("TOPLEFT", frm, "TOPLEFT", sminX - minX, minY - sminY)
-            st:SetSize (max (smaxX - sminX, .3), max (smaxY - sminY, .3))
-            if st.NxSubKey ~= sub then
-                st.NxSubKey = sub
-                st:SetTexCoord (ix / sub * texMaxX, (ix + 1) / sub * texMaxX,
-                    iy / sub * texMaxY, (iy + 1) / sub * texMaxY)
-            end
-            st:SetVertexOffset (V3D_UL, ax - sminX, sminY - ay)
-            st:SetVertexOffset (V3D_UR, bx2 - smaxX, sminY - by2)
-            st:SetVertexOffset (V3D_LL, cx - sminX, smaxY - cy)
-            st:SetVertexOffset (V3D_LR, dx - smaxX, smaxY - dy)
-            st:Show()
+                st:SetPoint ("TOPLEFT", frm, "TOPLEFT", sminX - minX, minY - sminY)
+                st:SetSize (max (smaxX - sminX, .3), max (smaxY - sminY, .3))
+                if st.NxSubKey ~= sub then
+                    st.NxSubKey = sub
+                    st:SetTexCoord (ix * invSub * texMaxX, (ix + 1) * invSub * texMaxX,
+                        iy * invSub * texMaxY, (iy + 1) * invSub * texMaxY)
+                end
+                st:SetVertexOffset (V3D_UL, ax - sminX, sminY - ay)
+                st:SetVertexOffset (V3D_UR, bx2 - smaxX, sminY - by2)
+                st:SetVertexOffset (V3D_LL, cx - sminX, smaxY - cy)
+                st:SetVertexOffset (V3D_LR, dx - smaxX, smaxY - dy)
+                st:Show()
             end
         end
     end
@@ -11647,6 +11764,7 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         subs[i]:Hide()
     end
 
+    self._dirty3D = true
     frm.Nx3DShown = true
     frm:Show()
     return true
@@ -12164,6 +12282,17 @@ function Nx.Map:HideExtraIcons()
         frms[n]:Hide()
     end
 
+    if self.LayerPinFrms then
+        for _, pool in pairs (self.LayerPinFrms) do
+            for n = pool.Next, pool.Used do
+                if pool[n] then
+                    pool[n]:Hide()
+                end
+            end
+            pool.Used = pool.Next - 1
+        end
+    end
+
     local frms = self.LineFrms
     for n = frms.Next, frms.Used do
         local line = frms[n]
@@ -12617,6 +12746,120 @@ function Nx.Map:GetIconStatic (levelAdd)
 
     frms.Next = pos + 1
 
+    return f
+end
+
+function Nx.Map:GetLayerPinPool(layerName)
+    local pools = self.LayerPinFrms
+    if not pools then
+        pools = {}
+        self.LayerPinFrms = pools
+    end
+    local pool = pools[layerName]
+    if not pool then
+        pool = { Next = 1, Used = 0 }
+        pools[layerName] = pool
+        if layerName == "!Ga" or layerName == "Gather" then
+            pool._hasGather = true
+        end
+    end
+    return pool
+end
+
+function Nx.Map:ResetAllLayerPinPools()
+    if not self.LayerPinFrms then return end
+    for _, pool in pairs(self.LayerPinFrms) do
+        pool.Used = max(pool.Used or 0, (pool.Next or 1) - 1)
+        pool.Next = 1
+        pool._sig = nil
+    end
+end
+
+function Nx.Map:GetLayerPinFrame(pool, levelAdd)
+    local pos = pool.Next
+    if pos > 1500 then
+        pos = 1500
+    end
+
+    local f = pool[pos]
+    if not f then
+        f = CreateFrame("Frame", nil, self.Frm)
+        pool[pos] = f
+        f.NxMap = self
+
+        f:SetScript("OnMouseDown", self.IconOnMouseDown)
+        f:SetScript("OnMouseUp", self.IconOnMouseUp)
+        f:SetScript("OnEnter", self.IconOnEnter)
+        f:SetScript("OnLeave", self.IconOnLeave)
+        f:SetScript("OnHide", self.IconOnLeave)
+
+        f:EnableMouse(self.MouseEnabled ~= false)
+
+        local t = f:CreateTexture()
+        f.texture = t
+        t:SetAllPoints(f)
+        t:SetSnapToPixelGrid(false)
+        t:SetTexelSnappingBias(0)
+
+        local g = f:CreateTexture(nil, "BACKGROUND")
+        f.NxGlow = g
+        g:SetTexture("Interface\\WorldMap\\UI-QuestPoi-IconGlow")
+        g:SetBlendMode("ADD")
+        g:SetSnapToPixelGrid(false)
+        g:SetTexelSnappingBias(0)
+        g:SetSize(40, 40)
+        g:SetPoint("CENTER")
+        g:SetVertexColor(1, 0.9, 0.4, 1)
+        g:Hide()
+
+        local lbl = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        f.NxLabel = lbl
+        lbl:SetPoint("CENTER", 0, 0)
+        lbl:SetTextColor(1, 1, 1, 1)
+        lbl:SetShadowColor(0, 0, 0, 1)
+        lbl:SetShadowOffset(1, -1)
+        lbl:Hide()
+    end
+
+    if f.Nx3DHit then
+        f:SetHitRectInsets(0, 0, 0, 0)
+        f.Nx3DHit = nil
+    end
+
+    self:MinimapRestoreGatherFrame(f)
+
+    local add = levelAdd or 0
+    f:SetFrameLevel(self.Level + add)
+
+    f.texture:SetVertexColor(1, 1, 1, 1)
+    f.texture:SetTexCoord(0, 1, 0, 1)
+
+    if f.NxGlow then
+        f.NxGlow:Hide()
+    end
+    if f.NxLabel then
+        f.NxLabel:SetText("")
+        f.NxLabel:Hide()
+    end
+    if f.NxQuestDisplay then
+        f.NxQuestDisplay:Hide()
+    end
+
+    f.NxTip = nil
+    f.NXType = nil
+    f.NXData = nil
+    f.NXData2 = nil
+    f.NxPin = nil
+    f.NxQuestOffer = nil
+    f.NxPoiInfo = nil
+    f.NxWidgetSet = nil
+    f.NxAreaPoiID = nil
+    f.GetPoiInfo = nil
+    f.HasDisplayName = nil
+    f.GetDisplayName = nil
+    f.GetLinkedUIMapID = nil
+
+    pool.Next = pos + 1
     return f
 end
 
@@ -13681,8 +13924,9 @@ function Nx.Map:GetAreaLabelFStr (n)
     return fs
 end
 
+local areaLabelsSeen = {}
+
 function Nx.Map:UpdateAreaLabels()
-    local used = 0
     local labels = Nx.Map.AreaLabels
     -- Area names belong to the 3D view; the flat map shows them only on request.
     local P = Nx.db.profile.Map
@@ -13690,13 +13934,41 @@ function Nx.Map:UpdateAreaLabels()
         and not self:IsInstanceMap (Nx.Map.RMapId)
         and not self:IsBattleGroundMap (Nx.Map.RMapId)
 
-    if show then
+    if not show then
+        if self._areaLabelSig == "OFF" then
+            return
+        end
+        self._areaLabelSig = "OFF"
+        self.AreaLabelsDrawn = 0
+        local pool = self.AreaLabelFStrs
+        if pool then
+            for n = 1, #pool do
+                pool[n]:Hide()
+            end
+        end
+        return
+    end
+
+    local scale = self.ScaleDraw
+    local cw, ch = self.MapW, self.MapH
+    local view3D = self.View3DActive
+    local labelSig = format("%d|%d|%.2f|%.2f|%.5f|%d|%d|%d|%.3f|%d|%s|%s|%s",
+        self.MapId or 0, self.MapsDrawnOrder and #self.MapsDrawnOrder or 0,
+        self.MapPosXDraw or 0, self.MapPosYDraw or 0, scale or 1,
+        cw or 0, ch or 0, self.TitleH or 0, self.BackgndAlpha or 1,
+        self.Level or 0, tostring(view3D and true or false),
+        tostring(self.View3DSig or ""), tostring(P.Hide3DOccluded and true or false))
+    if self._areaLabelSig == labelSig then
+        return
+    end
+    self._areaLabelSig = labelSig
+
+    local used = 0
+    do
         local host = self:GetAreaLabelHost()
         host:SetFrameLevel (self.Level + 3)
-        local scale = self.ScaleDraw
-        local cw, ch = self.MapW, self.MapH
-        local view3D = self.View3DActive
-        local seen = {}
+        local seen = areaLabelsSeen
+        wipe(seen)
 
         local function DrawMap (mapId)
             if not mapId or seen[mapId] then
@@ -13712,9 +13984,17 @@ function Nx.Map:UpdateAreaLabels()
                 local e = list[i]
                 local wpx = e[4] * winfo.Scale * scale
                 if wpx >= 70 then
-                    local name = AreaName (e[1])
+                    local name = e._cachedName
+                    if name == nil then
+                        name = AreaName (e[1]) or false
+                        e._cachedName = name
+                    end
                     if name then
-                        local mx, my = self:GetWorldPos (mapId, e[2], e[3])
+                        local mx, my = e._wx, e._wy
+                        if not mx then
+                            mx, my = self:GetWorldPos (mapId, e[2], e[3])
+                            e._wx, e._wy = mx, my
+                        end
                         local sx, sy, ok
                         if view3D then
                             sx, sy, ok = self:Screen3D (mx, my)
