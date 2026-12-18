@@ -6946,6 +6946,13 @@ function Nx.Map:Update (elapsed)
         -- tile geometry and the occlusion cache stay valid, so a static
         -- view costs almost nothing per frame.
         local P = P3D()
+        local tilt = m_rad (P.View3DTilt or 55)
+        self._p3dHalfW = (self.MapW or 0) * .5
+        self._p3dHalfH = (self.MapH or 0) * .5
+        self._p3dDist = (self.MapH or 0) * (P.View3DDist or 1.2)
+        self._p3dMinD = self._p3dDist * .08
+        self._p3dSin = m_sin (tilt)
+        self._p3dCos = m_cos (tilt)
         self.View3DSig = format ("%.1f|%.1f|%.4f|%d|%d|%s|%s|%s|%s|%.1f",
             self.MapPosXDraw, self.MapPosYDraw, self.ScaleDraw, self.MapW, self.MapH,
             tostring (P.View3DTilt), tostring (P.View3DDist), tostring (P.View3DSub),
@@ -7725,21 +7732,21 @@ function Nx.Map:Update (elapsed)
     local comTrackName, comTrackX, comTrackY = Nx.Com:UpdateIcons (self)
 
     self.Level = self.Level + 2
-    self.Guide:UpdateZonePOIIcons()
-    for a,b in pairs(Nx.ModuleUpdateIcon) do
-        if b ~= "test" then
-            Nx[b]:UpdateIcons(self)
+    if isMapVisible then
+        self.Guide:UpdateZonePOIIcons()
+        for a,b in pairs(Nx.ModuleUpdateIcon) do
+            if b ~= "test" then
+                Nx[b]:UpdateIcons(self)
+                self.Level = self.Level + 2
+            end
+        end
+
+        -- Quest offer icons (available quests from quest lines)
+        if Nx.Quest and Nx.Quest.UpdateQuestOfferIcons then
+            Nx.Quest:UpdateQuestOfferIcons(self)
             self.Level = self.Level + 2
         end
-    end
 
-    -- Quest offer icons (available quests from quest lines)
-    if Nx.Quest and Nx.Quest.UpdateQuestOfferIcons then
-        Nx.Quest:UpdateQuestOfferIcons(self)
-        self.Level = self.Level + 2
-    end
-
-    if isMapVisible then
         self:UpdateIcons (self.KillShow)
         self:UpdateAreaLabels()
     end
@@ -11328,9 +11335,10 @@ end
 -- Sub textures share the tile's texture and alpha, which callers set on
 -- frm.texture after placement. Sync once per map update.
 function Nx.Map:Finish3D()
-    if not self.View3DActive then
+    if not self.View3DActive or not self._dirty3D then
         return
     end
+    self._dirty3D = nil
     for frm in pairs (self.Frames3D) do
         local subs = frm.Nx3DTex
         if subs and frm:IsShown() then
@@ -11360,31 +11368,31 @@ end
 -- come closer and grow. Third return is the local scale factor.
 -- hpx = elevation above the map plane, already in screen pixels.
 function Nx.Map:Project3D (x, y, hpx)
-    local cw, ch = self.MapW, self.MapH
-    local u = x - cw * .5
-    local v = ch * .5 - y
-    local tilt = m_rad (P3D().View3DTilt or 55)
-    local dist = ch * (P3D().View3DDist or 1.2)
-    local st, ct = m_sin (tilt), m_cos (tilt)
+    local hw, hh = self._p3dHalfW, self._p3dHalfH
+    local dist, minD, st, ct = self._p3dDist, self._p3dMinD, self._p3dSin, self._p3dCos
+    if not st then
+        local cw, ch = self.MapW, self.MapH
+        hw, hh = cw * .5, ch * .5
+        local P = P3D()
+        local tilt = m_rad (P.View3DTilt or 55)
+        dist = ch * (P.View3DDist or 1.2)
+        minD = dist * .08
+        st, ct = m_sin (tilt), m_cos (tilt)
+    end
+    local u = x - hw
+    local v = hh - y
     -- Heights are relative to the terrain under the view centre, so the
     -- centre (player when following) stays in the middle of the window
     -- instead of being lifted by the absolute elevation.
     hpx = (hpx or 0) - (self.View3DBaseH or 0)
-    local d = dist + v * st
-    if hpx then
-        d = d - hpx * ct
-    end
+    local d = dist + v * st - hpx * ct
     -- Behind (or almost at) the camera: no valid screen position. Callers
     -- hide such frames instead of drawing mirrored garbage above the horizon.
-    if d < dist * .08 then
+    if d < minD then
         return nil
     end
     local k = dist / d
-    local up = v * ct
-    if hpx then
-        up = up + hpx * st
-    end
-    return cw * .5 + u * k, ch * .5 - up * k, k
+    return hw + u * k, hh - (v * ct + hpx * st) * k, k
 end
 
 -- One map unit is 5 yards (an ADT tile = 533.33 yd = 106.67 map units).
@@ -11544,6 +11552,8 @@ function Nx.Map:Height3DPx (mx, my)
     return self:HeightToPx (SampleGrid (g, fx - tx, fy - ty))
 end
 
+local v3dGridX, v3dGridY = {}, {}
+
 function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     local tx = frm.texture
     if not tx or not tx.SetVertexOffset then
@@ -11691,9 +11701,24 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         frm.Nx3DTex = subs
     end
 
-    local n = 0
     local sw, sh = bw / sub, bh / sub
+    local cols = sub + 1
+    local invSub = 1 / sub
+    for iy = 0, sub do
+        local sy = y + iy * sh
+        local fy = iy * invSub
+        local rowOff = iy * cols + 1
+        for ix = 0, sub do
+            local idx = rowOff + ix
+            local h = g and (SampleGrid (g, ix * invSub, fy) * hs) or nil
+            v3dGridX[idx], v3dGridY[idx] = self:Project3D (x + ix * sw, sy, h)
+        end
+    end
+
+    local n = 0
     for iy = 0, sub - 1 do
+        local row0 = iy * cols + 1
+        local row1 = row0 + cols
         for ix = 0, sub - 1 do
             n = n + 1
             local st = subs[n]
@@ -11706,44 +11731,32 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
                 frm.Nx3DTexA = nil
             end
 
-            local sx, sy = x + ix * sw, y + iy * sh
-            local ha, hb, hc, hd
-            if g then
-                local f0, f1 = ix / sub, (ix + 1) / sub
-                local e0, e1 = iy / sub, (iy + 1) / sub
-                ha = SampleGrid (g, f0, e0) * hs
-                hb = SampleGrid (g, f1, e0) * hs
-                hc = SampleGrid (g, f0, e1) * hs
-                hd = SampleGrid (g, f1, e1) * hs
-            end
-            local ax, ay = self:Project3D (sx, sy, ha)
-            local bx2, by2 = self:Project3D (sx + sw, sy, hb)
-            local cx, cy = self:Project3D (sx, sy + sh, hc)
-            local dx, dy = self:Project3D (sx + sw, sy + sh, hd)
+            local i00, i10 = row0 + ix, row0 + ix + 1
+            local i01, i11 = row1 + ix, row1 + ix + 1
+            local ax, ay = v3dGridX[i00], v3dGridY[i00]
+            local bx2, by2 = v3dGridX[i10], v3dGridY[i10]
+            local cx, cy = v3dGridX[i01], v3dGridY[i01]
+            local dx, dy = v3dGridX[i11], v3dGridY[i11]
             if not (ax and bx2 and cx and dx) then
                 st:Hide()
-                ax, bx2, cx, dx = nil, nil, nil, nil
-            end
-            if not ax then
-                -- fall through: skip placement for this sub-quad
             else
-            local sminX = min (ax, bx2, cx, dx)
-            local smaxX = max (ax, bx2, cx, dx)
-            local sminY = min (ay, by2, cy, dy)
-            local smaxY = max (ay, by2, cy, dy)
+                local sminX = min (ax, bx2, cx, dx)
+                local smaxX = max (ax, bx2, cx, dx)
+                local sminY = min (ay, by2, cy, dy)
+                local smaxY = max (ay, by2, cy, dy)
 
-            st:SetPoint ("TOPLEFT", frm, "TOPLEFT", sminX - minX, minY - sminY)
-            st:SetSize (max (smaxX - sminX, .3), max (smaxY - sminY, .3))
-            if st.NxSubKey ~= sub then
-                st.NxSubKey = sub
-                st:SetTexCoord (ix / sub * texMaxX, (ix + 1) / sub * texMaxX,
-                    iy / sub * texMaxY, (iy + 1) / sub * texMaxY)
-            end
-            st:SetVertexOffset (V3D_UL, ax - sminX, sminY - ay)
-            st:SetVertexOffset (V3D_UR, bx2 - smaxX, sminY - by2)
-            st:SetVertexOffset (V3D_LL, cx - sminX, smaxY - cy)
-            st:SetVertexOffset (V3D_LR, dx - smaxX, smaxY - dy)
-            st:Show()
+                st:SetPoint ("TOPLEFT", frm, "TOPLEFT", sminX - minX, minY - sminY)
+                st:SetSize (max (smaxX - sminX, .3), max (smaxY - sminY, .3))
+                if st.NxSubKey ~= sub then
+                    st.NxSubKey = sub
+                    st:SetTexCoord (ix * invSub * texMaxX, (ix + 1) * invSub * texMaxX,
+                        iy * invSub * texMaxY, (iy + 1) * invSub * texMaxY)
+                end
+                st:SetVertexOffset (V3D_UL, ax - sminX, sminY - ay)
+                st:SetVertexOffset (V3D_UR, bx2 - smaxX, sminY - by2)
+                st:SetVertexOffset (V3D_LL, cx - sminX, smaxY - cy)
+                st:SetVertexOffset (V3D_LR, dx - smaxX, smaxY - dy)
+                st:Show()
             end
         end
     end
@@ -11751,6 +11764,7 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         subs[i]:Hide()
     end
 
+    self._dirty3D = true
     frm.Nx3DShown = true
     frm:Show()
     return true
@@ -12275,6 +12289,7 @@ function Nx.Map:HideExtraIcons()
                     pool[n]:Hide()
                 end
             end
+            pool.Used = pool.Next - 1
         end
     end
 
