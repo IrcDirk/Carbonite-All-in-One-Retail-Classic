@@ -6283,6 +6283,22 @@ function Nx.Map:ApplyInstanceEntryScale(wasInstanceCanvas, previousScale)
     end
 end
 
+local function POI_GetPoiInfo(self)
+    return self.NxPoiInfo
+end
+local function POI_HasDisplayName(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.name and poi.name ~= ""
+end
+local function POI_GetDisplayName(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.name or ""
+end
+local function POI_GetLinkedUIMapID(self)
+    local poi = self.NxPoiInfo
+    return poi and poi.linkedUiMapID
+end
+
 function Nx.Map:Update (elapsed)
     if IS_BACKGROUND_WORLD_CACHING then
         return
@@ -7536,19 +7552,10 @@ function Nx.Map:Update (elapsed)
                     end
 
                     -- Add methods for compatibility with Blizzard's AreaPoiUtil.TryShowTooltip
-                    f.GetPoiInfo = function(self) return self.NxPoiInfo end
-                    f.HasDisplayName = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.name and poi.name ~= ""
-                    end
-                    f.GetDisplayName = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.name or ""
-                    end
-                    f.GetLinkedUIMapID = function(self)
-                        local poi = self.NxPoiInfo
-                        return poi and poi.linkedUiMapID
-                    end
+                    f.GetPoiInfo = POI_GetPoiInfo
+                    f.HasDisplayName = POI_HasDisplayName
+                    f.GetDisplayName = POI_GetDisplayName
+                    f.GetLinkedUIMapID = POI_GetLinkedUIMapID
 
                     -- Sentinax and Broken Shore bosses
                     if atlasIcon and (Nx.strpos(atlasIcon, 'DemonShip') == 1 or Nx.strpos(atlasIcon, 'DemonInvasion') == 1) then
@@ -7790,7 +7797,7 @@ function Nx.Map:Update (elapsed)
     self.TrackETA = false
     local cX, cY
     local curPlayerMapId = self.FramePlayerMapId
-    if curPlayerMapId then
+    if curPlayerMapId and UnitIsDeadOrGhost("player") then
       local CorpseInfo = C_DeathInfo.GetCorpseMapPosition(curPlayerMapId)
       if CorpseInfo then
           cX = CorpseInfo.x or 0
@@ -10645,9 +10652,20 @@ function Nx.Map:UpdateMiniFrames()
                 if self:ClipFrameTL (f, wx, wy, size, size) then
 
                     -- Relief needs back-to-front rows: nearer rows on top.
-                    f:SetFrameLevel (view3D and (level + rowN) or level)
-                    f.texture:SetVertexColor (1, 1, 1, al)
-                    f.texture:SetTexture (txname)
+                    local fLevel = view3D and (level + rowN) or level
+                    if f._miniLevel ~= fLevel then
+                        f:SetFrameLevel (fLevel)
+                        f._miniLevel = fLevel
+                    end
+                    if f._miniSea or f._miniAlpha ~= al then
+                        f.texture:SetVertexColor (1, 1, 1, al)
+                        f._miniAlpha = al
+                    end
+                    if f._miniSea or f._miniTex ~= txname then
+                        f.texture:SetTexture (txname)
+                        f._miniTex = txname
+                        f._miniSea = false
+                    end
                 end
 
             elseif view3D then
@@ -10657,8 +10675,17 @@ function Nx.Map:UpdateMiniFrames()
                 f.Nx3DH = nil
                 f.NxSea = true
                 if self:ClipFrameTL (f, wx, wy, size, size) then
-                    f:SetFrameLevel (level + rowN)
-                    f.texture:SetColorTexture (.07, .14, .2, al)
+                    local fLevel = level + rowN
+                    if f._miniLevel ~= fLevel then
+                        f:SetFrameLevel (fLevel)
+                        f._miniLevel = fLevel
+                    end
+                    if not f._miniSea or f._miniAlpha ~= al then
+                        f.texture:SetColorTexture (.07, .14, .2, al)
+                        f._miniSea = true
+                        f._miniTex = nil
+                        f._miniAlpha = al
+                    end
                 end
 
             else
@@ -11555,7 +11582,7 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
         -- Partly behind the camera: keep the tile so the sub-quads that are
         -- still in front can draw; bbox comes from the visible corners.
         local sub0 = floor (P3D().View3DSub or 3)
-        if (not (x1 or x2 or x3 or x4)) or sub0 <= 1 or bw < 45 then
+        if (not (x1 or x2 or x3 or x4)) or frm.NxSea or sub0 <= 1 or bw < 70 then
             frm:Hide()
             return false
         end
@@ -11623,9 +11650,9 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     end
 
     local sub = floor (P3D().View3DSub or 3)
-    if frm.NxSea or bw < 45 then
+    if frm.NxSea or bw < 70 then
         sub = 1
-    elseif bw < 90 then
+    elseif bw < 140 then
         sub = min (sub, 2)
     end
     if sub < 1 then
@@ -11635,6 +11662,10 @@ function Nx.Map:ClipFrameTL3D (frm, bx, by, w, h, texMaxX, texMaxY)
     texMaxY = texMaxY or 1
 
     if sub == 1 then
+        if not allCorners then
+            frm:Hide()
+            return false
+        end
         if frm.Nx3DTex then
             for _, st in ipairs (frm.Nx3DTex) do
                 st:Hide()
